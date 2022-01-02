@@ -8,7 +8,7 @@ oracle@myserver ~ $ vi $ORACLE_HOME/network/admin/sqlnet.ora
 
 oracle@myserver ~ $ lsnrctl reload
 oracle@myserver ~ $ sqlplus / as sysdba
-SQL> alter user MYUSER identified by MYPASSWORD;
+SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 </pre>
 </details>
 
