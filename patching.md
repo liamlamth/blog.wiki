@@ -6,8 +6,8 @@ OPATCHAUTO-72050: System instance creation failed.
 OPATCHAUTO-72050: Failed while retrieving system information.
 OPATCHAUTO-72050: Please check log file for more details.
 
-2021-12-31 14:26:01,182 SEVERE [1] com.oracle.glcm.patch.auto.db.integration.model.productsupport.topology.TopologyCreator - 
-Not able to retrieve system instance details :: Unknown host name in config:shlx13176
+2022-01-01 00:00:00,182 SEVERE [1] com.oracle.glcm.patch.auto.db.integration.model.productsupport.topology.TopologyCr
+eator - Not able to retrieve system instance details :: Unknown host name in config:shlx13176
 </pre>
 * '''solution:''' purge remaining data of abandoned node2: shlx13176
 <pre>
