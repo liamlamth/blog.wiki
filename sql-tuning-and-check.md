@@ -1,0 +1,62 @@
+https://docs.oracle.com/cd/a97630_01/server.920/a96533/autotrac.htm#13718
+### tkprof
+* enable tracing
+<pre>
+## method 1: assign to session
+sql> select * from v$session
+sql> execute dbms_monitor.session_trace_enable(<u>7</u> ,<u>4634</u>);                        ##sid, serial#
+sql> select s.inst_id,s.sid, s.serial#, s.username, s.status, s.osuser,s.machine,s.program
+,'ls ' || p.tracefile traceLOC
+--,s.sql_id,m.sql_text, prev_sql_id, m2.sql_text
+from   gv$session s
+left join gv$process p on s.paddr = p.addr
+--left join v$sql_monitor m on s.sql_id = m.sql_id
+--left join v$sql_monitor m2 on s.prev_sql_id = m2.sql_id
+where s.sid = ?
+order by s.inst_id,s.sid,s.osuser, p.tracefile;
+</pre>
+<pre>
+## method 2
+sql> exec dbms_system.set_sql_trace_in_session(<u>789</u>, <u>20859</u>, true);                ##sid, serial#
+</pre>
+<pre>
+## method 3: specified section
+sql> alter session set sql_trace=true;
+--sql statements
+sql> alter session set sql_trace=false;
+sql> alter session set tracefile_identifier = "<u>my_test_session</u>";
+</pre>
+
+* generate tkprof file
+
+<pre>
+tkprof <u>trace-file</u> <u>/path/output/</u> explain=<u>user</u>/<u>password</u>@<u>sid</u> sys=no table=sys.plan_table
+</pre>
+* * actions which slow down performance
+
+<pre>
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        6      0.18       0.19          0          0          0           0
+Execute      6      0.33       0.33          0          0          0           0
+Fetch        6    589.97     590.28          0     115825          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       18    590.49     590.80          0     115825          0           0
+</pre>
+* * objects which slow down performance
+<pre>
+
+         0          0          0        NESTED LOOPS  (cr=0 pr=0 pw=0 time=12 us starts=1 cost=7672 size=347 card=1)
+         0          0          0         HASH JOIN  (cr=0 pr=0 pw=0 time=11 us starts=1 cost=7584 size=1672 card=44)
+     20422      20422      20422          NESTED LOOPS  (cr=8740 pr=0 pw=0 time=45664 us starts=1 cost=885 size=156429 card=7449)
+     20422      20422      20422           NESTED LOOPS  (cr=113 pr=0 pw=0 time=8152 us starts=1 cost=885 size=156429 card=7538)
+         1          1          1            SORT UNIQUE (cr=1 pr=0 pw=0 time=35 us starts=1 cost=2 size=10 card=1)
+         1          1          1             INDEX RANGE SCAN MY_T1_IDX_1 (cr=1 pr=0 pw=0 time=13 us starts=1 cost=2 size=10 card=1)(object id 100610)
+     20422      20422      20422            INDEX RANGE SCAN MY_T2 (cr=112 pr=0 pw=0 time=5165 us starts=1 cost=34 size=0 card=7538)(object id 169308)
+     20422      20422      20422           TABLE ACCESS BY INDEX ROWID MY_T1 (cr=8627 pr=0 pw=0 time=25149 us starts=20422 cost=882 size=163889 card=14899)
+   1542040    1557614    1587083          TABLE ACCESS FULL MY_T3 (cr=3125793 pr=0 pw=0 time=119924598 us starts=1 cost=6699 size=2601901 card=153053)
+         0          0          0         TABLE ACCESS BY INDEX ROWID MY_T4 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=309 card=1)
+         0          0          0          INDEX UNIQUE SCAN MY_T4 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 100109)
+         0          0          0       INDEX UNIQUE SCAN SYS_C0016820 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=7 card=1)(object id 98670)
+
+</pre>
