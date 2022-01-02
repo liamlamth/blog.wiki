@@ -32,9 +32,9 @@ sql> alter session set tracefile_identifier = "<u>my_test_session</u>";
 <pre>
 tkprof <u>trace-file</u> <u>/path/output/</u> explain=<u>user</u>/<u>password</u>@<u>sid</u> sys=no table=sys.plan_table
 </pre>
-* * actions which slow down performance
-
 <pre>
+### actions which slow down performance
+
 call     count       cpu    elapsed       disk      query    current        rows
 ------- ------  -------- ---------- ---------- ---------- ----------  ----------
 Parse        6      0.18       0.19          0          0          0           0
@@ -43,8 +43,8 @@ Fetch        6    589.97     590.28          0     115825          0           0
 ------- ------  -------- ---------- ---------- ---------- ----------  ----------
 total       18    590.49     590.80          0     115825          0           0
 </pre>
-* * objects which slow down performance
 <pre>
+### objects which slow down performance
 
          0          0          0        NESTED LOOPS  (cr=0 pr=0 pw=0 time=12 us starts=1 cost=7672 size=347 card=1)
          0          0          0         HASH JOIN  (cr=0 pr=0 pw=0 time=11 us starts=1 cost=7584 size=1672 card=44)
