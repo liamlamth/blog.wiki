@@ -16,4 +16,3 @@ possible missing customized serivce, check before issue (ps -ef | grep)
 [root@myserver ~]# su -l case_importer                                 #external importer
 [case_importer@myserver ~]# start.sh
 </pre>
-123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
