@@ -32,18 +32,18 @@ ORA-27301: OS failure message: No buffer space available
 ORA-27302: failure occurred at: sskgxpsnd2
 </pre>
 <pre>
-[root@myserver ~]# ifconfig lo                                                           ###check mtu
-[root@myserver ~]# ifconfig lo mtu 16436                                                 ###short change until restart: lower to 16436 (static)
-or [root@myserver ~]# vi /etc/sysconfig/network-scripts/ifcfg-lo                         ###permanent change
+[root@myserver ~]# ifconfig lo                                                                            ###check mtu
+[root@myserver ~]# ifconfig lo mtu 16436                                                                  ###short change until restart: lower to 16436 (static)
+or [root@myserver ~]# vi /etc/sysconfig/network-scripts/ifcfg-lo                                          ###permanent change
    <i>MTU=16436</i>
-   [root@myserver ~]# systemctl restart network.service                                  ###if not exist, may be NetworkManager.service
+   [root@myserver ~]# systemctl restart network.service                                                   ###if not exist, may be NetworkManager.service
 
 [root@myserver ~]# total=$(awk '/MemTotal:(.*)/{print $2 }' /proc/meminfo)
 [root@myserver ~]# numa_count=$(lscpu | awk '/^NUMA node\(s\)(.*)/{print $3 }')
 [root@myserver ~]# min_free_kb=$(expr $total / 250 \* $numa_count) # this is the <VALUE>
 [root@myserver ~]# echo "vm.min_free_kbytes=$min_free_kb" > /etc/sysctl.d/99-vm_min_free_kbytes.conf
 
-[root@myserver ~]# sysctl --system                                                       ###reload, not affect existing connection
-[root@myserver ~]# sysctl vm.min_free_kbytes                                             ###verify
+[root@myserver ~]# sysctl --system                                                                        ###reload, not affect existing connection
+[root@myserver ~]# sysctl vm.min_free_kbytes                                                              ###verify
 </pre>
 </details>
