@@ -1,4 +1,20 @@
 <details>
+<summary>OUI-67073:UtilSession failed: Prerequisite check "CheckActiveFilesAndExecutables" failed.</summary>
+<pre>
+Following active executables are not used by opatch process :
+/u01/app/19.0.0.0/grid/lib/libclntsh.so.19.1                              #or something else
+Following active executables are used by opatch process :
+/u01/app/19.0.0.0/grid/lib/libclntsh.so.19.so                             #or something else
+[Jan 01, 2022 00:00:00 AM] [SEVERE] OUI-67073:UtilSession failed: Prerequisite check "CheckActiveFilesAndExecutables" failed.
+</pre>
+<b>solution:</b> restart server. because some process are not released and directly killing process may bring side-effect
+<pre>
+[root@myserver1 ~]# crsctl stat res -p | grep -i <i>NODE_NAME</i>
+[oracle@myserver1 ~]$ dbca -silent -deleteInstance -nodeList <u>NODE_NAME</u> -gdbName <u>DB_NAME</u> -instanceName <u>INST_NAME</u> -sysDBAUserName sys -sysDBAPassword <u>PASSWORD</u>
+</pre>
+</details>
+
+<details>
 <summary>OPATCHAUTO-72050</summary>
 
 <pre>
