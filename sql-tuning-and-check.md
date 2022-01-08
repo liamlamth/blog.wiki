@@ -1,30 +1,24 @@
-https://docs.oracle.com/cd/a97630_01/server.920/a96533/autotrac.htm#13718
 ### tkprof
 * enable tracing
 <pre>
-## method 1: assign to session
+<b><i><u>method 1: assign to session</u></i></b>
 sql> select * from v$session
-sql> execute dbms_monitor.session_trace_enable(<u>7</u> ,<u>4634</u>);                        ##sid, serial#
+sql> execute dbms_monitor.session_trace_enable(<u>7</u> ,<u>4634</u>);                                    ##sid, serial#
+     <b><u>or</u></b> exec dbms_system.set_sql_trace_in_session(<u>789</u>, <u>20859</u>, true);
 sql> select s.inst_id,s.sid, s.serial#, s.username, s.status, s.osuser,s.machine,s.program
 ,'ls ' || p.tracefile traceLOC
 --,s.sql_id,m.sql_text, prev_sql_id, m2.sql_text
 from   gv$session s
 left join gv$process p on s.paddr = p.addr
---left join v$sql_monitor m on s.sql_id = m.sql_id
---left join v$sql_monitor m2 on s.prev_sql_id = m2.sql_id
-where s.sid = ?
-order by s.inst_id,s.sid,s.osuser, p.tracefile;
+where s.sid = <u>?</u>
+order by s.inst_id, s.sid, s.osuser, p.tracefile;
 </pre>
 <pre>
-## method 2
-sql> exec dbms_system.set_sql_trace_in_session(<u>789</u>, <u>20859</u>, true);                ##sid, serial#
-</pre>
-<pre>
-## method 3: specified section
+<b><i><u>method 2: specified section</u></i></b>
+sql> alter session set tracefile_identifier = "<u>specialmark</u>";
 sql> alter session set sql_trace=true;
---sql statements
+--sql statements to be traced
 sql> alter session set sql_trace=false;
-sql> alter session set tracefile_identifier = "<u>my_test_session</u>";
 </pre>
 
 * generate tkprof file
@@ -33,7 +27,7 @@ sql> alter session set tracefile_identifier = "<u>my_test_session</u>";
 tkprof <u>trace-file</u> <u>/path/output/</u> explain=<u>user</u>/<u>password</u>@<u>sid</u> sys=no table=sys.plan_table
 </pre>
 <pre>
-### actions which slow down performance
+<b><i><u>actions which slow down performance</u></i></b>
 
 call     count       cpu    elapsed       disk      query    current        rows
 ------- ------  -------- ---------- ---------- ---------- ----------  ----------
@@ -44,7 +38,7 @@ Fetch        6    589.97     590.28          0     115825          0           0
 total       18    590.49     590.80          0     115825          0           0
 </pre>
 <pre>
-### objects which slow down performance
+<b><i><u>objects which slow down performance</u></i></b>
 
          0          0          0        NESTED LOOPS  (cr=0 pr=0 pw=0 time=12 us starts=1 cost=7672 size=347 card=1)
          0          0          0         HASH JOIN  (cr=0 pr=0 pw=0 time=11 us starts=1 cost=7584 size=1672 card=44)
@@ -59,4 +53,26 @@ total       18    590.49     590.80          0     115825          0           0
          0          0          0          INDEX UNIQUE SCAN MY_T4 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=0 card=1)(object id 100109)
          0          0          0       INDEX UNIQUE SCAN SYS_C0016820 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=1 size=7 card=1)(object id 98670)
 
+</pre>
+
+### audit policy
+* allow to check incoming sql and its bind variable
+<pre>
+begin
+   dbms_fga.add_policy(
+      object_schema      =>  'scott', 
+      object_name        =>  'emp', 
+      policy_name        =>  'mypolicy1', 
+      audit_condition    =>  'sal < 100', 
+      audit_column       =>  'comm,sal', 
+      handler_schema     =>   NULL, 
+      handler_module     =>   NULL, 
+      enable             =>   TRUE, 
+      statement_types    =>  'INSERT, UPDATE', 
+      audit_column_opts  =>   DBMS_FGA.ANY_COLUMNS,
+      policy_owner       =>  'sec_admin); 
+end;
+/
+
+select * from v$xml_audit_trail;
 </pre>
