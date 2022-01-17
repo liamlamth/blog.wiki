@@ -2,12 +2,12 @@
   <summary>ORA-01017: invalid username/password; logon denied</summary>
 
 <pre>
-oracle@myserver ~ $ vi $ORACLE_HOME/network/admin/sqlnet.ora
+[oracle@myserver ~]# vi $ORACLE_HOME/network/admin/sqlnet.ora
 <i>NAMES.DIRECTORY_PATH= (TNSNAMES, EZCONNECT)</i>
 <i>SQLNET.ALLOWED_LOGON_VERSION_SERVER = 8</i>
 
-oracle@myserver ~ $ lsnrctl reload
-oracle@myserver ~ $ sqlplus / as sysdba
+[oracle@myserver ~]# lsnrctl reload
+[oracle@myserver ~]# sqlplus / as sysdba
 SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 </pre>
 </details>
