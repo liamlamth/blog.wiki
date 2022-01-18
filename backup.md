@@ -80,7 +80,7 @@ echo "$(date +'[%F %X]') complete restoring backup"
 * post-cleaning
 <pre>
 SQL> select a.group#, a.thread#, a.sequence#, a.archived, a.status, b.member as redolog_file_name, (a.bytes/1024/1024) as size_mb from v$log a join v$logfile b on a.group#=b.group# order by 1;
-SQL> alter system set db_create_online_log_dest_1='/u02/oradata/';                                 ### restore
+SQL> alter system set db_create_online_log_dest_1='/u02/oradata/';
 SQL> alter database clear unarchived logfile group 119;
 SQL> alter database open resetlogs;
 </pre>
