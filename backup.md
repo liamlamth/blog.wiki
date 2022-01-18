@@ -81,7 +81,6 @@ echo "$(date +'[%F %X]') complete restoring backup"
 <pre>
 SQL> select a.group#, a.thread#, a.sequence#, a.archived, a.status, b.member as redolog_file_name, (a.bytes/1024/1024) as size_mb from v$log a join v$logfile b on a.group#=b.group# order by 1;
 SQL> alter system set db_create_online_log_dest_1='<u>/u02/oradata/</u>';
-SQL> alter database clear unarchived logfile group <u>100</u>;
 SQL> alter database open resetlogs;
 </pre>
 * errors
@@ -92,7 +91,7 @@ channel ORA_DISK_2: failover to piece handle=/new_backup_path/DB_NAME_20220104_1
 channel ORA_DISK_2: restored backup piece 1
 channel ORA_DISK_2: restore complete, elapsed time: 01:37:08
 >> solution: <b><i><u>it is normal and no damage caused</u></i></b>
->> <b><i>when the backup location is different from the original</i></b>
+>> cause:    <b><i>when the backup location is different from the original</i></b>
 
 
 RMAN> alter database open resetlogs;
@@ -105,7 +104,18 @@ ORA-29701: unable to connect to Cluster Synchronization Service
 ORA-29701: unable to connect to Cluster Synchronization Service
 ORA-29701: unable to connect to Cluster Synchronization Service
 >> solution: <b><i><u>make post-cleaning</u></i></b>
->> <b><i>parameter db_create_online_log_dest_1 is still setting to ASM</i></b>
+>> cause:    <b><i>online log creation path is set to old path (ASM)</i></b>
+
+
+SQL> alter database drop logfile group 100;
+alter database drop logfile group 100
+*
+ERROR at line 1:
+ORA-01623: log 3 is current log for instance DB_NAME (thread 1) - cannot drop
+ORA-00312: online log 100 thread 1: '+ARCH'
+>> solution: <b><i><u>make post-cleaning. below statement can be used to forcefully clean corrupted redo file</u></i></b>
+             SQL> alter database clear unarchived logfile group <u>100</u>;
+>> cause:    <b><i>after opened database, if the new valid path for online redo log is still not set, the invalid online log will be bind even if the log doesn't exist </i></b>
 
 
 SQL> alter database noarchivelog;
@@ -115,5 +125,5 @@ alter database open resetlogs
 ERROR at line 1:
 ORA-00600: internal error code, arguments: [ksvworkmsgalloc: bad reaper], [0x080010003], [], [], [], [], [], [], [], [], [], []
 >> solution: <b><i><u>clear unarchived logfile</u></i></b>
->> <b><i>corrupted logfile (online redo log) is being used (clearing_current)</i></b>
+>> cause:    <b><i>corrupted logfile (online redo log) is being used (clearing_current)</i></b>
 </pre>
