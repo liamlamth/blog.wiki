@@ -8,6 +8,7 @@
 * [[ backup ]]
 
 ### os operation
+* [[ disk space management ]]
 
 ### misc
 * [[ markdown syntax ]] 
