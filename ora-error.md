@@ -16,7 +16,7 @@ SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 <summary>ORA-12535: TNS:operation timed out</summary>
 
 <pre>
-[root@myserver ~]# systemctl stop firewalld                                                               #in db server
+[root@myserver ~]# systemctl stop firewalld                                                               ###in db server
 [root@myserver ~]# systemctl disable firewalld
 </pre>
 </details>
