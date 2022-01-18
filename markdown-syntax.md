@@ -1,3 +1,4 @@
+### common syntax
 <table>
   <tr>
     <th>input</th>
@@ -18,10 +19,6 @@ description
 description
 </details>
 </td>
-  </tr>
-  <tr>
-    <td>Centro comercial Moctezuma</td>
-    <td>Francisco Chang</td>
   </tr>
 </table>
 
