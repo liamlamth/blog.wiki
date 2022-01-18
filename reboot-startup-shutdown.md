@@ -24,5 +24,3 @@ possible missing customized serivce, check before issued (ps -ef | grep)
 [root@myserver ~]# nohup /operation/bin/pl_process_stat_trigger_log.ksh MYDB &    #always-on sql update
 [case_importer@myserver ~]# start.sh                                              #always-on job in other user
 </pre>
-
-#### reboot database instance
