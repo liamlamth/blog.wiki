@@ -7,5 +7,7 @@
 * [[ vpd policy ]]
 * [[ backup ]]
 
-### misc..
+### os operation
+
+### misc
 * [[ markdown syntax ]] 
