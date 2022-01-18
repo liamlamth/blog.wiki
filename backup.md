@@ -111,7 +111,7 @@ SQL> alter database drop logfile group 100;
 alter database drop logfile group 100
 *
 ERROR at line 1:
-ORA-01623: log 3 is current log for instance DB_NAME (thread 1) - cannot drop
+ORA-01623: log 100 is current log for instance DB_NAME (thread 1) - cannot drop
 ORA-00312: online log 100 thread 1: '+ARCH'
 >> solution: <b><i><u>make post-cleaning. below statement can be used to forcefully clean corrupted redo file</u></i></b>
              SQL> alter database clear unarchived logfile group <u>100</u>;
