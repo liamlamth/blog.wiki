@@ -86,16 +86,32 @@ SQL> alter database open resetlogs;
 </pre>
 * errors
 <pre>
+RMAN> restore database;
 channel ORA_DISK_2: errors found reading piece handle=/old_backup_path/DB_NAME_20220104_1093050304_160625.bkp
 channel ORA_DISK_2: failover to piece handle=/new_backup_path/DB_NAME_20220104_1093050304_160625.bkp tag=DB_NAME_DB_FULL_BK
 channel ORA_DISK_2: restored backup piece 1
 channel ORA_DISK_2: restore complete, elapsed time: 01:37:08
 >> solution: <b><i><u>it is normal and no damage caused</u></i></b>
->> <b><i>when the backup location is different from the original, happen during restore database </i></b>
+>> <b><i>when the backup location is different from the original</i></b>
 
+RMAN> alter database open resetlogs;
+RMAN-00571: ===========================================================
+RMAN-00569: =============== ERROR MESSAGE STACK FOLLOWS ===============
+RMAN-00571: ===========================================================
+RMAN-03002: failure of sql statement command at 01/01/2022 00:00:0
+ORA-00349: failure obtaining block size for '+ARCH'
+ORA-29701: unable to connect to Cluster Synchronization Service
+ORA-29701: unable to connect to Cluster Synchronization Service
+ORA-29701: unable to connect to Cluster Synchronization Service
+>> solution: <b><i><u>make post-cleaning</u></i></b>
+>> <b><i>parameter db_create_online_log_dest_1 is still setting to ASM</i></b>
 
+SQL> alter database noarchivelog;
+SQL> alter database open resetlogs;
+alter database open resetlogs
+*
 ERROR at line 1:
 ORA-00600: internal error code, arguments: [ksvworkmsgalloc: bad reaper], [0x080010003], [], [], [], [], [], [], [], [], [], []
 >> solution: <b><i><u>clear unarchived logfile</u></i></b>
->> <b><i>corrupted logfile (online redo log) is being used (clearing_current). this should be found after change to noarchivelog and open database</i></b>
+>> <b><i>corrupted logfile (online redo log) is being used (clearing_current)</i></b>
 </pre>
