@@ -3,7 +3,7 @@
 <pre>
 <b><i><u>method 1: assign to session</u></i></b>
 sql> select * from v$session
-sql> execute dbms_monitor.session_trace_enable(<u>7</u> ,<u>4634</u>);                                    ##sid, serial#
+sql> execute dbms_monitor.session_trace_enable(<u>7</u> ,<u>4634</u>);                                    ###sid, serial#
      <b><u>or</u></b> exec dbms_system.set_sql_trace_in_session(<u>789</u>, <u>20859</u>, true);
 sql> select s.inst_id,s.sid, s.serial#, s.username, s.status, s.osuser,s.machine,s.program
 ,'ls ' || p.tracefile traceLOC
