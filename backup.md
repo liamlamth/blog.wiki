@@ -86,14 +86,16 @@ SQL> alter database open resetlogs;
 </pre>
 * errors
 <pre>
-<b><i><u>when the backup location is different from the original, it is normal to return below errors and no damage caused</u></i></b>
 channel ORA_DISK_2: errors found reading piece handle=/old_backup_path/DB_NAME_20220104_1093050304_160625.bkp
 channel ORA_DISK_2: failover to piece handle=/new_backup_path/DB_NAME_20220104_1093050304_160625.bkp tag=DB_NAME_DB_FULL_BK
 channel ORA_DISK_2: restored backup piece 1
 channel ORA_DISK_2: restore complete, elapsed time: 01:37:08
+<b><i><u>it is normal and no damage caused</u></i></b>
+>> <b><i>when the backup location is different from the original, happen during restore database </i></b>
 
-<b><i><u>corrupted logfile (online redo log) is being used (clearing_current)</u></i></b>
+
 ERROR at line 1:
 ORA-00600: internal error code, arguments: [ksvworkmsgalloc: bad reaper], [0x080010003], [], [], [], [], [], [], [], [], [], []
-
+<b><i><u>clear unarchived logfile</u></i></b>
+<b><i>corrupted logfile (online redo log) is being used (clearing_current). this should be found after change to noarchivelog and open database</i></b>
 </pre>
