@@ -7,7 +7,7 @@ Command (m for help): 3
 Command (m for help): w
 </pre>
 <details>
-<summary>alternative parted method</summary>
+<summary>alternative: parted</summary>
 <pre>
 [root@myserver /sys/block/<u>sda</u>/]# echo "$(( $(cat queue/optimal_io_size) + $(cat alignment_offset) / $(cat queue/physical_block_size)))"      ### start
 [root@myserver ~]# parted /dev/sdd
