@@ -49,8 +49,6 @@ SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 vgname
 lvname
 /mountfolder
-<i>PARAMTER_A = somestring</i>                                                   ###comment2
-<i>PARAMTER_B = 10</i>
 </pre>
     </td>
   </tr>
@@ -58,8 +56,8 @@ lvname
     <td>vi</td>
     <td>
 <pre>
-[oracle@myserver ~]# vi /path/to/file.txt                                 ###comment1
-<i>PARAMTER_A = somestring</i>                                                   ###comment2
+[oracle@myserver ~]# vi /path/to/file.txt                                 ### comment1
+<i>PARAMTER_A = somestring</i>                                                   ### comment2
 <i>PARAMTER_B = 10</i>
 </pre>
     </td>
