@@ -3,7 +3,8 @@
 [root@myserver ~]# fdisk /dev/sda
 Command (m for help): p
 Command (m for help): n
-Command (m for help): 3
+Partition number (1-128, default 1): 1
+Do you want to remove the signature? [Y]es/[N]o: Y
 Command (m for help): w
 </pre>
 <details>
@@ -48,17 +49,6 @@ WARNING: xfs signature detected on /dev/vgname/lvname at offset 0. Wipe it? [y/n
   Size of logical volume vgname/lvname changed from 350.00 GiB (89600 extents) to 500.00 GiB (128000 extents).
   Logical volume vgname/lvname successfully resized.
 [root@myserver ~]# xfs_growfs /dev/mapper/vgname-lvname 
-meta-data=/dev/mapper/vgname-lvname isize=512    agcount=5, agsize=19660800 blks
-         =                          sectsz=512   attr=2, projid32bit=1
-         =                          crc=1        finobt=1, sparse=1, rmapbt=0
-         =                          reflink=1
-data     =                          bsize=4096   blocks=91750400, imaxpct=25
-         =                          sunit=0      swidth=0 blks
-naming   =version 2                 bsize=4096   ascii-ci=0, ftype=1
-log      =internal log              bsize=4096   blocks=38400, version=2
-         =                          sectsz=512   sunit=0 blks, lazy-count=1
-realtime =none                      extsz=4096   blocks=0, rtextents=0
-data blocks changed from 91750400 to 131072000
 </pre>
 
 #### remove partition
@@ -66,7 +56,11 @@ data blocks changed from 91750400 to 131072000
 [root@myserver ~]# fdisk -l                                                                  ### check [Disk Flag section >> Type], 
                                                                                              ### which provide hints to know the partition purpose, reference only
 [root@myserver ~]# vgreduce vgname <u>/dev/sda2</u>                                                 ### applicable when the partition has extended vg
-[root@myserver ~]# vgreduce --removemissing vgname                                           ### applicable when if issue [pvs] and find [unknown]
+[root@myserver ~]# vgreduce --removemissing <u>vgname</u>                                           ### applicable when if issue [pvs] and find [unknown]
+[root@myserver ~]# fdisk <u>/dev/sdb</u>
+Command (m for help): d                                                                      ### check by p
+Partition number (1,2, default 2): 2
+Command (m for help): w
 </pre>
 
 #### remove VG
