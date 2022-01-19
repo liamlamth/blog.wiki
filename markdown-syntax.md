@@ -43,6 +43,18 @@ SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
     </td>
   </tr>
   <tr valign="top">
+    <td>name</td>
+    <td>
+<pre>
+vgname
+lvname
+/mountfolder
+<i>PARAMTER_A = somestring</i>                                                   ###comment2
+<i>PARAMTER_B = 10</i>
+</pre>
+    </td>
+  </tr>
+  <tr valign="top">
     <td>vi</td>
     <td>
 <pre>
