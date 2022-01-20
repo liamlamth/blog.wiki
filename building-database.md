@@ -18,4 +18,4 @@
 </pre>
 
 #### restore from backup
-* [[ backup ]]
+* [restore database](https://github.com/liamlamth/blog/wiki/backup#restore-database)
