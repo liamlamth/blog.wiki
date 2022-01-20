@@ -20,6 +20,15 @@
 #### restore from backup
 * [restore database](https://github.com/liamlamth/blog/wiki/backup#restore-database)
 
+#### hot clone from remote non-cdb to pdb
+<pre>
+SQL> create pluggable database <u>PDB_NAME</u> from <u>NONCDB_NAME</u>@<u>DB_LINK</u> 
+SQL>    file_name_convert=('<u>/u02/oradata/DB_NAME</u>','<u>/u02/oradata/CDB_NAME/PDB_NAME</u>');
+SQL> alter session set container=<u>CDB_NAME</u>;
+SQL> @$ORACLE_HOME/rdbms/admin/noncdb_to_pdb.sql;                                                      ### oracle built sql script
+SQL> alter pluggable database <u>PDB_NAME</u> open;
+</pre>
+
 #### delete database
 <pre>
 dbca -silent -deleteDatabase -sourceDB <u>DB_NAME</u> -sysDBAUserName sys -sysDBAPassword <u>PASSWORD</u>
