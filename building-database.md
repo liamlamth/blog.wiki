@@ -19,3 +19,8 @@
 
 #### restore from backup
 * [restore database](https://github.com/liamlamth/blog/wiki/backup#restore-database)
+
+#### delete database
+<pre>
+dbca -silent -deleteDatabase -sourceDB <u>DB_NAME</u> -sysDBAUserName sys -sysDBAPassword <u>PASSWORD</u>
+</pre>
