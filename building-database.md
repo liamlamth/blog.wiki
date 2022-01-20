@@ -3,7 +3,7 @@
 [oracle@myserver ~]# dbca -silent -createDatabase \
  -templateName General_Purpose.dbc \
  -gdbname <u>SERVICE_NAME</u> -sid <u>SID_NAME</u> -responseFile NO_VALUE \
- -characterSet <u>ZHS16GBK</u> \                                                             ### simplified chinese:ZHS16GBK
+ -characterSet <u>ZHS16GBK</u> \                                                             ### cn:ZHS16GBK, en:WE8ISO8859P1
  -sysPassword <u>password</u> \
  -systemPassword <u>password</u> \
  -createAsContainerDatabase <u>false</u> \                                                   ### cdn/non-cdb
