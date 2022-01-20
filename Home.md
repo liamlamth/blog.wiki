@@ -10,5 +10,8 @@
 ### os operation
 * [[ disk space management ]]
 
+### apex
+* [[ apex video ]]
+
 ### misc
 * [[ markdown syntax ]] 
