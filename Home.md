@@ -4,8 +4,10 @@
 * [[ patching ]]
 * [[ check database metadata ]]
 * [[ sql tuning and check ]]
-* [[ vpd policy ]]
 * [[ backup ]]
+
+### database feature
+* [[ data masking ]]
 
 ### os operation
 * [[ disk space management ]]
