@@ -10,6 +10,9 @@
 ### os operation
 * [[ disk space management ]]
 
+### infrastructure
+* [[ building database ]]
+
 ### apex
 * [[ apex video ]]
 
