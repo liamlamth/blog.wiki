@@ -1,0 +1,18 @@
+#### dbca creation
+<pre>
+[oracle@myserver ~]# dbca -silent -createDatabase \
+ -templateName General_Purpose.dbc \
+ -gdbname <u>SERVICE_NAME</u> -sid <u>SID_NAME</u> -responseFile NO_VALUE \
+ -characterSet <u>ZHS16GBK</u> \                                                             ### simplified chinese:ZHS16GBK
+ -sysPassword <u>password</u> \
+ -systemPassword <u>password</u> \
+ -createAsContainerDatabase <u>false</u> \                                                   ### cdn/non-cdb
+ -databaseType MULTIPURPOSE \
+ -automaticMemoryManagement false \
+ -totalMemory <u>12200</u> \                                                                 ### mb unit
+ -storageType FS \
+ -datafileDestination "<u>/u02/oradata/</u>" \
+ -redoLogFileSize <u>300</u> \                                                               ### mb unit
+ -emConfiguration NONE \
+ -ignorePreReqs
+</pre>
