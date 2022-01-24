@@ -17,6 +17,7 @@
 
 ### apex
 * [[ apex video ]]
+* [[ apex error ]]
 
 ### misc
 * [[ markdown syntax ]] 
