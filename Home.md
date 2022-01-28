@@ -10,6 +10,7 @@
 * [[ data masking ]]
 
 ### os operation
+* [[ os error ]]
 * [[ disk space management ]]
 
 ### infrastructure
