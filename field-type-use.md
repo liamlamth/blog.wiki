@@ -1,3 +1,7 @@
+#### selection list (popup LOV)
+* narrow selection list by another item: cascading list of value 
+  select parent item and set where clause = :P2_item in LOV
+
 #### popup LOV
 * default value could set as sql query (not refer to **_expression >> sql_**),  
   LOV setting will still be proceeded, using default value to search LOV **_return_** and map to **_display_**  
