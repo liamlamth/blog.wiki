@@ -19,6 +19,7 @@
 ### apex
 * [[ apex video ]]
 * [[ attachment upload/download ]]
+* [[ use input/selected value ]]
 * [[ field type use ]]
 * [[ apex error ]]
 
