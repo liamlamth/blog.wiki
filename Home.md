@@ -21,6 +21,7 @@
 * [[ attachment upload/download ]]
 * [[ use input/selected value ]]
 * [[ field type use ]]
+* [[ how to add navigation bar logo ]]
 * [[ apex error ]]
 
 ### misc
