@@ -6,9 +6,9 @@
 1. check translation table to find the translate text.  
    e.g. searching message_text with the display value in frontend
    <pre>
-   select translatable_message,          ### the id
-          message_text,                  ### the display value
-          is_js_message                  ### used in javascript
+   select translatable_message,          -- the id
+          message_text,                  -- the display value
+          is_js_message                  -- used in javascript
    from apex_application_translations
    </pre>
 2. edit application language
