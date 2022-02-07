@@ -1,3 +1,6 @@
 #### css method
-* column property: &nbsp;set <i>static id</i> &emsp;&emsp;&emsp; <code>my_html_header1</code>
-* page property: &emsp; set <i>css >> inline</i> &emsp; <code>td[headers=my_html_header1]{ width:50px; }</code>
+<pre>
+- column property:  set <i>static id</i>      my_html_header1
+- page property:    set <i>css >> inline</i>  td[headers=my_html_header1]{ width:50px; }
+                                       td[headers=my_html_header1]{ width:70%; }               ### alternative
+</pre?
