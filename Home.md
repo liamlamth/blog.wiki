@@ -22,7 +22,7 @@
 * [[ use input/selected value ]]
 * [[ field type use ]]
 * [[ translation ]]
-* [[ how to set column width ]]
+* [[ how to set report column width ]]
 * [[ how to add navigation bar logo ]]
 * [[ apex error ]]
 
