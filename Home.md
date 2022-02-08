@@ -18,6 +18,7 @@
 
 ### apex
 * [[ apex video ]]
+* [[ general variable ]]
 * [[ attachment upload/download ]]
 * [[ use input/selected value ]]
 * [[ field type use ]]
