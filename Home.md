@@ -24,6 +24,7 @@
 * [[ field type use ]]
 * [[ translation ]]
 * [[ how to set report column width ]]
+* [[ how to set report link to execute sql ]]
 * [[ how to set report conditional link ]]
 * [[ how to add navigation bar logo ]]
 * [[ apex error ]]
