@@ -18,9 +18,11 @@ e.g. approve request row button to update status = 'APPROVED'
        set type:                JavaScript Expression
        javascript expression:   this.data[0]                     ### multiple value: this.data[1]...
        affected elements:       <u>P3_REQUEST_ID</u>
+       fire on initialization:  off
    3.3 <b><u>action 2</u></b>
        action:                  execute server-side code
        language:                PL/SQL
+       item to submit:          <u>P3_REQUEST_ID</u>
    3.4 <b><u>action 3</u></b>
        action:                  clear
        item(s):                 <u>P3_REQUEST_ID</u>
