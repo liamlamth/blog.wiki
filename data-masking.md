@@ -1,5 +1,6 @@
 ### vpd policy
 #### apply implicit <b>where cause</b> to user sql
+* require right: <code>grant execute on dbms_rls to apexpd;</code>
 * usage
 <pre>
 <u><b>list policy:</b></u>           select * from dba_policies where object_owner <> 'XDB'
