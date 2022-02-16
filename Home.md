@@ -8,6 +8,7 @@
 
 ### database feature
 * [[ data masking ]]
+* [[ email ]]
 
 ### os operation
 * [[ os error ]]
