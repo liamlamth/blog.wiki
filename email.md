@@ -31,9 +31,12 @@ END;
 /
 </pre>
 
+* usage
+</pre>
 BEGIN
   send_mail(p_to        => '<u>recipient@email.local</u>',
             p_subject   => '<u>Test Message</u>',
             p_message   => '<u>This is a test message.</u>');
 END;
 /
+</pre>
