@@ -32,7 +32,7 @@ END;
 </pre>
 
 * usage
-</pre>
+<pre>
 BEGIN
   send_mail(p_to        => '<u>recipient@email.local</u>',
             p_subject   => '<u>Test Message</u>',
