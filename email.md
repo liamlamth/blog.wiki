@@ -2,8 +2,8 @@
 * required ACL
   <pre>
   ### check before action
-  select * from dba_network_acls;                                                                        ### the existing host and its assigned xml
-  select * from dba_network_acl_privileges;                                                              ### the xml and its assigned schema(s)
+  select * from dba_network_acls;                                                                         ### the existing host and its assigned xml
+  select * from dba_network_acl_privileges;                                                               ### the xml and its assigned schema(s)
 
   ### add priviledge if a host is already assigned to any xml
   begin
