@@ -6,17 +6,17 @@
   select * from dba_network_acl_privileges;                                                              ### the xml and its assigned schema(s)
 
   ### add priviledge if a host is already assigned to any xml
-  BEGIN
-    DBMS_NETWORK_ACL_ADMIN.add_privilege (
+  begin
+    dbms_network_acl_admin.add_privilege (
       acl         => 'acl_file.xml',
       principal   => '<u>email_user</u>',
-      is_grant    => TRUE,
+      is_grant    => true,
       privilege   => 'connect',
-      position    => NULL,
-      start_date  => NULL,
-      end_date    => NULL);
-    COMMIT;
-  END;
+      position    => null,
+      start_date  => null,
+      end_date    => null);
+    commit;
+  end;
   / 
 
   ### if the ACL xml hasn't been created
@@ -27,42 +27,42 @@
 
 * required procedure  
   <pre>
-  CREATE OR REPLACE PROCEDURE send_mail (p_to        IN VARCHAR2,
-                                         p_subject   IN VARCHAR2,
-                                         p_message   IN VARCHAR2,
-                                         p_from      IN VARCHAR2 DEFAULT '<u>oracle@myhost.local</u>',           ### if uncertain, recommended: mutt sender
-                                         p_smtp_host IN VARCHAR2 DEFAULT '<u>smtpname.local'</u>,                ### if uncertain, recommended: /etc/postfix/main.cf >> relayhost
-                                         p_smtp_port IN NUMBER DEFAULT 25)
-  AS
-    l_mail_conn   UTL_SMTP.connection;
-  BEGIN
-    l_mail_conn := UTL_SMTP.open_connection(p_smtp_host, p_smtp_port);
-    UTL_SMTP.helo(l_mail_conn, p_smtp_host);
-    UTL_SMTP.mail(l_mail_conn, p_from);
-    UTL_SMTP.rcpt(l_mail_conn, p_to);
+  create or replace procedure send_mail (p_to        in varchar2,
+                                         p_subject   in varchar2,
+                                         p_message   in varchar2,
+                                         p_from      in varchar2 default '<u>oracle@myhost.local</u>',           ### if uncertain, recommended: mutt sender
+                                         p_smtp_host in varchar2 default '<u>smtpname.local'</u>,                ### if uncertain, recommended: /etc/postfix/main.cf >> relayhost
+                                         p_smtp_port in number default 25)
+  as
+    l_mail_conn   utl_smtp.connection;
+  begin
+    l_mail_conn := utl_smtp.open_connection(p_smtp_host, p_smtp_port);
+    utl_smtp.helo(l_mail_conn, p_smtp_host);
+    utl_smtp.mail(l_mail_conn, p_from);
+    utl_smtp.rcpt(l_mail_conn, p_to);
   
-    UTL_SMTP.open_data(l_mail_conn);
+    utl_smtp.open_data(l_mail_conn);
     
-    UTL_SMTP.write_data(l_mail_conn, 'Date: ' || TO_CHAR(SYSDATE, 'DD-MON-YYYY HH24:MI:SS') || UTL_TCP.crlf);
-    UTL_SMTP.write_data(l_mail_conn, 'To: ' || p_to || UTL_TCP.crlf);
-    UTL_SMTP.write_data(l_mail_conn, 'From: ' || p_from || UTL_TCP.crlf);
-    UTL_SMTP.write_data(l_mail_conn, 'Subject: ' || p_subject || UTL_TCP.crlf);
-    UTL_SMTP.write_data(l_mail_conn, 'Reply-To: ' || p_from || UTL_TCP.crlf || UTL_TCP.crlf);
+    utl_smtp.write_data(l_mail_conn, 'Date: ' || to_char(sysdate, 'DD-MON-YYYY HH24:MI:SS') || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, 'To: ' || p_to || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, 'From: ' || p_from || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, 'Subject: ' || p_subject || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, 'Reply-To: ' || p_from || utl_tcp.crlf || utl_tcp.crlf);
     
-    UTL_SMTP.write_data(l_mail_conn, p_message || UTL_TCP.crlf || UTL_TCP.crlf);
-    UTL_SMTP.close_data(l_mail_conn);
+    utl_smtp.write_data(l_mail_conn, p_message || utl_tcp.crlf || utl_tcp.crlf);
+    utl_smtp.close_data(l_mail_conn);
   
-    UTL_SMTP.quit(l_mail_conn);
-  END;
+    utl_smtp.quit(l_mail_conn);
+  end;
   /
   </pre>
 
 * usage
   <pre>
-  BEGIN
+  begin
     send_mail(p_to        => '<u>recipient@email.local</u>',
               p_subject   => '<u>Test Message</u>',
               p_message   => '<u>This is a test message.</u>');
-  END;
+  end;
   /
   </pre>
