@@ -223,7 +223,7 @@
 * usage
   <pre>
   begin
-    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','<html><p>This is a test message.</p></html>')  ### cc delimiter must be ","
+    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>')  ### cc delimiter must be ","
   end;
   /
   </pre>
