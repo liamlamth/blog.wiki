@@ -13,6 +13,7 @@
 ### os operation
 * [[ os error ]]
 * [[ disk space management ]]
+* [[ remote syslog server ]]
 
 ### infrastructure
 * [[ building database ]]
