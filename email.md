@@ -164,50 +164,57 @@
                                          p_cc        in varchar2 default null,
                                          p_bcc       in varchar2 default null,
                                          p_subject   in varchar2,
-                                         p_message   in varchar2,
-                                         p_from      in varchar2 default '<u>oracle@myhost.local</u>',           ### if uncertain, recommended: mutt sender
-                                         p_smtp_host in varchar2 default '<u>smtpname.local'</u>,                ### if uncertain, recommended: /etc/postfix/main.cf >> relayhost
+                                         p_html_msg  in varchar2 default null,
+                                         p_from      in varchar2 default 'oracle@shlx13156.gpch.local',
+                                         p_smtp_host in varchar2 default 'hk2k8ex01.gpch.local',
                                          p_smtp_port in number default 25)
   as
     l_mail_conn   utl_smtp.connection;
+    l_boundary    varchar2(50) := '----=*#abc1234321cba#*=';
     
     procedure process_recipients(p_mail_conn in out utl_smtp.connection,
-                               p_list      in     varchar2)
-  as
-    l_tab string_api.t_split_array;
-  begin
-    if trim(p_list) is not null then
-      l_tab := string_api.split_text(p_list);
-      for i in 1 .. l_tab.count loop
-        utl_smtp.rcpt(p_mail_conn, trim(l_tab(i)));
-      end loop;
-    end if;
-  end;
+                                 p_list      in     varchar2)
+     as
+      l_tab string_api.t_split_array;
+    begin
+      if trim(p_list) is not null then
+        l_tab := string_api.split_text(p_list);
+        for i in 1 .. l_tab.count loop
+          utl_smtp.rcpt(p_mail_conn, trim(l_tab(i)));
+        end loop;
+      end if;
+    end;
   begin
     l_mail_conn := utl_smtp.open_connection(p_smtp_host, p_smtp_port);
     utl_smtp.helo(l_mail_conn, p_smtp_host);
     utl_smtp.mail(l_mail_conn, p_from);
     process_recipients(l_mail_conn, p_to);
-     process_recipients(l_mail_conn, p_cc);
-   process_recipients(l_mail_conn, p_bcc);
+    process_recipients(l_mail_conn, p_cc);
+    process_recipients(l_mail_conn, p_bcc);
   
     utl_smtp.open_data(l_mail_conn);
     
     utl_smtp.write_data(l_mail_conn, 'Date: ' || to_char(sysdate, 'DD-MON-YYYY HH24:MI:SS') || utl_tcp.crlf);
     utl_smtp.write_data(l_mail_conn, 'To: ' || p_to || utl_tcp.crlf);
     if trim(p_cc) is not null then
-     utl_smtp.write_data(l_mail_conn, 'CC: ' || replace(p_cc, ',', ';') || utl_tcp.crlf);
+      utl_smtp.write_data(l_mail_conn, 'CC: ' || replace(p_cc, ',', ';') || utl_tcp.crlf);
     end if;
     if trim(p_bcc) is not null then
-     utl_smtp.write_data(l_mail_conn, 'BCC: ' || replace(p_bcc, ',', ';') || utl_tcp.crlf);
-    end if;
+      utl_smtp.write_data(l_mail_conn, 'BCC: ' || replace(p_bcc, ',', ';') || utl_tcp.crlf);
+   end if;
     utl_smtp.write_data(l_mail_conn, 'From: ' || p_from || utl_tcp.crlf);
-    utl_smtp.write_data(l_mail_conn, 'Subject: ' || p_subject || utl_tcp.crlf);
-    utl_smtp.write_data(l_mail_conn, 'Reply-To: ' || p_from || utl_tcp.crlf || utl_tcp.crlf);
-   
-    utl_smtp.write_data(l_mail_conn, p_message || utl_tcp.crlf || utl_tcp.crlf);
+    utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Subject: '|| replace(utl_encode.mimeheader_encode(p_subject, 'utf8'),chr(13)||chr(10),'') || utl_tcp.crlf));
+    utl_smtp.write_data(l_mail_conn, 'Reply-To: ' || p_from || utl_tcp.crlf);
+    
+    utl_smtp.write_data(l_mail_conn, 'MIME-Version: 1.0' || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, 'Content-Type: multipart/alternative; boundary="' || l_boundary || '"' || utl_tcp.crlf || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, '--' || l_boundary || utl_tcp.crlf);
+   utl_smtp.write_data(l_mail_conn, 'Content-Type: text/html; charset="utf-8"' || utl_tcp.crlf || utl_tcp.crlf);
+     utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw(p_html_msg));
+    utl_smtp.write_data(l_mail_conn, utl_tcp.crlf || utl_tcp.crlf);
+    utl_smtp.write_data(l_mail_conn, '--' || l_boundary || '--' || utl_tcp.crlf);
+    
     utl_smtp.close_data(l_mail_conn);
-  
     utl_smtp.quit(l_mail_conn);
     end;
   /
@@ -216,7 +223,7 @@
 * usage
   <pre>
   begin
-    send_mail('recipient1@to.local','recipient2@to.local,'recipient3@to.local',null,'Test Message','This is a test message.')  ### cc delimiter must be ","
+    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','<html><p>This is a test message.</p></html>')  ### cc delimiter must be ","
   end;
   /
   </pre>
