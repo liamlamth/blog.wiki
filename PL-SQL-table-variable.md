@@ -1,6 +1,6 @@
 <pre>
 select column_value
-from   table (sys.odcivarchar2list (                                                       --odcinumberlist
+from   table (sys.odcivarchar2list (                                         --odcinumberlist
                 '<u>text_a</u>',
                 '<u>text_b</u>',
                 '<u>text_c</u>'
