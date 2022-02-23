@@ -8,7 +8,7 @@
 
 ### database feature
 * [[ data masking ]]
-* [[ output document ]]
+* [[ output file ]]
 * [[ email ]]
 * [[ PL/SQL table variable ]]
 
