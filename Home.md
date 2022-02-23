@@ -10,6 +10,7 @@
 * [[ data masking ]]
 * [[ output document ]]
 * [[ email ]]
+* [[ PL/SQL table variable ]]
 
 ### os operation
 * [[ os error ]]
