@@ -15,6 +15,7 @@
 ### os operation
 * [[ os error ]]
 * [[ disk space management ]]
+* [[ auto issue command after startup ]] (remote directory mounting)
 * [[ remote syslog server ]]
 
 ### infrastructure
