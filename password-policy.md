@@ -1,4 +1,4 @@
-#### retry faillock
+### retry faillock
 * **purpose:** temporarily lock account after number of tries. when locked, the user is still able to try login but always get denied
 * **reference:** https://chhanz.github.io/linux/2021/07/16/authselect-use-faillock/ 
 * enable
