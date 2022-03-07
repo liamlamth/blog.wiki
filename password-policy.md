@@ -17,12 +17,12 @@
   </pre>
 * checking
   <pre>
-  [root@shlx164 ~]# vi /var/log/secure
+  [root@myserver ~]# vi /var/log/secure
       <i>Mar  7 11:32:31 shlx164 sshd[1892105]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.253.204  user=testuser1</i>
       <i>Mar  7 11:32:33 shlx164 sshd[1892105]: Failed password for testuser1 from 192.168.253.204 port 56222 ssh2</i>
       <i>Mar  7 11:32:39 shlx164 sshd[1892105]: Failed password for testuser1 from 192.168.253.204 port 56222 ssh2</i>
       <i>Mar  7 11:32:41 shlx164 sshd[1892105]: pam_faillock(sshd:auth): Consecutive login failures for user testuser1 account temporarily locked</i>
-  [root@shlx164 ~]# faillock
+  [root@myserver ~]# faillock
       <i>root:                                                                           </i>
       <i>When                Type  Source                                           Valid</i>
       <i>testuser1:                                                                      </i>
