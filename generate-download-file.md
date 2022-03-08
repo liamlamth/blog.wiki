@@ -9,7 +9,7 @@
    * process point: <code>ajax callback: run this application process when requested by a page process.</code>
    * name: <code>download_file</code>
    * PL/SQL  
-     ```
+     <pre>
      Declare
          v_zip blob;
          v_file blob;
@@ -52,4 +52,4 @@
          owa_util.http_header_close;
          wpg_docload.download_file(v_zip);
      END;
-     ```
+     </pre>
