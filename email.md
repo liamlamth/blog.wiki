@@ -165,12 +165,16 @@
                                          p_bcc       in varchar2 default null,
                                          p_subject   in varchar2,
                                          p_html_msg  in varchar2 default null,
+                                         p_attach_name in varchar2 default null,
+                                         p_attach_mime in varchar2 default null,
+                                         p_attach_blob in blob default null,
                                          p_from      in varchar2 default 'oracle@shlx13156.gpch.local',
                                          p_smtp_host in varchar2 default 'hk2k8ex01.gpch.local',
                                          p_smtp_port in number default 25)
   as
     l_mail_conn   utl_smtp.connection;
     l_boundary    varchar2(50) := '----=*#abc1234321cba#*=';
+    l_step        pls_integer := 57;
     
     procedure process_recipients(p_mail_conn in out utl_smtp.connection,
                                  p_list      in     varchar2)
@@ -201,7 +205,7 @@
     end if;
     if trim(p_bcc) is not null then
       utl_smtp.write_data(l_mail_conn, 'BCC: ' || replace(p_bcc, ',', ';') || utl_tcp.crlf);
-   end if;
+    end if;
     utl_smtp.write_data(l_mail_conn, 'From: ' || p_from || utl_tcp.crlf);
     utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Subject: '|| replace(utl_encode.mimeheader_encode(p_subject, 'utf8'),chr(13)||chr(10),'') || utl_tcp.crlf));
     utl_smtp.write_data(l_mail_conn, 'Reply-To: ' || p_from || utl_tcp.crlf);
@@ -209,11 +213,24 @@
     utl_smtp.write_data(l_mail_conn, 'MIME-Version: 1.0' || utl_tcp.crlf);
     utl_smtp.write_data(l_mail_conn, 'Content-Type: multipart/alternative; boundary="' || l_boundary || '"' || utl_tcp.crlf || utl_tcp.crlf);
     utl_smtp.write_data(l_mail_conn, '--' || l_boundary || utl_tcp.crlf);
-   utl_smtp.write_data(l_mail_conn, 'Content-Type: text/html; charset="utf-8"' || utl_tcp.crlf || utl_tcp.crlf);
-     utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw(p_html_msg));
+    utl_smtp.write_data(l_mail_conn, 'Content-Type: text/html; charset="utf-8"' || utl_tcp.crlf || utl_tcp.crlf);
+    utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw(p_html_msg));
     utl_smtp.write_data(l_mail_conn, utl_tcp.crlf || utl_tcp.crlf);
+
+    if p_attach_name is not null then
+      utl_smtp.write_data(l_mail_conn, '--' || l_boundary || utl_tcp.crlf);
+      utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Content-Type: ' || p_attach_mime || '; name="' || p_attach_name || '"; charset="utf-8"' || utl_tcp.crlf));
+      utl_smtp.write_data(l_mail_conn, 'Content-Transfer-Encoding: base64' || utl_tcp.crlf);
+      utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Content-Disposition: attachment; filename="' || p_attach_name || '"' || utl_tcp.crlf || utl_tcp.crlf));
+
+      for i in 0 .. trunc((dbms_lob.getlength(p_attach_blob) - 1 )/l_step) loop
+        utl_smtp.write_data(l_mail_conn, utl_raw.cast_to_varchar2(utl_encode.base64_encode(dbms_lob.substr(p_attach_blob, l_step, i * l_step + 1))) || utl_tcp.crlf);
+      end loop;
+
+      utl_smtp.write_data(l_mail_conn, utl_tcp.crlf);
+    end if;
+
     utl_smtp.write_data(l_mail_conn, '--' || l_boundary || '--' || utl_tcp.crlf);
-    
     utl_smtp.close_data(l_mail_conn);
     utl_smtp.quit(l_mail_conn);
     end;
@@ -223,7 +240,7 @@
 * usage
   <pre>
   begin
-    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>')  ### cc delimiter must be ","
+    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>','test.png',')  ### cc delimiter must be ","
   end;
   /
   </pre>
