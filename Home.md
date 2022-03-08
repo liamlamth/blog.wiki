@@ -26,7 +26,7 @@
 * [[ apex video ]]
 * [[ general variable ]]
 * [[ attachment upload/download ]]
-* [[ how to use input/selected value ]]
+* [[ generate/download file ]]
 * [[ field type use ]]
 * [[ translation ]]
 * [[ how to use input/selected value ]]
