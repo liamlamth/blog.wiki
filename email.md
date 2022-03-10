@@ -160,21 +160,23 @@
   
 * required procedure
   <pre>
-  create or replace procedure send_mail (p_to        in varchar2,
-                                         p_cc        in varchar2 default null,
-                                         p_bcc       in varchar2 default null,
-                                         p_subject   in varchar2,
-                                         p_html_msg  in varchar2 default null,
+  create or replace procedure send_mail (p_to          in varchar2,
+                                         p_cc          in varchar2 default null,
+                                         p_bcc         in varchar2 default null,
+                                         p_subject     in varchar2,
+                                         p_html_msg    in varchar2 default null,
                                          p_attach_name in varchar2 default null,
                                          p_attach_mime in varchar2 default null,
                                          p_attach_blob in blob default null,
-                                         p_from      in varchar2 default 'oracle@shlx13156.gpch.local',
-                                         p_smtp_host in varchar2 default 'hk2k8ex01.gpch.local',
-                                         p_smtp_port in number default 25)
+                                         p_send_time   in varchar2 default null,
+                                         p_from        in varchar2 default 'oracle@shlx13156.gpch.local',
+                                         p_smtp_host   in varchar2 default 'hk2k8ex01.gpch.local',
+                                         p_smtp_port   in number default 25)
   as
     l_mail_conn   utl_smtp.connection;
     l_boundary    varchar2(50) := '----=*#abc1234321cba#*=';
     l_step        pls_integer := 57;
+    l_send_time   varchar2(100);
     
     procedure process_recipients(p_mail_conn in out utl_smtp.connection,
                                  p_list      in     varchar2)
@@ -198,7 +200,13 @@
   
     utl_smtp.open_data(l_mail_conn);
     
-    utl_smtp.write_data(l_mail_conn, 'Date: ' || to_char(sysdate, 'DD-MON-YYYY HH24:MI:SS') || utl_tcp.crlf);
+    if p_send_time is not null then
+      l_send_time := to_char( to_timestamp_tz(p_send_time,'YYYY-MM-DD'), 'Dy, DD Mon YYYY HH24:MI:SS TZHTZM','NLS_DATE_LANGUAGE=ENGLISH');
+    else
+      l_send_time := to_char( systimestamp, 'Dy, DD Mon YYYY HH24:MI:SS TZHTZM','NLS_DATE_LANGUAGE=ENGLISH');
+    end if;
+    utl_smtp.write_data(l_mail_conn, 'Date: ' || l_send_time || utl_tcp.crlf);
+
     utl_smtp.write_data(l_mail_conn, 'To: ' || p_to || utl_tcp.crlf);
     if trim(p_cc) is not null then
       utl_smtp.write_data(l_mail_conn, 'CC: ' || replace(p_cc, ',', ';') || utl_tcp.crlf);
@@ -222,11 +230,9 @@
       utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Content-Type: ' || p_attach_mime || '; name="' || p_attach_name || '"; charset="utf-8"' || utl_tcp.crlf));
       utl_smtp.write_data(l_mail_conn, 'Content-Transfer-Encoding: base64' || utl_tcp.crlf);
       utl_smtp.write_raw_data(l_mail_conn, utl_raw.cast_to_raw('Content-Disposition: attachment; filename="' || p_attach_name || '"' || utl_tcp.crlf || utl_tcp.crlf));
-
       for i in 0 .. trunc((dbms_lob.getlength(p_attach_blob) - 1 )/l_step) loop
         utl_smtp.write_data(l_mail_conn, utl_raw.cast_to_varchar2(utl_encode.base64_encode(dbms_lob.substr(p_attach_blob, l_step, i * l_step + 1))) || utl_tcp.crlf);
       end loop;
-
       utl_smtp.write_data(l_mail_conn, utl_tcp.crlf);
     end if;
 
@@ -239,8 +245,14 @@
 
 * usage
   <pre>
+  declare
+    v_blob blob;
   begin
-    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>','test.png',')  ### cc delimiter must be ","
+    send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,             ### delimiter for multiple recipients must be ","
+              'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>', 
+              'test.png','image/png',v_blob,                                                    ### (optional)
+              '2022-01-01'                                                                      ### (optional) fake send time
+              )  
   end;
   /
   </pre>
