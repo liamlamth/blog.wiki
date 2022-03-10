@@ -250,7 +250,7 @@
   begin
     send_mail('recipient1@to.local','recipient2@cc.local,recipient3@cc.local',null,             ### delimiter for multiple recipients must be ","
               'Test Message','&lt;html>&lt;p>This is a test message.&lt;/p>&lt;/html>', 
-              'test.png','image/png',v_blob,                                                    ### (optional)
+              'test.png','image/png',v_blob,                                                    ### (optional) attachment
               '2022-01-01'                                                                      ### (optional) fake send time
               )  
   end;
