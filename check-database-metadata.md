@@ -1,5 +1,43 @@
-### executing sql
-```
-select * from v$sql_monitor
-```
-### check session history: DBA_HIST_ACTIVE_SESS_HISTORY
+##### top run time session/sql
+<pre>
+select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status, 
+        ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.machine,
+        ses.sql_id,                                                                   -- check sql
+        case when ses.last_call_et >= 86400 then 'DAYS' else to_char(to_date(ses.last_call_et,'sssss'), 'HH24:MI:SS')  end runt
+  from  v$session ses   
+ where  ses.status = 'ACTIVE'
+   and  ses.username is not null
+   and  ses.audsid <> userenv('SESSIONID') 
+  order by runt desc;
+</pre>
+
+##### top cpu usage session/sql
+<pre>
+select
+se.sid,ss.module,ss.status,se.value/100 cpu_usage_sec, substr(q.sql_text,80) sql_text
+from v$session ss,v$sesstat se,
+v$statname sn, v$process p, v$sql q
+where
+se.statistic# = sn.statistic#
+and ss.sql_address = q.address
+and ss.sql_hash_value = q.hash_value
+and name like '%CPU used by this session%'
+and se.sid = ss.sid
+and ss.username !='SYS'
+and ss.username is not null
+and ss.status='ACTIVE'
+and ss.paddr=p.addr and value > 0
+order by se.value desc;
+</pre>
+
+
+#### sql body
+<pre>
+select  sql.sql_id, sql.sql_fulltext 
+from    v$sql sql
+where   sql.sql_id = '6qqjy3b218003' 
+
+--v$sql          -- recommended: faster and no share pool latch. sql body may be incomplete
+--v$sqlarea      -- v$sql groupped by hash_valuem sql_id. sql body may be incomplete
+--v$sql_text     -- separate sql body into pieces
+</pre>
