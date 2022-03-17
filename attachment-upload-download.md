@@ -5,10 +5,10 @@ SQL> alter table <u>mytable</u> add (attachment_name varchar2(100), attachment_f
 * upload attachment in form
 <pre>
 <b><u>File Browse..</u></b>
-display as:                  inline drop zone                                        ### recommend but optional
+display as:                  inline drop zone                                  ### recommend but optional
 mime type column:            ATTACHMENT_MIME                                   ### case sensitive
-filename column:             ATTACHMENT_NAME                                    ### case sensitive
-character set column:        ATTACHMENT_CHARSET                            ### case sensitive
+filename column:             ATTACHMENT_NAME                                   ### case sensitive
+character set column:        ATTACHMENT_CHARSET                                ### case sensitive
 </pre>
 * download attachment in report (classic/interactive)
 <pre>
@@ -18,4 +18,5 @@ primary key:                 ID
 mime type column:            ATTACHMENT_MIME
 filename column:             ATTACHMENT_NAME
 character set column:        ATTACHMENT_CHARSET
+download text:               #<u>column_name</u>#                                     ### dynamic name like filename, the column can be set as hidden
 </pre>
