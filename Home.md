@@ -21,6 +21,7 @@
 
 ### infrastructure
 * [[ building database ]]
+* [[ building rac ]]
 
 ### apex
 * [[ apex video ]]
