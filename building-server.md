@@ -1,0 +1,106 @@
+#### iDrac update
+* reference to server support page (e.g. R740XD support)
+* firmware
+* bios
+
+#### bonding setup
+<pre>
+[root@myserver ~] vi /etc/hostname
+
+[root@myserver ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.option "mode=balance-rr,miimon=100"
+[root@myserver ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.100/24</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.dns '<u>192.168.1.25</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.dns-search '<u>my.local</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.method manual
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port1 ifname eno1 master bond0
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname eno2 master bond0
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port3 ifname eno3 master bond0
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port4 ifname eno4 master bond0
+
+[root@myserver ~] nmcli connection up bond0
+[root@myserver ~] nmcli con up bond0-port1
+[root@myserver ~] nmcli con up bond0-port2
+[root@myserver ~] nmcli con up bond0-port3
+[root@myserver ~] nmcli con up bond0-port4
+[root@myserver ~] nmcli connection
+</pre>
+
+#### repository setup
+* auto update from repo server
+<pre>
+[root@myserver ~] vi /etc/yum.repos.d/<u>mynew.repo</u>
+    <i>[rhel-8-for-x86_64-baseos-rpms]
+    name = Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+    baseurl = <u>http://192.168.1.50/rhel8/rhel-8-for-x86_64-baseos-rpms/</u>
+    enabled = 1
+    gpgcheck = 1
+    gpgkey = <u>file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release</u>
+    metadata_expire = 86400
+    enabled_metadata = 1
+
+    [rhel-8-for-x86_64-appstream-rpms]
+    name = Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
+    baseurl = <u>http://192.168.1.50/rhel8/rhel-8-for-x86_64-appstream-rpms/</u>
+    enabled = 1
+    gpgcheck = 1
+    gpgkey = <u>file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release</u>
+    metadata_expire = 86400
+    enabled_metadata = 1
+
+    [epel]
+    name = Extra Packages for Enterprise Linux $releasever - $basearch
+    baseurl = <u>http://192.168.1.50/epel8/epel/</u>
+    enabled = 1
+    gpgcheck = 1
+    gpgkey = <u>http://192.168.1.50/epel8/RPM-GPG-KEY-EPEL-8</u>
+    metadata_expire = 86400
+    enabled_metadata = 1
+
+    [zabbix52]
+    name = Zabbix Packages for Enterprise Linux $releasever - $basearch
+    baseurl = <u>http://192.168.1.50/zabbix52/zabbix52/</u>
+    enabled = 1
+    gpgcheck = 1
+    gpgkey = <u>http://192.168.1.50/zabbix52/zabbix-official-repo.key</u>
+    metadata_expire = 86400
+    enabled_metadata = 1</i>
+[root@myserver ~] yum update
+[root@myserver ~] dnf install dnf-automatic
+    <i>upgrade_type = security
+    random_sleep = 30
+    apply_updates = yes
+    emit_via = motd</i>
+[root@myserver ~] systemctl start dnf-automatic
+[root@myserver ~] systemctl start dnf-automatic.timer
+[root@myserver ~] systemctl enable dnf-automatic.timer
+</pre>
+
+#### clock sync
+<pre>
+[root@myserver ~] vi /etc/chrony.conf
+    <i>server <u>192.168.0.11</u> iburst
+    server <u>192.168.0.12</u> iburst</i>
+[root@myserver ~] systemctl restart chronyd
+</pre>
+
+#### smtp server
+<pre>
+[root@myserver ~] yum install postfix
+[root@myserver ~] vi /etc/postfix/main.cf
+    <i>relayhost = <u>clocksync.myserver.local</u></i>
+[root@myserver ~] systemctl restart postfix
+[root@myserver ~] systemctl restart chronyd
+[root@myserver ~] systemctl enable postfix
+</pre>
+
+#### zabbix server
+<pre>
+[root@myserver ~] yum install zabbix-agent zabbix-get zabbix-sender nfs-utils
+[root@myserver ~] vi /etc/zabbix/zabbix_agentd.conf
+    <i>Server=192.168.1.51
+    ServerActive=192.168.1.51
+    Hostname=myserver.local</i>
+[root@myserver ~] systemctl start zabbix-agent
+[root@myserver ~] systemctl enable zabbix-agent
+</pre>
