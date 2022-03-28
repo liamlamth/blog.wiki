@@ -20,6 +20,7 @@
 * [[ remote syslog server ]]
 
 ### infrastructure
+* [[ building server ]]
 * [[ building database ]]
 * [[ building rac ]]
 
