@@ -103,4 +103,6 @@
     Hostname=myserver.local</i>
 [root@myserver ~] systemctl start zabbix-agent
 [root@myserver ~] systemctl enable zabbix-agent
+[root@myserver ~] systemctl stop firewalld
+[root@myserver ~] systemctl disable firewalld
 </pre>
