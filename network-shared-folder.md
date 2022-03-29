@@ -11,6 +11,7 @@
 [root@server_to_mount ~ ] mount -t nfs 192.168.1.101:/destfoler /sourcefolder    ### 192.168.1.101 is the server_being_mounted
 </pre>
   
+  
 #### /etc/exports parameter
 <pre>
 (1)  ro                      read-only to the shared folder
