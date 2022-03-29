@@ -96,7 +96,7 @@
 
 #### zabbix server
 <pre>
-[root@myserver ~] yum install zabbix-agent zabbix-get zabbix-sender nfs-utils
+[root@myserver ~] yum install zabbix-agent zabbix-get zabbix-sender
 [root@myserver ~] vi /etc/zabbix/zabbix_agentd.conf
     <i>Server=192.168.1.51
     ServerActive=192.168.1.51
