@@ -17,6 +17,7 @@
 * [[ os error ]]
 * [[ disk space management ]]
 * [[ auto issue command after startup ]] (remote directory mounting)
+* [[ network shared folder ]] (remote directory mounting)
 * [[ remote syslog server ]]
 
 ### infrastructure
