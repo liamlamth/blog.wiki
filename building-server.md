@@ -117,19 +117,17 @@
 </pre>
 
 #### oracle
-* yum install pre-installation
-* passwd oracle
-* vi /etc/selinux/config  
+<pre>
+[root@myserver ~] yum install pre-installation
+[root@myserver ~] passwd oracle
+[root@myserver ~] vi /etc/selinux/config  
     <i>SELINUX=permissive</i>
-* disable transparent huge pages
-* reboot
-* setup folder and lvm
-  <pre>
-  mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1  
-  mkdir -p /u02/oradata  
-  chown -R oracle:oinstall /u01 /u02  
-  chmod -R 775 /u01 /u02  
-  </pre>
+* disable transparent huge pages and reboot
+[root@myserver ~] mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1  
+[root@myserver ~] mkdir -p /u02/oradata  
+[root@myserver ~] chown -R oracle:oinstall /u01 /u02  
+[root@myserver ~] chmod -R 775 /u01 /u02  
 * unzip installation file to $ORACLE_HOME
-* export CV_ASSUME_DISTID=OEL7.8                                                                     ### avoid error: java.lang.nullpointerexception
-* ./runInstaller                                                                                     ### privilege setting: choose "dba" for all role
+[root@myserver ~] export CV_ASSUME_DISTID=OEL7.8                                                                     ### avoid error: java.lang.nullpointerexception
+[root@myserver ~] ./runInstaller                                                                                     ### privilege setting: choose "dba" for all role
+</pre>
