@@ -106,3 +106,12 @@
 [root@myserver ~] systemctl stop firewalld
 [root@myserver ~] systemctl disable firewalld
 </pre>
+
+#### xwindows setup
+* putty >> enable x11 forwarding: checked
+* putty >> xdisplay location: 0.0
+* pc used to remote server >> C:\Program Files (x86)\Xming\X0.hosts: add second line 192.168.1.100    ### 192.168.1.100 = server
+<pre>
+[root@myserver ~] xhost +192.168.1.10                                                                 ### 192.168.1.10 = PC used to remote server
+[root@myserver ~] export DISPLAY=192.168.1.10:0.0;
+</pre>
