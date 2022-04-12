@@ -7,7 +7,7 @@ select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status,
   from  v$session ses   
  where  ses.status = 'ACTIVE'
    and  ses.username is not null
-   and  ses.audsid <> userenv('SESSIONID') 
+   and  ses.audsid &lt;> userenv('SESSIONID') 
   order by runt desc;
 </pre>
 
