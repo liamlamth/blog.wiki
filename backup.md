@@ -13,7 +13,7 @@
    <pre>
    [oracle@myserver ~]$ rman target /
    RMAN> startup nomount;
-   RMAN> restore controlfile from '<u>/backup/control_CMPD_20220101001001.ctl</u>';
+   RMAN> restore controlfile from '<u>/backup/control_DBNAME_20220101001001.ctl</u>';
    RMAN> alter database mount;
    RMAN> set decryption identified by <u>decrypt_password</u>;
    RMAN> restore database;
