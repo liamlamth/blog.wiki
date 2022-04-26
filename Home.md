@@ -3,7 +3,6 @@
 * [[ reboot/startup/shutdown ]]
 * [[ patching ]]
 * [[ check database metadata ]]
-* [[ script template ]]
 * [[ sql tuning and check ]]
 * [[ backup ]]
 
