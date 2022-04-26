@@ -1,0 +1,31 @@
+* can be used for mutt
+<pre>
+set pagesize 66
+set linesize 160
+set markup HTML on
+
+ttitle center '***** Tablespace Storage Information Report *****' skip1 -
+       center '*****     for ' dbname ' on ' date '      *****' skip 2
+
+column DATABASE_NAME heading 'Database|Name'                                    format a10 word_wrapped
+column TABLESPACE_NAME heading 'Tablespace Name'                                format a18 word_wrapped
+column FILE_NAME heading 'File Name'                                            format a50 word_wrapped
+column USED_GB heading 'File Size|(GB)' justify right                           format 999999.99
+column MAX_GB heading 'MAX SIZE|(GB)' justify right                             format 999999
+column FREE_P heading 'Free|(%)' justify right                                  format 990.0
+column AUTOEXTENSIBLE heading 'Auto|Extend'                                     format a6
+column STATUS heading 'Status'                                                  format a10
+
+select  b.name database_name, a.tablespace_name, a.file_name,
+        to_char(round(a.bytes/1024/1024/1024,2),9999990.99) used_gb,
+        round(a.maxbytes/1024/1024/1024) max_gb,
+        to_char(round((1-bytes/a.maxbytes)*100,1),990.9) free_p,
+        a.autoextensible,
+        a.status
+from cdb_data_files a
+left join v$containers b on a.con_id=b.con_id
+order by a.con_id, (1-bytes/a.maxbytes);
+
+set markup HTML off
+exit
+</pre>
