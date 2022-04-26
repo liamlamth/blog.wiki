@@ -21,6 +21,10 @@
 * [[ network shared folder ]] (remote directory mounting)
 * [[ remote syslog server ]]
 
+### scripting
+* [[ dba script ]]
+* [[ backup script - cdb/pdb ]]
+
 ### infrastructure
 * [[ building server ]]
 * [[ building database ]]
