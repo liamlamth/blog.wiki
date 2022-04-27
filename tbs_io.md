@@ -1,22 +1,20 @@
 <pre>
-set pagesize 60
-set linesize 160
-set feedback off
+set pages 60
+set lin 160
+set feed off
 set termout off
 
-col DATABASE_NAME heading 'Database|Name'       for a10 word_wrapped
-col TABLESPACE_NAME heading 'Tablespace Name'   for a18 word_wrapped
-col FILE_NAME heading 'File Name'               for a50 word_wrapped
-col phyrds heading "Physical|Reads"             for 999,999,999
-col phywrts heading "Physical|Writes"           for 999,999,999
-col totals heading "Total I/O"                  for 9,999,999,999
-col today new_value date
-col name new_value dbname
+col DATABASE_NAME       hea 'Database|Name'     for a10 word_wrapped
+col TABLESPACE_NAME     hea 'Tablespace Name'   for a18 word_wrapped
+col FILE_NAME           hea 'File Name'         for a50 word_wrapped
+col phyrds              hea "Physical|Reads"    for 999,999,999
+col phywrts             hea "Physical|Writes"   for 999,999,999
+col totals              hea "Total I/O"         for 9,999,999,999
+col db_info             new_v db_info
 
-select to_char(sysdate, 'YYYY-MM-DD') today from dual;
-select name from v$database;
-ttitle center 'Disk I/O Report' skip1 -
-       center 'for ' dbname ' on ' date skip 2
+select  'for '||name||' on '||to_char(sysdate, 'YYYY-MM-DD') db_info from v$database;
+tti ce '**********       Disk I/O Report       **********' s 1 -
+    ce '**********   'db_info'   **********' s 2
 set termout on
 
 select  name database_name, tablespace_name,
