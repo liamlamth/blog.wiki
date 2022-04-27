@@ -32,8 +32,7 @@ order by se.value desc;
 <pre>
 select  sql.sql_id, sql.sql_fulltext
 from    v$sql sql
-where   sql.sql_id = '6qqjy3b218003'
-
+where   sql.sql_id = '6qqjy3b218003';
 --v$sql          -- recommended: faster and no share pool latch. sql body may be incomplete
 --v$sqlarea      -- v$sql groupped by hash_valuem sql_id. sql body may be incomplete
 --v$sql_text     -- separate sql body into pieces
