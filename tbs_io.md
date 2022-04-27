@@ -2,7 +2,6 @@
 set pagesize 60
 set linesize 160
 set feedback off
-set echo off
 set termout off
 
 col DATABASE_NAME heading 'Database|Name'       for a10 word_wrapped
