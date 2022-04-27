@@ -7,9 +7,9 @@ set termout off
 col DATABASE_NAME       hea 'Database|Name'     for a10 word_wrapped
 col TABLESPACE_NAME     hea 'Tablespace Name'   for a18 word_wrapped
 col FILE_NAME           hea 'File Name'         for a50 word_wrapped
-col phyrds              hea "Physical|Reads"    for 999,999,999
-col phywrts             hea "Physical|Writes"   for 999,999,999
-col totals              hea "Total I/O"         for 9,999,999,999
+col phyrds              hea 'Physical|Reads'    for 999,999,999
+col phywrts             hea 'Physical|Writes'   for 999,999,999
+col totals              hea 'Total I/O'         for 9,999,999,999
 col db_info             new_v db_info
 
 select  'for '||name||' on '||to_char(sysdate, 'YYYY-MM-DD') db_info from v$database;
