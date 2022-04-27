@@ -16,15 +16,17 @@ column FREE_P heading 'Free|(%)' justify right                                  
 column AUTOEXTENSIBLE heading 'Auto|Extend'                                     format a6
 column STATUS heading 'Status'                                                  format a10
 
-select  b.name database_name, a.tablespace_name, a.file_name,
-        to_char(round(a.bytes/1024/1024/1024,2),9999990.99) used_gb,
-        round(a.maxbytes/1024/1024/1024) max_gb,
-        to_char(round((1-bytes/a.maxbytes)*100,1),990.9) free_p,
+select  b.name database_name, a.tablespace_name, 
+        decode(count(a.file_name), 2, '2+ Files', min(a.file_name)) file_Name,
+        to_char(round(sum(a.bytes)/1024/1024/1024,2),9999990.99) used_gb,
+        round(sum(a.maxbytes)/1024/1024/1024) max_gb,
+        to_char(round((1-sum(bytes)/sum(a.maxbytes))*100,1),990.9) free_p,
         a.autoextensible,
         a.status
 from cdb_data_files a
 left join v$containers b on a.con_id=b.con_id
-order by a.con_id, (1-bytes/a.maxbytes);
+group by b.name, a.tablespace_name, a.autoextensible, a.status, a.con_id
+order by a.con_id, (1-sum(bytes)/sum(a.maxbytes));
 
 set markup HTML off
 exit
