@@ -1,26 +1,24 @@
 * can be used for mutt
 <pre>
-set pagesize 60
-set linesize 160
-set feedback off
+set pages 60
+set lin 160
 set markup HTML on
 set termout off
+set feed off
 
-col DATABASE_NAME       heading 'Database|Name'                         for a10 word_wrapped
-col TABLESPACE_NAME     heading 'Tablespace Name'                       for a18 word_wrapped
-col FILE_NAME           heading 'File Name'                             for a50 word_wrapped
-col USED_GB             heading 'File Size|(GB)'        justify right   for 999999.99
-col MAX_GB              heading 'MAX SIZE|(GB)'         justify right   for 999999
-col FREE_P              heading 'Free|(%)'              justify right   for 990.0
-col AUTOEXTENSIBLE      heading 'Auto|Extend'                           for a6
-col STATUS              heading 'Status'                                for a10
-col today       new_value date
-col name        new_value dbname
+col DATABASE_NAME       hea 'Database|Name'             for a10 word_wrapped
+col TABLESPACE_NAME     hea 'Tablespace Name'           for a18 word_wrapped
+col FILE_NAME           hea 'File Name'                 for a50 word_wrapped
+col USED_GB             hea 'File Size|(GB)'    jus r   for 999999.99
+col MAX_GB              hea 'MAX SIZE|(GB)'     jus r   for 999999
+col FREE_P              hea 'Free|(%)'          jus r   for 990.0
+col AUTOEXTENSIBLE      hea 'Auto|Extend'               for a6
+col STATUS              hea 'Status'                    for a10
+col db_info             new_v db_info
 
-select to_char(sysdate, 'YYYY-MM-DD') today from dual;
-select name from v$database;
-ttitle center '***** Tablespace Storage Information Report *****' skip1 -
-       center '*****      for ' dbname ' on ' date '      *****' skip 2
+select  'for '||name||' on '||to_char(sysdate, 'YYYY-MM-DD') db_info from v$database;
+tti ce '********** Tablespace Storage Information Report **********' s 1 -
+    ce '**********        'db_info'        **********' s 2
 set termout on
 
 select  b.name database_name, a.tablespace_name, 
