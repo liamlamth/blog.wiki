@@ -20,7 +20,7 @@ col name        new_value dbname
 select to_char(sysdate, 'YYYY-MM-DD') today from dual;
 select name from v$database;
 ttitle center '***** Tablespace Storage Information Report *****' skip1 -
-       center '*****     for ' dbname ' on ' date '      *****' skip 2
+       center '*****      for ' dbname ' on ' date '      *****' skip 2
 set termout on
 
 select  b.name database_name, a.tablespace_name, 
