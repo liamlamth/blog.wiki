@@ -17,7 +17,7 @@ column AUTOEXTENSIBLE heading 'Auto|Extend'                                     
 column STATUS heading 'Status'                                                  format a10
 
 select  b.name database_name, a.tablespace_name, 
-        decode(count(a.file_name), 2, '2+ Files', min(a.file_name)) file_name,
+        decode(count(a.file_name), 1, min(a.file_name), '2+ Files') file_name,
         to_char(round(sum(a.bytes)/1024/1024/1024,2),9999990.99) used_gb,
         round(sum(a.maxbytes)/1024/1024/1024) max_gb,
         to_char(round((1-sum(bytes)/sum(a.maxbytes))*100,1),990.9) free_p,
