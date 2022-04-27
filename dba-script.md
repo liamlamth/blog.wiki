@@ -1,2 +1,2 @@
 * [[ runsql ]]
-* [[ ls_tbs ]]
+* [[ tbs_size ]]
