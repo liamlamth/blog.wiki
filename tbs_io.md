@@ -1,3 +1,4 @@
+<pre>
 set pagesize 60
 set linesize 160
 set feedback off
@@ -36,3 +37,4 @@ group by name, tablespace_name, con_id
 order by con_id, totals desc;
 
 exit
+</pre>
