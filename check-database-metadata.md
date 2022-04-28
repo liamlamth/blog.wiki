@@ -1,13 +1,13 @@
 ##### top run time session/sql
 <pre>
 select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status, 
-        ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.machine,
+        ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.event, ses.wait_class,
         ses.sql_id,                                                                   -- check sql
         case when ses.last_call_et >= 86400 then 'DAYS' else to_char(to_date(ses.last_call_et,'sssss'), 'HH24:MI:SS') end runt
 from    v$session ses   
 where   ses.status = 'ACTIVE'
     and ses.username is not null
-    and ses.audsid &lt;> userenv('SESSIONID') 
+    and ses.audsid <> userenv('SESSIONID') 
 order by runt desc;
 </pre>
 
