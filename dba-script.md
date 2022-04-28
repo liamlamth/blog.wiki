@@ -1,5 +1,5 @@
 * [[ runsql ]]
 * [[ tbs_size ]]
 * [[ tbs_io ]]
-* [[ hit_ratio ]]
-* [[ sga ]]
+* [[ hit_ratio ]] //working
+* [[ sga ]] //working
