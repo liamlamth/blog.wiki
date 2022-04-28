@@ -40,15 +40,14 @@ where   sql.sql_id = '6qqjy3b218003';
 
 ##### session sql history
 <pre>
-select  a.*, b.sql_fulltext
+select      a.*, b.sql_fulltext
 from        ( select max(sample_id) last_id,max(sample_time) last_time, sql_id
               from v$active_session_history 
               where session_id = '450' and session_serial# = '23929' 
-              group by sql_id 
-            ) a
+              group by sql_id ) a
 left join   ( select sql_id, sql_fulltext, row_number() over (partition by sql_id order by sql_id) as r_num 
               from v$sql) b on a.sql_id = b.sql_id
-where   r_num = 1
+where       r_num = 1
 order by a.last_time desc;
 </pre>
 
