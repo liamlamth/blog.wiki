@@ -38,6 +38,18 @@ where   sql.sql_id = '6qqjy3b218003';
 --v$sql_text     -- separate sql body into pieces
 </pre>
 
+##### session sql history
+<pre>
+select  a.*, b.sql_id, b.sql_fulltext
+from    (select max(sample_id) last_id,max(sample_time) last_time, sql_id
+         from v$active_session_history 
+         where session_id = '450' and session_serial# = '35963' 
+         group by sql_id 
+        ) a
+left join v$sql b on a.sql_id = b.sql_id
+order by last_time desc;
+</pre>
+
 ##### table size (included lob)
 <pre>
 select  sum(bytes)/1024/1024/1024 size_in_gb
