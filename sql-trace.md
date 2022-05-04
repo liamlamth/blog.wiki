@@ -3,6 +3,13 @@
 sql> @$ORACLE_HOME/rdbms/admin/awrrpt
 </pre>
 
+### dba_hist_snapshot
+<pre>
+select sql_id, module, executions_total, executions_delta, elapsed_time_total, elapsed_time_delta, elapsed_time_total/executions_total elapsed_time_per_exec 
+from dba_hist_sqlstat 
+where sql_id = '4mv17tgyqvyjf' order by 7
+</pre>
+
 ### tkprof
 * enable tracing
 <pre>
