@@ -4,6 +4,7 @@
 * [[ patching ]]
 * [[ check database metadata ]]
 * [[ sql trace ]]
+* [[ sql tuning ]]
 * [[ backup ]]
 
 ### database feature
