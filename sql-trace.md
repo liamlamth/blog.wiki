@@ -1,3 +1,8 @@
+### AWR report
+<pre>
+sql> @$ORACLE_HOME/rdbms/admin/awrrpt
+</pre>
+
 ### tkprof
 * enable tracing
 <pre>
