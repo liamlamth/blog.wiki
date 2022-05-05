@@ -2,7 +2,7 @@
 * [[ ora-error ]]
 * [[ reboot/startup/shutdown ]]
 * [[ patching ]]
-* [[ check database metadata ]]
+* [[ dba view ]]
 * [[ sql trace ]]
 * [[ sql tuning ]]
 * [[ backup ]]
