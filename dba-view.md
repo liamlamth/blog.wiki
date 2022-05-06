@@ -1,12 +1,16 @@
 ##### top run time session/sql
 <pre>
-select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status, 
-        ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.event, ses.wait_class,
-        ses.sql_id,                                                                   -- check sql
-        case when ses.last_call_et >= 86400 then 'DAYS' else to_char(to_date(ses.last_call_et,'sssss'), 'HH24:MI:SS') end runt
-from    v$session ses   
-where   ses.status = 'ACTIVE'
-    and ses.username is not null
+select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status 
+       ,ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.event, ses.wait_class
+       ,case when ses.last_call_et >= 86400 then 'DAYS' 
+             else to_char(to_date(ses.last_call_et,'sssss'), 'HH24:MI:SS') 
+             end runt
+       ,ses.sql_id
+       ,sql.sql_fulltext
+from    v$session ses
+left join  (select distinct sql_id, dbms_lob.substr(sql_fulltext, 50) sql_fulltext from v$sql ) sql on ses.sql_id=sql.sql_id
+where   ses.username is not null
+    and ses.status = 'ACTIVE'
     and ses.audsid <> userenv('SESSIONID') 
 order by runt desc;
 </pre>
@@ -31,8 +35,10 @@ order by se.value desc;
 ##### sql body
 <pre>
 select  sql.sql_id, sql.sql_fulltext
+      , elapsed_time*0.000001 elapsed_sec, is_bind_aware, is_bind_sensitive, is_shareable
+      , executions, fetches 
 from    v$sql sql
-where   sql.sql_id = '6qqjy3b218003';
+where   sql.sql_id = '3dncf7kz8thua';
 --v$sql          -- recommended: faster and no share pool latch. sql body may be incomplete
 --v$sqlarea      -- v$sql groupped by hash_valuem sql_id. sql body may be incomplete
 --v$sql_text     -- separate sql body into pieces
