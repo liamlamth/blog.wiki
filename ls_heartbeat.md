@@ -2,7 +2,7 @@
 #DEFINE REGULAR VARIABLES
 export ORACLE_HOME=<u>/u01/app/oracle/product/19.0.0/dbhome_1</u>
 export PATH=/usr/sbin:/usr/local/bin:$ORACLE_HOME/bin:$PATH
-LOG=/operation/log/`basename $0|sed 's/.ksh/.log/'`
+LOG=<u>/operation/log/</u>`basename $0|sed 's/.ksh/.log/'`
 NOW=$(expr `date +%H%M` + 0)
 
 #DEFINE TNSNAMES
