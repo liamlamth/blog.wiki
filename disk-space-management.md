@@ -106,7 +106,9 @@ Command (m for help): w
 * reduce existing file number; or rebuild filesystem to extend inode (harder method)
 
 #### extend swap
+<pre>
 [root@myserver ~]# swapoff -v <u>/dev/mapper/os-swap</u>
 [root@myserver ~]# lvextend -L +10G <u>/dev/mapper/os-swap</u>
 [root@myserver ~]# mkswap <u>/dev/os/swap</u>
 [root@myserver ~]# swapon -va
+</pre>
