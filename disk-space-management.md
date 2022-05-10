@@ -104,3 +104,9 @@ Command (m for help): w
 #### extend inode
 * insufficient space issue could happen in ext filesystem
 * reduce existing file number; or rebuild filesystem to extend inode (harder method)
+
+#### extend swap
+[root@myserver ~]# swapoff -v <u>/dev/mapper/os-swap</u>
+[root@myserver ~]# lvextend -L +10G <u>/dev/mapper/os-swap</u>
+[root@myserver ~]# mkswap <u>/dev/os/swap</u>
+[root@myserver ~]# swapon -va
