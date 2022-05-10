@@ -37,10 +37,23 @@ DGMGRL> edit database <u>pri_db</u> set state='ONLINE';
 </pre>
 
 #### datapatch result  
-  <pre>
-  set lin 170
-  select install_id, patch_id, patch_type, action, status, action_time from dba_registry_sqlpatch;
-  </pre>
+<pre>
+set lin 170
+select install_id, patch_id, patch_type, action, status, action_time from dba_registry_sqlpatch;
+</pre>
+
+<details>
+<summary>ORA-04031: unable to allocate 4096 bytes of shared memory</summary>
+<pre>
+ORA-04031: unable to allocate 4096 bytes of shared memory ("java pool","oracle/aurora/rdbms/Handle","JOXLE^7214e98f",":SGAClass")
+ORA-06512: at "SYS.DBMS_JAVA", line 587
+ORA-06512: at line 1
+</pre>
+<b>solution:</b> alter system set memory_max_target=8G scope=spfile;
+
+***
+
+</details>
 
 <details>
 <summary>ORA-65033: a common privilege may not be granted or revoked on a local object</summary>
