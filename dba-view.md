@@ -1,44 +1,63 @@
 ##### top run time session/sql
 <pre>
-select  ses.sid, ses.serial#, ses.process, ses.machine, ses.program, ses.status 
-       ,ses.osuser, nvl(ses.username,'ORACLE PROC') username, ses.event, ses.wait_class
-       ,case when ses.last_call_et >= 86400 then 'DAYS' 
-             else to_char(to_date(ses.last_call_et,'sssss'), 'HH24:MI:SS') 
-             end runt
-       ,ses.sql_id
-       ,sql.sql_fulltext
-from    v$session ses
-left join  (select distinct sql_id, dbms_lob.substr(sql_fulltext, 50) sql_fulltext from v$sql ) sql on ses.sql_id=sql.sql_id
-where   ses.username is not null
-    and ses.status = 'ACTIVE'
-    and ses.audsid <> userenv('SESSIONID') 
+select distinct ss.sid, ss.serial#, ss.program
+--             ,ss.process, ss.machine
+               ,ss.osuser, ss.username, ss.wait_class
+               ,case when ss.last_call_et >= 86400 then 'DAYS' 
+                     else to_char(to_date(ss.last_call_et,'sssss'), 'HH24:MI:SS') 
+                     end runt
+               ,ss.sql_id
+               ,substr(q.sql_text,0,80) sql_text
+from        v$session ss
+left join   v$sql q on ss.sql_id=q.sql_id
+where       ss.username is not null
+        and ss.username <> 'SYS'
+        and ss.status = 'ACTIVE'
+        and ss.audsid <> userenv('SESSIONID') 
 order by runt desc;
 </pre>
 
 ##### top cpu usage session/sql
 <pre>
-select  se.sid, ss.module, ss.status, se.value/100 cpu_usage_sec, substr(q.sql_text,80) sql_text
-from    v$session ss, v$sesstat se, v$statname sn, v$process p, v$sql q
-where   se.statistic# = sn.statistic#
-    and ss.sql_address = q.address
-    and ss.sql_hash_value = q.hash_value
-    and name like '%CPU used by this session%'
-    and se.sid = ss.sid
-    and ss.username != 'SYS'
+select  distinct ss.sid, ss.serial#, ss.program, ss.osuser
+                ,st.value/100 cpu_usage_sec
+                ,q.sql_id, substr(q.sql_text,0,80) sql_text
+from    v$session ss 
+inner join  v$sesstat st on ss.sid = st.sid
+inner join  v$statname sn on st.statistic# = sn.statistic#
+left join   v$sql q on ss.sql_id = q.sql_id
+where   sn.name like '%CPU used by this session%'
     and ss.username is not null
+    and ss.username <> 'SYS'
     and ss.status = 'ACTIVE'
-    and ss.paddr = p.addr
-    and value > 0
-order by se.value desc;
+    and st.value > 0
+order by cpu_usage_sec desc;
+</pre>
+
+##### blocking
+<pre>
+-- the blocker sql may not be the blocking sql
+select level, lpad(' ', (level-1)*2, ' ') || osuser as osuser
+      ,ss.username, ss.sid, ss.serial#, ss.program
+--    ,ss.lockwait, ss.status, ss.machine                       --v$lock.kaddr
+      ,ss.sql_id,substr(q.sql_text,0,80) sql_text
+from   v$session ss
+left join v$sql q on ss.sql_id = q.sql_id
+where  level > 1
+or     exists (select 1
+               from   v$session
+               where  blocking_session = ss.sid)
+connect by prior ss.sid = ss.blocking_session
+start with ss.blocking_session is null;
 </pre>
 
 ##### sql body
 <pre>
-select  sql.sql_id, sql.sql_fulltext
+select  q.sql_id, q.sql_fulltext
       , elapsed_time*0.000001 elapsed_sec, is_bind_aware, is_bind_sensitive, is_shareable
       , executions, fetches 
-from    v$sql sql
-where   sql.sql_id = '3dncf7kz8thua';
+from    v$sql q
+where   q.sql_id = '<u>3dncf7kz8thua</u>';
 --v$sql          -- recommended: faster and no share pool latch. sql body may be incomplete
 --v$sqlarea      -- v$sql groupped by hash_valuem sql_id. sql body may be incomplete
 --v$sql_text     -- separate sql body into pieces
