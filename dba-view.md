@@ -76,6 +76,16 @@ where       r_num = 1
 order by a.last_time desc;
 </pre>
 
+##### top temp tablespace usage sql
+<pre>
+select  temp_space_allocated,sql_id,
+        a.* 
+from    dba_hist_active_sess_history a 
+where   temp_space_allocated is not null
+and     to_char(cast(sample_time as date),'yyyymmdd') = '20220511'
+order by 1 desc;
+</pre>
+
 ##### table size (included lob)
 <pre>
 select  sum(bytes)/1024/1024/1024 size_in_gb
