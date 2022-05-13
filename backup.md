@@ -1,3 +1,186 @@
+#### multitenant database backup script
+<details>
+<summary>cdb including pdbs</summary>
+<pre>
+#!/bin/ksh
+
+SID=$1
+LOG=<u>/operation/log/</u>dbbackupFULL_$1_$(date '+%Y%m%d').log
+
+(
+if [ -z $1 ]; then
+  echo "Usage: dbbackupFULL.sh [ORACLE_SID]"
+  echo "e.g.: dbbackupFULL.sh <u>DB_NAME</u>"
+  echo "Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+  exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${SID}$ | awk '{print $1}' | tail -1) != $(whoami) ]; then
+  echo "Please use Oracle user to execute this script"
+  echo " Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+  exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${SID}$ | wc -l) -eq 0 ]; then
+        echo "[ $(date "+%F %H:%M:%S") ] Database is not running"
+        echo " Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+        exit 1
+fi
+
+export PATH=/usr/local/bin:$PATH;
+export ORACLE_SID=$SID
+export ORACLE_PDB_SID=$SID
+export ORAENV_ASK=NO
+. oraenv
+
+export NLS_DATE_FORMAT="dd-mon-yyyy hh24:mi:ss"
+ENCRYPT_KEY=$(cat <u>/operation/par/rman_encrypt.db</u>)
+CURR_DATE=$(date "+%Y%m%d")
+CURR_DATE_LONG=`date "+%Y%m%d%H%M%S"`
+LOCALHOUSEKEEPDATE=`date -d "1 day ago" "+%Y%m%d"`
+REMOTEHOUSEKEEPDATE=`date -d "3 day ago" "+%Y%m%d"`
+
+DBBKDATADIR=<u>/backup/DB</u>/FULL/$ORACLE_SID/$CURR_DATE/
+
+BACKUPLEVEL=0
+BACKUPTAG="_db_full_bk"
+ARCHIVELOGTAG="_arc_full_bk"
+
+ssh -q <u>root@192.168.1.99</u> "rm -rf <u>/remote/backupfolder/$ORACLE_SID/DB/FULL/</u>*"
+ssh -q <u>root@192.168.1.90</u> "mkdir -p <u>/remote/backupfolder/$ORACLE_SID/DB/FULL/</u>"
+rm -rf <u>/backup/DB/</u>FULL/$ORACLE_SID/$LOCALHOUSEKEEPDATE
+
+if [ ! -d "$DBBKDATADIR" ]; then
+echo "[ $(date "+%F %H:%M:%S") ] Folder of $DBBKDATADIR does not exist, create now"
+mkdir -p $DBBKDATADIR
+fi
+
+echo "[ $(date "+%F %H:%M:%S") ] Start Database hot Backup - ${ORACLE_SID}"
+
+rman << EOF
+connect target /;
+crosscheck archivelog all;
+delete noprompt expired archivelog all;
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+CONFIGURE BACKUP OPTIMIZATION OFF;
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR device type disk to '${DBBKDATADIR}/${ORACLE_SID}_autoctl_%F.bkp';
+CONFIGURE DEVICE TYPE DISK PARALLELISM 4 BACKUP TYPE TO COMPRESSED BACKUPSET;
+configure compression algorithm 'MEDIUM';
+CONFIGURE CHANNEL 1 DEVICE TYPE DISK CLEAR;
+CONFIGURE CHANNEL 2 DEVICE TYPE DISK CLEAR;
+CONFIGURE CHANNEL 3 DEVICE TYPE DISK CLEAR;
+CONFIGURE CHANNEL 4 DEVICE TYPE DISK CLEAR;
+CONFIGURE CHANNEL 1 DEVICE TYPE DISK FORMAT '${DBBKDATADIR}/%d_%T_%t_%s.bkp';
+CONFIGURE CHANNEL 2 DEVICE TYPE DISK FORMAT '${DBBKDATADIR}/%d_%T_%t_%s.bkp';
+CONFIGURE CHANNEL 3 DEVICE TYPE DISK FORMAT '${DBBKDATADIR}/%d_%T_%t_%s.bkp';
+CONFIGURE CHANNEL 4 DEVICE TYPE DISK FORMAT '${DBBKDATADIR}/%d_%T_%t_%s.bkp';
+alter system archive log current;
+set encryption on identified by ${ENCRYPT_KEY} only;
+configure snapshot controlfile name to '${DBBKDATADIR}/control_${ORACLE_SID}_${CURR_DATE_LONG}.ctl';
+backup as compressed backupset incremental level ${BACKUPLEVEL} database tag=${ORACLE_SID}${BACKUPTAG} include current controlfile plus archivelog tag=${ORACLE_SID}${ARCHIVELOGTAG};
+CONFIGURE ARCHIVELOG DELETION POLICY TO APPLIED ON ALL STANDBY;
+DELETE noprompt ARCHIVELOG ALL BACKED UP 2 TIMES to device type disk;
+EOF
+
+if [ $? -ne 0 ]; then
+        echo "."|/usr/bin/mutt -s "[ $(date "+%F %H:%M:%S") ] [DB Backup] ${ORACLE_SID} DBs Backup Error" -- db_adm
+        exit 1
+else
+        sqlplus / as sysdba << EOF
+create pfile='${DBBKDATADIR}/init_${ORACLE_SID}_${CURR_DATE_LONG}.ora' from spfile;
+EOF
+        echo "[ $(date "+%F %H:%M:%S") ] End Database hot Backup - ${ORACLE_SID}"
+fi
+) > $LOG
+
+CHKBACKUPLOG=`cat $LOG | grep ORA- | wc -l`
+if [ $CHKBACKUPLOG -ne 0 ]; then
+        echo "."|/usr/bin/mutt -s "[DB Backup] $1 Backup Error - `date +'%Y-%m-%d'`" -i ${LOG} -- db_adm
+else
+        echo "."|/usr/bin/mutt -s "[DB Backup] $1 Backup Completed - `date +'%Y-%m-%d'`" -i ${LOG} -- db_adm
+        /usr/bin/rsync -avSz --delete --stats --human-readable -e "ssh -p 22 -o StrictHostKeyChecking=no" <u>/backup/DB/</u>FULL/$ORACLE_SID/ <u>admin</u>@<u>192.168.1.99</u>:<u>/remote/backupfolder/</u>$ORACLE_SID/DB/FULL/
+fi
+</pre>
+</details>
+<details>
+<summary>pdb</summary>
+<pre>
+#!/bin/ksh
+
+LOG=<u>/operation/log/</u>dbbackupPDB_$2_`date '+%Y%m%d'`.log
+
+(
+if [ $# -ne 2 ]; then
+  echo "Usage: dbbackupPDB.sh [ORACLE_SID] [PDB_NAME]"
+  echo "e.g.: dbbackupPDB.sh <u>CDB_NAME</u> <u>PDB_NAME</u>"
+  echo "Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+  exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${1}$ | awk '{print $1}' | tail -1) != $(whoami) ]; then
+  echo "Please use Oracle user to execute this script"
+  echo "Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+  exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${1}$ | wc -l) -eq 0 ]; then
+        echo "[ $(date "+%F %H:%M:%S") ] Database is not running"
+        echo " Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+        exit 1
+fi
+
+export PATH=/usr/local/bin:$PATH;
+export ORACLE_SID=$1
+export ORACLE_PDB_SID=$1
+export ORAENV_ASK=NO
+. oraenv
+
+export PDB_SID=$2
+
+export NLS_DATE_FORMAT="dd-mon-yyyy hh24:mi:ss"
+ENCRYPT_KEY=$(cat <u>/operation/par/rman_encrypt.db</u>)
+CURR_DATE=$(date "+%Y%m%d")
+CURR_DATE_LONG=$(date "+%Y%m%d%H%M%S")
+LOCALHOUSEKEEPDATE=$(date -d "1 day ago" "+%Y%m%d")
+REMOTEHOUSEKEEPDATE=$(date -d "3 day ago" "+%Y%m%d")
+
+DBBKDATADIR=<u>/backup/DB</u>/PDB/$PDB_SID/$CURR_DATE/
+
+ssh -q <u>root</u>@<u>192.168.1.99</u> "rm -rf <u>/remote/backupfolder/</u>$ORACLE_SID/DB/PDB/$PDB_SID/*"
+ssh -q <u>root</u>@<u>192.168.3.146</u> "mkdir -p <u>/remote/backupfolder/</u>$ORACLE_SID/DB/PDB/$PDB_SID"
+rm -rf <u>/backup/DB/</u>PDB/$PDB_SID/$LOCALHOUSEKEEPDATE
+
+if [ ! -d "$DBBKDATADIR" ]; then
+echo "[ $(date "+%F %H:%M:%S") ] Folder of $DBBKDATADIR is not existed, create now"
+mkdir -p $DBBKDATADIR
+fi
+
+echo "[ $(date "+%F %H:%M:%S") ] Start PDB Database hot Backup - $PDB_SID"
+
+rman << EOF
+connect target sys/$ORACLE_PDB_SID;
+configure compression algorithm 'MEDIUM';
+BACKUP pluggable database $PDB_SID FORMAT '${DBBKDATADIR}/%d_${PDB_SID}_%T_%t_%s.bkp';
+EOF
+
+if [ $? -ne 0 ]; then
+        echo "."|/usr/bin/mutt -s "[ $(date "+%F %H:%M:%S") ] [PDB DB Backup] ${PDB_SID} DBs Backup Error" -- db_adm
+        exit 1
+else
+        echo "[ $(date "+%F %H:%M:%S") ] End PDB Database hot Backup - ${PDB_SID}"
+fi
+) > $LOG
+
+CHKBACKUPLOG=`cat $LOG | grep ORA- | wc -l`
+if [ $CHKBACKUPLOG -ne 0 ]; then
+        echo "."|/usr/bin/mutt -s "[DB Backup] $PDB_SID Backup Error - `date +'%Y-%m-%d'`" -i ${LOG} -- db_adm
+else
+        echo "."|/usr/bin/mutt -s "[DB Backup] $PDB_SID Backup Completed - `date +'%Y-%m-%d'`" -i ${LOG} -- db_adm
+        /usr/bin/rsync -avSz --delete --stats --human-readable -e "ssh -p 22 -o StrictHostKeyChecking=no" <u>/backup/DB/</u>PDB/$PDB_SID/ <u>admin</u>@<u>192.168.1.99</u>:<u>/remote/backupfolder/</u>$ORACLE_SID/DB/PDB/$PDB_SID/
+fi
+</pre>
+</details>
+ 
 ### restore database
 #### restore standalone database (non-cdb)
 1. prepare backup file and 
