@@ -18,6 +18,7 @@ ORA-06512: at "SYS.DBMS_QOPATCH", line 2286
 ORA-06512: at "SYS.DBMS_QOPATCH", line 817
 ORA-06512: at "SYS.DBMS_QOPATCH", line 2309
 </pre>
+solution:
 <pre>
 [oracle@myserver ~] locale                                     ### check LANG
 [root@myserver ~] yum list | grep langpacks                    ### install missing langpacks being used under oracle user
