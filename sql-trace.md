@@ -88,3 +88,40 @@ end;
 
 select * from v$xml_audit_trail;
 </pre>
+
+### sql error trap
+* source: https://community.oracle.com/tech/developers/discussion/1042287/trapping-important-oracle-errors
+<pre>
+create table itdba_audit_server_error
+(
+    audit_date             date,
+    username               varchar2(30),
+    server_error           varchar2(30),
+    sql_text               clob,
+    sysevent               varchar2(30)
+) tablespace dba;
+
+create or replace trigger itdba_audit_server_error
+after servererror on database
+when ( SYS.SERVER_ERROR(1) in ( 1652,1653,1654 ) )
+declare
+     sql_text         ora_name_list_t;
+     v_stmnt          clob;
+     n                number;
+
+begin
+     n := ora_sql_txt(sql_text);
+     if ( n is null ) then
+        v_stmnt := 'null statement';
+     else
+        for i in 1..n
+        loop
+            v_stmnt := v_stmnt || sql_text(i);
+        end loop;
+     end if;
+
+     insert into itdba_audit_server_error ( audit_date, username, server_error, sql_text, sysevent )
+     values (  sysdate, ora_login_user, ora_server_error(1), v_stmnt, ora_sysevent );
+end;
+/
+</pre>
