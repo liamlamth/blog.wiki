@@ -1,5 +1,6 @@
 ### vpd policy
 #### apply implicit <b>where cause</b> to user sql
+* no effect to users who is granted exempt access policy or sys
 * require right: <code>grant execute on dbms_rls to <u>policy_owner</u>;</code>
 * usage
 <pre>
