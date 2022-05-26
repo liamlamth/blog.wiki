@@ -148,7 +148,6 @@
     PS1='${ORACLE_PDB_SID}@${HOSTNAME%} ${PWD} $ '</i>
   </pre>
 * sqlplus  
-  source: mastering oracle pl/sql practical solutions by connor mcdonald
   <pre>
   [oracle@myserver ~] vi $ORACLE_HOME/sqlplus/admin/glogin.sql
     <i>define _editor=vi
