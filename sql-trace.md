@@ -92,6 +92,8 @@ select * from v$xml_audit_trail;
 ### sql error trap
 * source: https://community.oracle.com/tech/developers/discussion/1042287/trapping-important-oracle-errors
 <pre>
+grant select on sys.gv_$session to <u>table_owner</u>;
+
 create table audit_server_error
 (
     audit_date             date,
