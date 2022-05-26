@@ -132,3 +132,5 @@
 [root@myserver ~] export CV_ASSUME_DISTID=OEL7.8                                                       ### avoid error: java.lang.nullpointerexception
 [root@myserver ~] ./runInstaller                                                                       ### privilege setting: choose "dba" for all role
 </pre>
+
+#### [ sqlplus setup ]
