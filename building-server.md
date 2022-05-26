@@ -133,4 +133,4 @@
 [root@myserver ~] ./runInstaller                                                                       ### privilege setting: choose "dba" for all role
 </pre>
 
-#### [ sqlplus setup ]
+#### [[ sqlplus setup ]]
