@@ -133,4 +133,35 @@
 [root@myserver ~] ./runInstaller                                                                       ### privilege setting: choose "dba" for all role
 </pre>
 
-#### [[ sqlplus setup ]]
+#### credential prompt
+* os
+  <pre>
+  [oracle@myserver ~] vi ~/.bash_profile
+    <i>export PATH=$PATH:$HOME/.local/bin:$HOME/bin:/usr/local/bin
+    ORACLE_SID=TWCDB; export ORACLE_SID
+    ORACLE_PDB_SID=PTWPD;
+    ORAENV_ASK=NO; export ORAENV_ASK
+
+    . oraenv
+
+    PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch export PATH
+    PS1='${ORACLE_PDB_SID}@${HOSTNAME%} ${PWD} $ '</i>
+  </pre>
+* sqlplus
+  <pre>
+  [oracle@myserver ~] vi $ORACLE_HOME/sqlplus/admin/glogin.sql
+    <i>define _editor=vi
+
+    set serveroutput on size 1000000
+
+    set trimspool on
+    set long 5000
+    set linesize 237
+    set pagesize 9999
+
+    column global_name new_value gname
+    set termout off
+    select lower(user) || '@' || replace(lower(global_name),'.gpch.local') global_name from global_name;
+    set sqlprompt '&gname> '
+    set termout on</i>
+  </pre>
