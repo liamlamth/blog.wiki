@@ -92,36 +92,81 @@ select * from v$xml_audit_trail;
 ### sql error trap
 * source: https://community.oracle.com/tech/developers/discussion/1042287/trapping-important-oracle-errors
 <pre>
-create table itdba_audit_server_error
+create table audit_server_error
 (
     audit_date             date,
+    sid                    number,
+    osuser                 varchar2(128),
     username               varchar2(30),
+    ip_address             varchar2(128),
+    host                   varchar2(64),
+    module                 varchar2(64),
+    sql_id                 varchar2(13), 
+    sql_child_number       number,
     server_error           varchar2(30),
+    server_error_msg       varchar2(500),
+    num_params             number,
+    param                  varchar2(4000),
     sql_text               clob,
     sysevent               varchar2(30)
-) tablespace dba;
+);
 
-create or replace trigger itdba_audit_server_error
+create or replace trigger tase_audit_server_error
 after servererror on database
-when ( SYS.SERVER_ERROR(1) in ( 1652,1653,1654 ) )
+when (SYS.SERVER_ERROR(1) in (1652))
 declare
-     sql_text         ora_name_list_t;
-     v_stmnt          clob;
-     n                number;
-
+     sql_text           ora_name_list_t;
+     c_stmnt            number;
+     v_stmnt            clob;
+     c_param            number;
+     v_param            varchar2(4000);
+     c_sid              number;
+     v_sql_id           varchar2(13);
+     v_sql_child_number number;
 begin
-     n := ora_sql_txt(sql_text);
-     if ( n is null ) then
-        v_stmnt := 'null statement';
-     else
-        for i in 1..n
+     c_stmnt := ora_sql_txt(sql_text);
+     if (c_stmnt is not null) then
+        for i in 1..c_stmnt
         loop
             v_stmnt := v_stmnt || sql_text(i);
         end loop;
      end if;
+     
+     c_param := ora_server_error_num_params(1);
+     if c_param > 0 then
+        for i in 1..c_param
+        loop
+            v_param := v_param || i || ':' || ora_server_error_param(1,i);
+        end loop;
+     end if;
+     
+     select count(*) into c_sid from gv$session where sid = sys_context('USERENV','SID');
 
-     insert into itdba_audit_server_error ( audit_date, username, server_error, sql_text, sysevent )
-     values (  sysdate, ora_login_user, ora_server_error(1), v_stmnt, ora_sysevent );
+     if c_sid = 1 then
+        -- use sql_id and sql_child_number to check v$sql_bind_capture, but it is not guaranteed that the bind must be sucessfully captured
+        select sql_id into v_sql_id from gv$session where sid = sys_context('USERENV','SID');
+        select sql_child_number into v_sql_child_number from gv$session where sid = sys_context('USERENV','SID');
+     else
+        select 'more than 1 sid' into v_sql_id from dual;
+     end if;
+     
+     insert into audit_server_error (audit_date, sid, osuser, username, ip_address, host, module, sql_id, sql_child_number, server_error, server_error_msg, num_params, param, sql_text, sysevent)
+        values (
+            sysdate,
+            sys_context('USERENV','SID'),
+            sys_context('USERENV','OS_USER'),
+            ora_login_user, 
+            sys_context('USERENV','IP_ADDRESS'),
+            sys_context('USERENV','HOST'),
+            sys_context('USERENV','MODULE'),
+            v_sql_id,
+            v_sql_child_number,
+            ora_server_error(1), ora_server_error_msg(1), ora_server_error_num_params(1), v_param, 
+            v_stmnt, 
+            ora_sysevent
+            );
+     exception when others then
+        insert into audit_server_error (audit_date, server_error_msg) values (sysdate, 'trigger error');
 end;
 /
 </pre>
