@@ -1,3 +1,4 @@
+<b>source:</b> [oracle-database-in-memory.pdf](https://github.com/liamlamth/blog/files/8783751/oracle-database-in-memory.pdf)
 #### enable parameter
 <code>alter system set inmemory_size = <u>10G</u> scope=spfile;</code>
 * im in each nodes is suggested to set as the same
