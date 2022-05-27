@@ -19,4 +19,61 @@ select * from v$im_segments;
 alter tablespace ts_data default inmemory;
 alter table <u>my_tables</u> inmemory priority high;
 </pre>
-* or
+* compression
+  <table>
+  <tr>
+    <th>parameter</th>
+    <th>effect</th>
+  </tr>
+  <tr valign="top">
+    <td>no memcompress</td>
+    <td>no compression</td>
+  </tr>
+  <tr valign="top">
+    <td>memcompress for dml</td>
+    <td>minimal compression optimized for dml performance</td>
+  </tr>
+  <tr valign="top">
+    <td>memcompress for query low</td>
+    <td>optimized for query performance (default) </td>
+  </tr>
+  <tr valign="top">
+    <td>memcompress for query high</td>
+    <td>optimized for query performance as well as space saving</td>
+  </tr>
+  <tr valign="top">
+    <td>memcompress for capacity low</td>
+    <td>balanced with a greater bias towards space saving</td>
+  </tr>
+  <tr valign="top">
+    <td>memcompress for capacity high</td>
+    <td>optimized for space saving</td>
+  </tr>
+  </table>
+* priority
+  <table>
+  <tr>
+    <th>parameter</th>
+    <th>effect</th>
+  </tr>
+  <tr valign="top">
+    <td>critical</td>
+    <td>object is populated immediately after the database is opened</td>
+  </tr>
+  <tr valign="top">
+    <td>high</td>
+    <td>after critical populated, if space remains available in the im column store</td>
+  </tr>
+  <tr valign="top">
+    <td>medium</td>
+    <td>after high populated</td>
+  </tr>
+  <tr valign="top">
+    <td>low</td>
+    <td>after medium populated</td>
+  </tr>
+  <tr valign="top">
+    <td>none</td>
+    <td>only populated after they are scanned for the first time (default) </td>
+  </tr>
+  </table>
