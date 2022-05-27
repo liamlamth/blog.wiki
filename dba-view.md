@@ -90,13 +90,33 @@ order by 1 desc;
 <pre>
 select  sum(bytes)/1024/1024/1024 size_in_gb
 from    user_segments
-where   segment_name = 'CLIENT_DOCUMENT_DETAILS'
+where   segment_name = '<u>MY_TABLE</u>'
     or  segment_name in ( select segment_name
                           from   user_lobs
-                          where  table_name = 'CLIENT_DOCUMENT_DETAILS'
+                          where  table_name = '<u>MY_TABLE</u>'
                           union
                           select index_name
                           from   user_lobs
-                          where  table_name = 'CLIENT_DOCUMENT_DETAILS'
+                          where  table_name = '<u>MY_TABLE</u>'
         );
+</pre>
+
+##### most used table
+<pre>
+select  object_name, count (*)
+from    v$sql_plan
+where   operation = 'TABLE ACCESS'
+group by object_name
+order by count (*) desc;
+
+select rownum rn, t.*
+  from ( select stat.object_name, sum(value) total
+         from v$segment_statistics stat
+        where owner = '<u>OWNER</u>'
+          and stat.object_type in ( 'TABLE', 'TABLE PARTITION' )
+          and stat.statistic_name in ( 'logical reads', 'pptimized physical reads', 'physical read requests', 'physical reads', 'physical reads direct',
+          'physical write requests', 'physical writes', 'physical writes direct' )
+        group by object_name
+        order by sum(value) desc
+        fetch first 50 rows only) t;
 </pre>
