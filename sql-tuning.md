@@ -1,3 +1,5 @@
+#### [[ in-memory ]]
+#### tuning plan
 * analyze tuning plan
   <pre>
   declare
