@@ -6,6 +6,7 @@
 * [[ sql trace ]]
 * [[ sql tuning ]]
 * [[ backup ]]
+* [[ upgrade/migration ]]
 
 ### database feature
 * [[ data masking ]]
