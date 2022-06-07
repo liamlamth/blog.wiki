@@ -1,0 +1,35 @@
+## export/import
+#### 1. before information
+* pick a good holiday day time ,disable any job that accessing database  
+<code>[root@myserver ~] $ systemctl stop cron</code>
+* sql
+  <pre>
+  drop table migrate_roles;
+  drop table migrate_tables;
+  drop table migrate_db_links;
+  drop table migrate_sys_privs;
+  drop table migrate_role_privs;
+  drop table migrate_tab_privs;
+  drop table migrate_objects;
+  drop table migrate_indexes;
+  drop table migrate_lobs;
+  drop table migrate_sequences;
+  drop table migrate_directories;
+  drop table migrate_scheduler_jobs;
+  drop table migrate_policies;
+  create table migrate_roles              as select * from dba_roles;
+  create table migrate_tables             as select * from dba_tables;
+  create table migrate_db_links           as select * from dba_db_links;
+  create table migrate_sys_privs          as select * from dba_sys_privs;
+  create table migrate_role_privs         as select * from dba_role_privs;
+  create table migrate_tab_privs          as select * from dba_tab_privs;
+  create table migrate_objects            as select * from dba_objects;
+  create table migrate_indexes            as select * from dba_indexes;
+  create table migrate_lobs               as select * from dba_lobs;
+  create table migrate_sequences          as select * from dba_sequences;
+  create table migrate_directories        as select * from dba_directories;
+  create table migrate_scheduler_jobs     as select * from dba_scheduler_jobs;
+  create table migrate_policies           as select * from dba_policies;
+  </pre>
+#### 2. export
+<code> 
