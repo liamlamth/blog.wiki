@@ -31,5 +31,9 @@
   create table migrate_scheduler_jobs     as select * from dba_scheduler_jobs;
   create table migrate_policies           as select * from dba_policies;
   </pre>
-#### 2. export
-<code> 
+#### 2A. full export/import
+* full export: <code>[root@myserver ~] $ expdp <u>system/syspasswd@db_name</u> full=Y directory=<u>orclexp</u> dumpfile=<u>exp_full_220101A.dmp</u> logfile=<u>exp_full_220101A.log</u></code>
+
+#### 2B. partial export/import
+* table export: <code>[root@myserver ~] $ expdp <u>system/syspasswd@db_name</u> tables=<u>appowner.document,appowner.details</u> directory=<u>orclexp</u> dumpfile=<u>exp_table_220101A.dmp</u> logfile=<u>exp_table_220101A.log</u></code>
+* source export: <code>[root@myserver ~] $ expdp <u>system/syspasswd@db_name</u> schemas=<u>appowner</u> include=<u>sequence,procedure,function</u> directory=<u>orclexp</u> dumpfile=<u>exp_source_220101A.dmp</u> logfile=<u>exp_source_220101A.log</u></code>
