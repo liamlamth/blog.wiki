@@ -67,6 +67,7 @@
     enabled_metadata = 1</i>
 [root@myserver ~] yum update
 [root@myserver ~] dnf install dnf-automatic
+[root@myserver ~] vi /etc/dnf/automatic.conf
     <i>upgrade_type = security
     random_sleep = 30
     apply_updates = yes
