@@ -1,3 +1,4 @@
+### sql
 ##### top run time session/sql
 <pre>
 select distinct ss.sid, ss.serial#, ss.program
@@ -84,6 +85,17 @@ from    dba_hist_active_sess_history a
 where   temp_space_allocated is not null
 and     to_char(cast(sample_time as date),'yyyymmdd') = '20220511'
 order by 1 desc;
+</pre>
+
+### statistics
+##### historical cpu utilization
+<pre>
+select  a.snap_id, to_char(b.begin_interval_time,'YYYY-MM-DD HH24') start_t, to_char(b.end_interval_time,'YYYY-MM-DD HH24') end_t,
+        a.minval, to_char(a.maxval,'990.00') maxval, to_char(a.average,'990.00') average
+from dba_hist_sysmetric_summary a
+left join dba_hist_snapshot b on a.snap_id = b.snap_id
+where   metric_name = 'Host CPU Utilization (%)' 
+order by 1 asc;
 </pre>
 
 ##### table size (included lob)
