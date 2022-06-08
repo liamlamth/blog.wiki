@@ -132,6 +132,7 @@
 * unzip installation file to $ORACLE_HOME
 [root@myserver ~] export CV_ASSUME_DISTID=OEL7.8                                                       ### avoid error: java.lang.nullpointerexception
 [root@myserver ~] ./runInstaller                                                                       ### privilege setting: choose "dba" for all role
+[root@myserver ~] netca                                                                                ### (optional) when listener is not installed
 </pre>
 
 #### credential prompt
