@@ -4,9 +4,10 @@
 * bios
 
 #### bonding setup
+<details>
+<summary>balance-rr</summary>
+* all adapters should go to the same switch
 <pre>
-[root@myserver ~] vi /etc/hostname
-
 [root@myserver ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.option "mode=balance-rr,miimon=100"
 [root@myserver ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.100/24</u>'
 [root@myserver ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
@@ -25,7 +26,30 @@
 [root@myserver ~] nmcli con up bond0-port4
 [root@myserver ~] nmcli connection
 </pre>
+</details>
+<details>
+<summary>active-backup</summary>
+* all adapters should go to the same switch
+<pre>
+[root@myserver ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.option "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=eno1,primary_reselect=better"
+[root@myserver ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.100/24</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.dns '<u>192.168.1.25</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.dns-search '<u>my.local</u>'
+[root@myserver ~] nmcli connection modify bond0 ipv4.method manual
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port1 ifname eno1 master bond0
+[root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname eno3 master bond0
 
+[root@myserver ~] nmcli connection up bond0
+[root@myserver ~] nmcli con up bond0-port1
+[root@myserver ~] nmcli con up bond0-port2
+[root@myserver ~] nmcli connection
+</pre>
+</details>
+
+<pre>
+[root@myserver ~] vi /etc/hostname
+</pre>
 #### repository setup
 * auto update from repo server
 <pre>
