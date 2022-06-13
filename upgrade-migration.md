@@ -37,3 +37,13 @@
 #### 2B. partial export/import
 * table export: <code>[root@myserver ~] $ expdp <u>system/syspasswd@db_name</u> tables=<u>appowner.document,appowner.details</u> directory=<u>orclexp</u> dumpfile=<u>exp_table_220101A.dmp</u> logfile=<u>exp_table_220101A.log</u></code>
 * source export: <code>[root@myserver ~] $ expdp <u>system/syspasswd@db_name</u> schemas=<u>appowner</u> include=<u>sequence,procedure,function</u> directory=<u>orclexp</u> dumpfile=<u>exp_source_220101A.dmp</u> logfile=<u>exp_source_220101A.log</u></code>
+
+
+#### problems after upgrade
+* if user a is trying to select a <u>view owned by user b</u> that pointing to a <u>table owner by user c</u>,  
+  even though user a is granted select right on the b.view and the c.table, error will be thrown.  
+  <b>solution</b>: <code>grant select on c.table to b with grant option;</code>
+  > ORA-01031: insufficient privileges   
+* a user access a table that he didn't not owned over db link  
+  <b>solution</b>: <code>grant inherit remote privileges on user <database_user> to <package_owner>;</code>  
+  > ORA-25433: User Does Not Have INHERIT REMOTE PRIVILEGES Privilege On Connected User
