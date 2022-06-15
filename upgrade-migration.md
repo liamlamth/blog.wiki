@@ -81,32 +81,48 @@
 * import  
   * full import  
     <code>impdp system/<u>password</u>@<u>pdb_name</u> full=Y STREAMS_CONFIGURATION=N directory=<u>orclexp</u> dumpfile=<u>exp_full_220101A.dmp</u> logfile=<u>imp_full_220101A.log</u></code>
-  * partial import
-    <details>
-    <summary>build schema</summary>
-    <pre>
-    create role <u>app_role</u>;
-    create user <u>appuser_a</u> identified by <u>password</u> default tablespace <u>data</u> temporary tablespace <u>temp</u>;
-    grant <u>app_role</u> to <u>appuser_a</u>;
+  * partial import and remote clone
+    * <details>
+      <summary>build schema</summary>
+      <pre>
+      create role <u>app_role</u>;
+      create user <u>appuser_a</u> identified by <u>password</u> default tablespace <u>data</u> temporary tablespace <u>temp</u>;
+      grant <u>app_role</u> to <u>appuser_a</u>;
+      
+      grant alter session to <u>appuser_a</u>;
+      grant create session to <u>appuser_a</u>;
+      grant create session to <u>appconnect</u>;
+      
+      grant create any synonym to <u>appowner</u>;
+      grant create view to <u>appowner</u>;
+      grant drop any synonym to <u>appowner</u>;
+      grant flashback any table to <u>appowner</u>;
+      grant select any table to <u>appowner</u>;
+      grant unlimited tablespace to <u>appowner</u>;
+      alter user <u>appowner</u> quota unlimited on <u>data</u>;
     
-    grant alter session to <u>appuser_a</u>;
-    grant create session to <u>appuser_a</u>;
-    grant create session to <u>appconnect</u>;
-    
-    grant create any synonym to <u>appowner</u>;
-    grant create view to <u>appowner</u>;
-    grant drop any synonym to <u>appowner</u>;
-    grant flashback any table to <u>appowner</u>;
-    grant select any table to <u>appowner</u>;
-    grant unlimited tablespace to <u>appowner</u>;
-    alter user <u>appowner</u> quota unlimited on <u>data</u>;
-    
-    create public database link <u>OLD_DB</u> using '<u>OLD_DB</u>';
-    </pre>
-    </details>
-  * remote clone  
-    <code>create table <u>lob_table tablespace <u>data as select * from <u>lob_table@<u>old_db;</code>  
-    <code>create unique index <u>appowner</u>.<u>pk_lob_table</u> on <u>camsdba</u>.<u>doc_versions</u> ("<u>column1</u>", "<u>column2</u>")</code>
+      create public database link <u>OLD_DB</u> using '<u>OLD_DB</u>';
+      </pre>
+      </details>
+    * <details>
+      <summary>remote clone</summary>
+      <pre>
+      create table <u>lob_table</u> tablespace <u>data</u> as select * from <u>lob_table</u>@<u>old_db</u>;
+      create unique index <u>appowner</u>.<u>pk_lob_table</u> on <u>appowner</u>.<u>lob_table</u> (<u>column1</u>, <u>column2</u>)
+      grant select on <u>appowner</u>.<u>lob_table</u> to <u>appuser_a</u>;
+  
+      create global temporary table <u>appowner</u>.<u>gtemp_table</u> 
+      grant select on <u>appowner</u>.<u>lob_table</u> to <u>appuser_a</u>;
+      grant insert on <u>appowner</u>.<u>lob_table</u> to <u>appuser_a</u>;
+      grant update on <u>appowner</u>.<u>lob_table</u> to <u>appuser_a</u>;
+      grant delete on <u>appowner</u>.<u>lob_table</u> to <u>appuser_a</u>;
+      </pre>
+      </details>
+    * import
+      <pre>
+      impdp system/<u>password</u>@<u>pdb_name</u> tables=<u>appowner.document,appowner.details</u>, directory=<u>orclexp</u> dumpfile=<u>exp_table_220101A.dmp</u> logfile=<u>imp_table_220101A.log</u>
+      impdp system/<u>password</u>@<u>pdb_name</u> schemas=<u>appowner</u> include=sequence,procedure,function directory=<u>orclexp</u> dumpfile=<u>exp_source_220101A.dmp</u> logfile=<u>imp_source_220101A.log</u>
+      </pre>
 
 #### 4. validation
 * <details>
@@ -127,16 +143,16 @@
          from dba_tables
          where owner='<u>APPOWNER</u>') b on mg_table_name = table_name
   where  greatest(mg_table_name, table_name) is null
-  or 	   mg_num_rows <> num_rows
+  or 	 mg_num_rows <> num_rows
   or     mg_tablespace_name <> tablespace_name;
   -----------------------------------------------------------------------------------------------------------
   select a.owner mg_owner, a.db_link mg_db_link, a.username mb_username, a.host mb_host,
          b.owner, b.db_link, b.username, b.host
   from   migrate_db_links a
-  full outer join dba_db_links b on a.owner=b.owner 
-                                and a.db_link=b.db_link 
-  							  and a.username=b.username 
-  							  and a.host=b.host
+  full outer join dba_db_links b on a.owner=b.owner
+                                and a.db_link=b.db_link
+                                and a.username=b.username
+                                and a.host=b.host
   -----------------------------------------------------------------------------------------------------------
   select a.grantee mg_grantee, a.privilege mg_privilege,
          b.grantee, b.privilege
@@ -158,9 +174,9 @@
         (select grantee, owner, table_name, privilege
          from dba_tab_privs
          where grantee in ('<u>APPUSER_A</u>', '<u>APPUSER_B</u>')) b on mg_grantee=grantee 
-  	                                                 and mg_owner=owner 
-  										 	  		 and mg_table_name=table_name 
-  													 and mg_privilege=privilege
+  	                                             and mg_owner=owner 
+  	                                             and mg_table_name=table_name 
+  	                                             and mg_privilege=privilege
   where  greatest(mg_table_name, table_name) is null;
   -----------------------------------------------------------------------------------------------------------
   select a.*, b.*, 'alter '||object_type||' '||owner||'.'||object_name||' compile;' action
@@ -171,10 +187,31 @@
         (select owner, object_name, object_type, status
          from   dba_objects
          where  owner in ('<u>APPUSER_A</u>', '<u>APPUSER_B</u>')) b on mg_owner=owner 
-  	                                                and mg_object_name = object_name 
-  													and mg_object_type=object_type
+  	                                            and mg_object_name = object_name 
+  	                                            and mg_object_type=object_type
   where  greatest(mg_object_name, object_name) is null
-  or     mg_status <> status;
+  or     mg_status <> status;<br>
+  <i>QUICK FIX:</i>
+  @$ORACLE_HOME/rdbms/admin/utlrp.sql<br>
+  declare 
+      cursor c1 is 
+          SELECT object_type,owner,object_name FROM DBA_objects where status = 'INVALID';
+  begin
+      for c1_rec in c1 loop
+          if c1_rec.owner='PUBLIC' and c1_rec.object_type='SYNONYM' then
+              execute immediate 'alter PUBLIC SYNONYM "'||c1_rec.object_name||'" compile';
+          elsif c1_rec.object_type='PACKAGE BODY' then
+              execute immediate 'alter PACKAGE "'||c1_rec.owner||'"."'||c1_rec.object_name||'" compile';
+          elsif c1_rec.object_type='TYPE BODY' then
+              execute immediate 'alter TYPE "'||c1_rec.owner||'"."'||c1_rec.object_name||'" compile';
+          else 
+              execute immediate 'alter '||c1_rec.object_type||' "'||c1_rec.owner||'"."'||c1_rec.object_name||'" compile';
+          end if;
+      end loop;
+  end;
+  /
+  -----------------------------------------------------------------------------------------------------------
+  select 'create synonym '||OWNER||'.'||SYNONYM_NAME||' for '||TABLE_OWNER||'.'||TABLE_NAME||';' from migrate_synonyms where table_owner = '<u>APPOWNER</u>';
   -----------------------------------------------------------------------------------------------------------
   select *
   from  (select table_name mg_table_name, count(index_name) mg_index_count
@@ -193,7 +230,7 @@
   union all
   select 'dba_lobs', count(*) from dba_lobs where owner='<u>APPOWNER</u>';
   
-  select 'migrate_sequences', count(*) from migrate_sequences where sequence_owner='<u>APPOWNER</u>'
+  select 'migrate_sequences', count(\*) from migrate_sequences where sequence_owner='<u>APPOWNER</u>'
   union all
   select 'dba_sequences', count(*) from dba_sequences where sequence_owner='<u>APPOWNER</u>';<br>
   select * from dba_directories
