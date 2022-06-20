@@ -175,6 +175,7 @@
   </pre>
 * sqlplus  
   <pre>
+  DO NOT USE BELOW SCRIPT, this will behave abnormally when there is connection issue, and it subsequently affect your troubleshooting
   [oracle@myserver ~] vi $ORACLE_HOME/sqlplus/admin/glogin.sql
     <i>define _editor=vi
 
