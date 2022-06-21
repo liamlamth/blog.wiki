@@ -173,9 +173,10 @@
     PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch export PATH
     PS1='${ORACLE_PDB_SID}@${HOSTNAME%} ${PWD} $ '</i>
   </pre>
-* sqlplus  
+* sqlplus
+  <details>
+  <summary>do not customize prompt, when there is connection issue (e.g. listener not working), the display output will be abnormal and lead to misjudgment (e.g. sqlplus seems to be hanging)</summary>
   <pre>
-  DO NOT USE BELOW SCRIPT, this will behave abnormally when there is connection issue, and it subsequently affect your troubleshooting
   [oracle@myserver ~] vi $ORACLE_HOME/sqlplus/admin/glogin.sql
     <i>define _editor=vi
 
@@ -192,3 +193,4 @@
     set sqlprompt '&gname> '
     set termout on</i>
   </pre>
+  </details>
