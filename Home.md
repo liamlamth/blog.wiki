@@ -29,7 +29,7 @@
 ### infrastructure
 * [[ building server ]]
 * [[ building database ]]
-* [[ dataguard ]]
+* [[ data guard ]]
 * [[ building rac ]]
 
 ### apex
