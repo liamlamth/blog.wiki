@@ -21,6 +21,7 @@
 * [[ auto issue command after startup ]] (remote directory mounting)
 * [[ network shared folder ]] (remote directory mounting)
 * [[ remote syslog server ]]
+* [[ usb plug/unplug ]]
 
 ### scripting
 * [[ dba script ]]
