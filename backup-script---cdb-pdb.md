@@ -8,7 +8,7 @@ LOG=/operation/log/dbbackupFULL_$1_`date '+%Y%m%d'`.log
 (
 if [ "$1" = "" ]; then
   echo "Usage: dbbackup.sh [ORACLE_SID]"
-  echo "e.g.: dbbackup.sh CMPD"
+  echo "e.g.: dbbackup.sh DB_NAME"
   echo " Error" | /usr/bin/mutt -s "Error running `basename $0`" -- db_adm
   exit 1
 fi
