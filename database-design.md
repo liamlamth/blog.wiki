@@ -1,0 +1,1 @@
+* table name / column name should not use reserved word: v$reserved_words
