@@ -7,6 +7,7 @@
 * [[ sql tuning ]]
 * [[ backup ]]
 * [[ upgrade/migration ]]
+* [[ database design ]]
 
 ### database feature
 * [[ data masking ]]
