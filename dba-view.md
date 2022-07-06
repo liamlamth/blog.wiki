@@ -1,16 +1,16 @@
 ### sql
 ##### top run time session/sql
 <pre>
-select distinct ss.sid, ss.serial#, ss.program
+select distinct ss.inst_id, ss.sid, ss.serial#, ss.program
 --             ,ss.process, ss.machine
-               ,ss.osuser, ss.username, ss.wait_class
+               ,ss.osuser, ss.username, ss.wait_class, ss.state, ss.event
                ,case when ss.last_call_et >= 86400 then 'DAYS' 
                      else to_char(to_date(ss.last_call_et,'sssss'), 'HH24:MI:SS') 
                      end runt
                ,ss.sql_id
                ,substr(q.sql_text,0,80) sql_text
-from        v$session ss
-left join   v$sql q on ss.sql_id=q.sql_id
+from        gv$session ss
+left join   gv$sql q on ss.inst_id=q.inst_id and ss.sql_id=q.sql_id
 where       ss.username is not null
         and ss.username <> 'SYS'
         and ss.status = 'ACTIVE'
@@ -23,10 +23,10 @@ order by runt desc;
 select  distinct ss.sid, ss.serial#, ss.program, ss.osuser
                 ,st.value/100 cpu_usage_sec
                 ,q.sql_id, substr(q.sql_text,0,80) sql_text
-from    v$session ss 
-inner join  v$sesstat st on ss.sid = st.sid
-inner join  v$statname sn on st.statistic# = sn.statistic#
-left join   v$sql q on ss.sql_id = q.sql_id
+from    gv$session ss 
+inner join  gv$sesstat st on ss.inst_id = st.inst_id and ss.sid = st.sid
+inner join  gv$statname sn on st.inst_id = sn.inst_id and st.statistic# = sn.statistic#
+left join   gv$sql q on ss.inst_id = q.inst_id and ss.sql_id = q.sql_id
 where   sn.name like '%CPU used by this session%'
     and ss.username is not null
     and ss.username <> 'SYS'
@@ -42,11 +42,11 @@ select level, lpad(' ', (level-1)*2, ' ') || osuser as osuser
       ,ss.username, ss.sid, ss.serial#, ss.program
 --    ,ss.lockwait, ss.status, ss.machine                       --v$lock.kaddr
       ,ss.sql_id,substr(q.sql_text,0,80) sql_text
-from   v$session ss
-left join v$sql q on ss.sql_id = q.sql_id
+from   gv$session ss
+left join gv$sql q on ss.inst_id = q.inst_id and ss.sql_id = q.sql_id
 where  level > 1
 or     exists (select 1
-               from   v$session
+               from   gv$session
                where  blocking_session = ss.sid)
 connect by prior ss.sid = ss.blocking_session
 start with ss.blocking_session is null;
@@ -57,7 +57,7 @@ start with ss.blocking_session is null;
 select  q.sql_id, q.sql_fulltext
       , elapsed_time*0.000001 elapsed_sec, is_bind_aware, is_bind_sensitive, is_shareable
       , executions, fetches 
-from    v$sql q
+from    gv$sql q
 where   q.sql_id = '<u>3dncf7kz8thua</u>';
 --v$sql          -- recommended: faster and no share pool latch. sql body may be incomplete
 --v$sqlarea      -- v$sql groupped by hash_valuem sql_id. sql body may be incomplete
