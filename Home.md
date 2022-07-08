@@ -53,6 +53,7 @@
 
 ### mysql
 * [[ mysql backup ]]
+* [[ mysql view ]]
 
 ### misc
 * [[ markdown syntax ]]
