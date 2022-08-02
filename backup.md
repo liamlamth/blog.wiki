@@ -334,3 +334,19 @@ SHPD.__unified_pga_pool_size=0
   >> solution: <b><i><u>clear unarchived logfile</u></i></b>
   >> cause:    <b><i>corrupted logfile (online redo log) is being used (clearing_current)</i></b>
   </pre>
+
+### restore archivelog from backup
+* cannot restore from archive log backup
+* the restored archivelog can be used for recover database
+<pre>
+run
+{
+SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
+restore archivelog from logseq=25574 thread=1 until logseq=26579 thread=1;
+}
+run
+{
+SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
+restore archivelog from logseq=13645 thread=2 until logseq=14119 thread=2;
+}
+</pre>
