@@ -182,9 +182,11 @@ fi
 </details>
  
 ### restore database
-#### restore standalone database (non-cdb)
-1. prepare backup file and 
-2. create database
+<details>
+<summary>restore standalone database (non-cdb)</summary>
+
+1. prepare backup file and   
+2. create database  
    1. modify oraenv config
       <pre>
       [oracle@myserver ~]# vi /etc/oratab                            ### not important for short time usage
@@ -192,7 +194,7 @@ fi
       </pre>
    2. modified pfile
    3. create audit directory, following pfile
-3. rman restore
+3. rman restore  
    <pre>
    [oracle@myserver ~]$ rman target /
    RMAN> startup nomount;
@@ -203,34 +205,33 @@ fi
    RMAN> recover database until available redo;
    RMAN> alter database open resetlogs;
    </pre>
-
-
-#### restore RAC to standalone database
-<details>
-<summary>pfile setting</summary>
-<pre>
-SHPD.__unified_pga_pool_size=0
-*.audit_file_dest='/u01/app/oracle/admin/<u>DB_NAME</u>/adump'
-*.audit_trail='db'
-*.compatible='19.0.0'
-*.control_files='/u06/oradata/<u>DB_NAME</u>/control01.ctl','/u02/oradata/<u>DB_NAME</u>/control02.ctl'
-*.db_block_size=8192
-*.db_name='<u>DB_NAME</u>'
-*.diagnostic_dest='/u01/app/oracle'
-*.log_archive_dest_1='location=/u99/oradata/<u>DB_NAME</u>/archive/'
-*.log_archive_format='<u>DB_NAME</u>_ARCH_%t_%s_%r.arc'
-*.nls_language='AMERICAN'
-*.nls_territory='AMERICA'
-*.open_cursors=300
-*.pga_aggregate_target=12470m
-*.processes=1920
-*.remote_login_passwordfile='EXCLUSIVE'
-*.sga_target=37407m
-*.standby_file_management='AUTO'
-##*.db_file_name_convert='+SHDATA/','/u02/oradata/'                                                      ### this only works in duplicate command, not applicable in restore backup
-##*.log_file_name_convert='+ARCH/','/u02/oradata/'                                                       ### this only works in duplicate command, not applicable in restore backup
-</pre>
 </details>
+
+<details>
+<summary>restore RAC to standalone database</summary>
+
+*  pfile setting
+  <pre>
+  *.audit_file_dest='/u01/app/oracle/admin/<u>DB_NAME</u>/adump'
+  *.audit_trail='db'
+  *.compatible='19.0.0'
+  *.control_files='/u06/oradata/<u>DB_NAME</u>/control01.ctl','/u02/oradata/<u>DB_NAME</u>/control02.ctl'
+  *.db_block_size=8192
+  *.db_name='<u>DB_NAME</u>'
+  *.diagnostic_dest='/u01/app/oracle'
+  *.log_archive_dest_1='location=/u99/oradata/<u>DB_NAME</u>/archive/'
+  *.log_archive_format='<u>DB_NAME</u>_ARCH_%t_%s_%r.arc'
+  *.nls_language='AMERICAN'
+  *.nls_territory='AMERICA'
+  *.open_cursors=300
+  *.pga_aggregate_target=12470m
+  *.processes=1920
+  *.remote_login_passwordfile='EXCLUSIVE'
+  *.sga_target=37407m
+  *.standby_file_management='AUTO'
+  ##*.db_file_name_convert='+SHDATA/','/u02/oradata/'                                                      ### this only works in duplicate command, not applicable in restore backup
+  ##*.log_file_name_convert='+ARCH/','/u02/oradata/'                                                       ### this only works in duplicate command, not applicable in restore backup
+  </pre>
 
 1. script
    <pre>
@@ -334,19 +335,23 @@ SHPD.__unified_pga_pool_size=0
   >> solution: <b><i><u>clear unarchived logfile</u></i></b>
   >> cause:    <b><i>corrupted logfile (online redo log) is being used (clearing_current)</i></b>
   </pre>
+</details>
 
-### restore archivelog from backup
+<details>
+<summary>restore archivelog from backup</summary>
+
 * cannot restore from archive log backup
 * the restored archivelog can be used for recover database
-<pre>
-run
-{
-SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
-restore archivelog from logseq=25574 thread=1 until logseq=26579 thread=1;
-}
-run
-{
-SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
-restore archivelog from logseq=13645 thread=2 until logseq=14119 thread=2;
-}
-</pre>
+  <pre>
+  run
+  {
+  SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
+  restore archivelog from logseq=25574 thread=1 until logseq=26579 thread=1;
+  }
+  run
+  {
+  SET ARCHIVELOG DESTINATION TO '/backup/arch_extraction';
+  restore archivelog from logseq=13645 thread=2 until logseq=14119 thread=2;
+  }
+  </pre>
+</details>
