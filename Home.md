@@ -59,5 +59,6 @@
 * [[ postfix error ]]
 
 ### misc
+* [[ nginx config ]]
 * [[ markdown syntax ]]
 
