@@ -169,8 +169,8 @@
                                          p_attach_mime in varchar2 default null,
                                          p_attach_blob in blob default null,
                                          p_send_time   in varchar2 default null,
-                                         p_from        in varchar2 default 'oracle@shlx13156.gpch.local',
-                                         p_smtp_host   in varchar2 default 'hk2k8ex01.gpch.local',
+                                         p_from        in varchar2 default 'oracle@domain.local',
+                                         p_smtp_host   in varchar2 default 'smtphost.domain.local',
                                          p_smtp_port   in number default 25)
   as
     l_mail_conn   utl_smtp.connection;
