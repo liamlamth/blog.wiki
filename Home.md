@@ -55,10 +55,9 @@
 * [[ mysql backup ]]
 * [[ mysql view ]]
 
-### postfix
-* [[ postfix error ]]
-
 ### misc
+* [[ postfix error ]]
 * [[ nginx config ]]
+* [[ ssl certificate ]]
 * [[ markdown syntax ]]
 
