@@ -3,6 +3,13 @@
 * firmware
 * bios
 
+#### history
+<pre>
+[root@myserver ~] vi /etc/profile
+  <i>HISTSIZE=6000
+  HISTTIMEFORMAT="%F %T> "</i>
+</pre>
+
 #### bonding setup
 <details>
 <summary>balance-rr</summary>
