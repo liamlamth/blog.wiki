@@ -1,20 +1,101 @@
 #### network setup
-<pre>
-[root@node1 ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno1</u>,primary_reselect=better"
-[root@node1 ~] nmcli connection add type bond con-name bond1 ifname bond1 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno2</u>,primary_reselect=better"
+* dns server
+  <pre>
+  LPD-SCAN   192.168.1.201
+  LPD-SCAN   192.168.1.202
+  LPD-SCAN   192.168.1.203
+  NODE1-VIP  192.168.1.51
+  NODE2-VIP  192.168.1.52
+  NODE1      192.168.1.11
+  NODE2      192.168.1.12
+  </pre>
 
-[root@node1 ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.101/24</u>'
-[root@node1 ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
-[root@node1 ~] nmcli connection modify bond0 ipv4.dns '<u>192.168.1.25</u>'
-[root@node1 ~] nmcli connection modify bond0 ipv4.dns-search '<u>mynet.local</u>'
-[root@node1 ~] nmcli connection modify bond0 ipv4.method manual
-[root@node1 ~] nmcli connection modify bond1 ipv4.addresses '<u>10.0.0.101/24</u>'
-[root@node1 ~] nmcli connection modify bond1 ipv4.method manual
+* server network setup  
+  <details>
+  <summary>node1</summary>
+  <pre>
+  [root@node1 ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno1</u>,primary_reselect=better"
+  [root@node1 ~] nmcli connection add type bond con-name bond1 ifname bond1 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno2</u>,primary_reselect=better"
 
-[root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port1 ifname <u>eno1</u> master bond0
-[root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname <u>eno3</u> master bond0
-[root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port1 ifname <u>eno2</u> master bond1
-[root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port2 ifname <u>eno4</u> master bond1
+  [root@node1 ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.11/24</u>'                  ### public ip
+  [root@node1 ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
+  [root@node1 ~] nmcli connection modify bond0 ipv4.dns '<u>192.168.1.25</u>'
+  [root@node1 ~] nmcli connection modify bond0 ipv4.dns-search '<u>mynet.local</u>'
+  [root@node1 ~] nmcli connection modify bond0 ipv4.method manual
+  [root@node1 ~] nmcli connection modify bond1 ipv4.addresses '<u>10.0.0.11/24</u>'                     ### private ip
+  [root@node1 ~] nmcli connection modify bond1 ipv4.method manual
 
-[root@node1 ~] nmcli connection up bond0
-</pre>
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port1 ifname <u>eno1</u> master bond0
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname <u>eno3</u> master bond0
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port1 ifname <u>eno2</u> master bond1
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port2 ifname <u>eno4</u> master bond1
+  </pre>
+  </details>
+  <details>
+  <summary>node2</summary>
+  <pre>
+  [root@node2 ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno1</u>,primary_reselect=better"
+  [root@node2 ~] nmcli connection add type bond con-name bond1 ifname bond1 bond.options "miimon=50,mode=active-backup,use_carrier=1,updelay=5000,downdelay=100,primary=<u>eno2</u>,primary_reselect=better"
+
+  [root@node2 ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.12/24</u>'                  ### public ip
+  [root@node2 ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
+  [root@node2 ~] nmcli connection modify bond0 ipv4.dns '<u>192.168.1.25</u>'
+  [root@node2 ~] nmcli connection modify bond0 ipv4.dns-search '<u>mynet.local</u>'
+  [root@node2 ~] nmcli connection modify bond0 ipv4.method manual
+  [root@node2 ~] nmcli connection modify bond1 ipv4.addresses '<u>10.0.0.12/24</u>'                     ### private ip
+  [root@node2 ~] nmcli connection modify bond1 ipv4.method manual
+
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port1 ifname <u>eno1</u> master bond0
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname <u>eno3</u> master bond0
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port1 ifname <u>eno2</u> master bond1
+  [root@node1 ~] nmcli connection add type ethernet slave-type bond con-name bond1-port2 ifname <u>eno4</u> master bond1
+  </pre>
+  </details>
+* os checklist
+  <pre>
+  ### create lvm: storage, u01
+  ### extend swap size
+  [root@both ~] sysctl -w vm.swappiness=0
+  [root@both ~] echo 'vm.swappiness=0' >> /etc/sysctl.d/99-swappiness.conf
+  [root@both ~] systemctl stop firewalld
+  [root@both ~] systemctl disable firewalld
+  [root@both ~] vi /etc/chrony.conf             ### clock sync
+  </pre>
+* preinstallation
+  <pre>
+  ### install preinstallation
+  [root@both ~] groupadd --gid 54327 asmdba
+  [root@both ~] groupadd --gid 54328 asmoper
+  [root@both ~] groupadd --gid 54329 asmadmin
+  [root@both ~] useradd --uid 54322 --gid oinstall --groups dba,asmadmin,asmdba,asmoper,racdba grid
+  [root@both ~] usermod -a -G asmdba oracle
+  [root@both ~] passwd oracle
+  [root@both ~] passwd grid
+
+  [root@both ~] vi /etc/security/limits.d/oracle-database-preinstall-19c.conf
+    oracle   soft   nofile    1024
+    oracle   hard   nofile    65536
+    oracle   soft   nproc    16384
+    oracle   hard   nproc    16384
+    oracle   soft   stack    10240
+    oracle   hard   stack    32768
+    oracle   hard   memlock    237394652
+    oracle   soft   memlock    237394652
+    
+    grid   soft   nofile    1024
+    grid   hard   nofile    65536
+    grid   soft   nproc    16384
+    grid   hard   nproc    16384
+    grid   soft   stack    10240
+    grid   hard   stack    32768
+    grid   hard   memlock    237394652
+    grid   soft   memlock    237394652
+  
+# oracle-database-preinstall-19c setting for data soft limit is 'unlimited'
+oracle   soft   data    unlimited
+
+# oracle-database-preinstall-19c setting for data hard limit is 'unlimited'
+oracle   hard   data    unlimited
+  </pre>
+
+  
