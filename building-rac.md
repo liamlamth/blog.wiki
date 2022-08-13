@@ -73,7 +73,8 @@
   [root@both ~] passwd grid
 
   [root@both ~] vi /etc/security/limits.d/oracle-database-preinstall-19c.conf
-    oracle   soft   nofile    1024
+    <details><summary>modify body</summary>
+    <i>oracle   soft   nofile    1024
     oracle   hard   nofile    65536
     oracle   soft   nproc    16384
     oracle   hard   nproc    16384
@@ -91,11 +92,68 @@
     grid   hard   memlock    237394652
     grid   soft   memlock    237394652
   
-# oracle-database-preinstall-19c setting for data soft limit is 'unlimited'
-oracle   soft   data    unlimited
+    # oracle-database-preinstall-19c setting for data soft limit is 'unlimited'
+    oracle   soft   data    unlimited
 
-# oracle-database-preinstall-19c setting for data hard limit is 'unlimited'
-oracle   hard   data    unlimited
+    # oracle-database-preinstall-19c setting for data hard limit is 'unlimited'
+    oracle   hard   data    unlimited</i></details>
+  </pre>
+* multipath
+  <pre>
+  [root@both ~] yum install device-mapper-multipath
+  [root@both ~] mpathconf --enable
+  [root@both ~] vi /etc/multipath.conf
+    <details><summary>modify body</summary>
+    <i>defaults {
+            user_friendly_names yes
+            find_multipaths yes
+    }
+  
+    devices {
+            device {
+                    vendor "COMPELNT"
+                    product "Compellent Vol"
+                    path_grouping_policy multibus
+                    path_selector "service-time 0"
+                    path_checker tur
+                    features "0"
+                    hardware_handler "0"
+                    prio const
+                    failback immediate
+                    rr_weight uniform
+                    no_path_retry queue
+            }
+    }
+
+    ### find wwid by 
+    ###    1) /usr/lib/udev/scsi_id --whitelisted --replace-whitespace --device=/dev/sdb
+    ###    2) in shared device software
+    multipaths {
+            multipath {
+                    wwid 36000d41004a71c00000000000000005e
+                    alias TESTRAC_ARCH1
+            }
+            multipath {
+                    wwid 36000d41004a71c00000000000000005f
+                    alias TESTRAC_ARCH2
+            }
+    }</i></details>
+  [root@both ~] systemctl start multipathd.service
+  [root@both ~] systemctl enable multipathd.service
+  </pre>
+* oracle asm
+  <pre>
+  [root@both ~] yum install oracleasm-support                    ### asmlib is not needed in oracle linux
+  [root@both ~] oracleasm config -i
+    <i>Default user to own the driver interface [grid]:
+    Default group to own the driver interface [oinstall]:
+    Start Oracle ASM library driver on boot (y/n) [y]:
+    Scan for Oracle ASM disks on boot (y/n) [y]:</i>
+  [root@both ~] oracleasm init
+  
+  [root@both ~] oracleasm createdisk TESTRAC_ARCH1 /dev/mapper/TESTRAC_ARCH1
+     if error: Unable to open device "/dev/mapper/TESTRAC_ARCH1": Device or resource busy
+  /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH2 -s /dev/mapper/TESTRAC_ARCH2 -a force=yes
   </pre>
 
   
