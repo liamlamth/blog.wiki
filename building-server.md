@@ -136,16 +136,13 @@
     Hostname=myserver.local</i>
 [root@myserver ~] systemctl start zabbix-agent
 [root@myserver ~] systemctl enable zabbix-agent
-[root@myserver ~] systemctl stop firewalld
-[root@myserver ~] systemctl disable firewalld
 </pre>
 
-#### xwindows setup
-* pc used to remote server >> C:\Program Files (x86)\Xming\X0.hosts: add line 
-  <pre>192.168.1.100                                                                                     ### 192.168.1.100 = server</pre>
-<pre>
-[root@myserver ~] export DISPLAY=192.168.1.10:0.0;                                                    ### 192.168.1.10 = PC used to remote server
-</pre>
+#### misc.
+* <pre>
+  [root@myserver ~] systemctl stop firewalld
+  [root@myserver ~] systemctl disable firewalld
+  </pre>
 
 #### oracle
 <pre>
@@ -159,6 +156,7 @@
 [root@myserver ~] chown -R oracle:oinstall /u01 /u02  
 [root@myserver ~] chmod -R 775 /u01 /u02  
 * unzip installation file to $ORACLE_HOME
+[root@myserver ~] export DISPLAY=192.168.1.10:0.0                                                      ### 192.168.1.10 = PC used to remote server
 [root@myserver ~] export CV_ASSUME_DISTID=OEL7.8                                                       ### avoid error: java.lang.nullpointerexception
 [root@myserver ~] ./runInstaller                                                                       ### privilege setting: choose "dba" for all role
 [root@myserver ~] netca                                                                                ### (optional) when listener is not installed
