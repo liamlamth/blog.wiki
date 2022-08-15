@@ -8,6 +8,7 @@
 [root@myserver ~] vi /etc/profile
   <i>HISTSIZE=6000
   HISTTIMEFORMAT="%F %T> "</i>
+[root@myserver ~] source /etc/profile
 </pre>
 
 #### bonding setup
