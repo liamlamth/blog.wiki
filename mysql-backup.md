@@ -1,7 +1,9 @@
 #### backup
 * backup
   <pre>
-  mysql -u <u>root</u> -p<u>root</u> <u>db_name</u> > <u>db_name_backup</u>.sql
+  mysqldump -u <u>root</u> -p<u>root</u> <u>db_name</u> > <u>db_name_backup</u>.sql
+  
+  --ignore-table=db_name.tablename
   </pre>
 * zip (1.62G -> 133M)
 
