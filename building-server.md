@@ -167,8 +167,8 @@
   <pre>
   [oracle@myserver ~] vi ~/.bash_profile
     <i>export PATH=$PATH:$HOME/.local/bin:$HOME/bin:/usr/local/bin
-    ORACLE_SID=TWCDB; export ORACLE_SID
-    ORACLE_PDB_SID=PTWPD;
+    ORACLE_SID=<u>HKCDB</u>; export ORACLE_SID
+    ORACLE_PDB_SID=<u>HKPDB1</u>;
     ORAENV_ASK=NO; export ORAENV_ASK
 
     . oraenv
