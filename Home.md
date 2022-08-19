@@ -56,7 +56,7 @@
 * [[ mysql view ]]
 
 ### misc
-* [[ postfix error ]]
+* [[ postfix ]]
 * [[ nginx config ]]
 * [[ ssl certificate ]]
 * [[ markdown syntax ]]
