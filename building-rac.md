@@ -181,13 +181,13 @@
 
 3. oracle asm
    <pre>
-   [root@both ~] yum install oracleasm-support                    ### asmlib is not needed in oracle linux
+   [root@both ~] yum install oracleasm-support                                                       ### asmlib is not needed in oracle linux
    [root@both ~] oracleasm config -i
      <i>Default user to own the driver interface [grid]:
      Default group to own the driver interface [oinstall]:
      Start Oracle ASM library driver on boot (y/n) [y]:
      Scan for Oracle ASM disks on boot (y/n) [y]:</i>
-   [root@both ~] oracleasm init                                                                ### otherwise: oracleasm module not loaded or /dev/oracleasm not mounted.
+   [root@both ~] oracleasm init                                                                      ### otherwise: oracleasm module not loaded or /dev/oracleasm not mounted.
    [root@both ~] oracleasm createdisk TESTRAC_ARCH1 /dev/mapper/TESTRAC_ARCH1
      use below if error: Unable to open device "/dev/mapper/TESTRAC_ARCH1": Device or resource busy
      /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH1 -s /dev/mapper/TESTRAC_ARCH1 -a force=yes
@@ -197,11 +197,11 @@
 
 4. install grid
    <pre>
-   [grid@node1 ~] export DISPLAY=192.168.2.10:0.0                                                   ### project to the remote source xwindows
-   [grid@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                                    ### may not be needed for patched grid
-   [grid@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>                      ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
-                                                                                                    ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
-                                                                                                    ### ii) clocksync requires to use ntpd instead of chronyd
+   [grid@node1 ~] export DISPLAY=192.168.2.10:0.0                                                    ### project to the remote source xwindows
+   [grid@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                                     ### may not be needed for patched grid
+   [grid@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>                       ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
+                                                                                                     ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
+                                                                                                     ### ii) clocksync requires to use ntpd instead of chronyd
    </pre>
 
 5. install oracle
