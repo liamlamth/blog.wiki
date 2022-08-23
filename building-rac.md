@@ -191,7 +191,7 @@
 4. install grid
    <pre>
    [root@both ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ### apply patch before installation (apply patch: Doc ID 1410202.1), otherwise 
-                                                                                        ### i)  [INS-06006] Passwordless SSH connectivity not set up between the following node(s): [<node2>] (Doc ID 2555697.1)
+                                                                                        ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
                                                                                         ### ii) clocksync require use ntpd
    </pre>
 
