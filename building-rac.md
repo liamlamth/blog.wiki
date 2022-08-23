@@ -76,7 +76,7 @@
    </pre>
 
 
-#### grid setup
+#### rac setup
 1. preinstallation
    <pre>
    [root@both ~] ### install preinstallation
