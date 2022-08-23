@@ -31,8 +31,9 @@
 ### infrastructure
 * [[ building server ]]
 * [[ building database ]]
-* [[ data guard ]]
 * [[ building rac ]]
+* [[ data guard ]]
+
 
 ### apex
 * [[ apex video ]]
