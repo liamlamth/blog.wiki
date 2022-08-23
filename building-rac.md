@@ -209,7 +209,7 @@
    [oracle@node1 ~] export DISPLAY=192.168.2.10:0.0                                                   ### project to the remote source xwindows
    [oracle@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                                    ### may not be needed for patched oracle
    [oracle@node1 ~] /u01/app/oracle/product/19.0.0/dbhome_1/runInstaller -applyRU <u>/storage/31305339</u>   ### patch seems not a must but still recommended
-                                                                                                    ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
+                                                                                                      ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
    [root@both ~] /u01/app/oracle/product/19.0.0/dbhome_1/root.sh
    </pre>
 
