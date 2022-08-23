@@ -3,6 +3,7 @@
 [root@server_being_mounted ~ ] yum install nfs-utils
 [root@server_being_mounted ~ ] systemctl status rpcbind                          ### if not started, then start and enable
 [root@server_being_mounted ~ ] systemctl enable --now nfs-server
+[root@server_being_mounted ~ ] systemctl start nfs-server
 [root@server_being_mounted ~ ] vi /etc/exports
     <i>/destfolder 192.168.1.100(rw,sync)</i>                                           ### 192.168.1.100 is the server_to_mount
 [root@server_being_mounted ~ ] exportfs -ra
