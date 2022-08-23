@@ -76,7 +76,7 @@
    </pre>
 
 
-#### setup grid
+#### grid setup
 1. preinstallation
    <pre>
    [root@both ~] ### install preinstallation
@@ -195,4 +195,4 @@
                                                                                         ### ii) clocksync require use ntpd
    </pre>
 
-#### setup oracle
+#### oracle setup
