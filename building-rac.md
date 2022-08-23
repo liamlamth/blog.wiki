@@ -115,6 +115,10 @@
    [root@both ~] mkdir -p /u01/app/19.0.0/grid
    [root@both ~] chown -R grid:oinstall /u01
    [root@both ~] chown grid:oinstall grid19c.zip
+   [root@node1 ~] mkdir -p /u01/app/oracle/product/19.0.0/dbhome_1/
+   [root@node1 ~] chown -R oracle:oinstall /u01/app/oracle
+   [root@node2 ~] mkdir -p /u01/app/oracle/
+   [root@node2 ~] chown -R oracle:oinstall /u01/app/oracle
    [grid@both ~] su -l grid
    [grid@both ~] unzip grid19c.zip -d /u01/app/19.0.0/grid
    [root@both ~] ssh-key-gen
@@ -128,6 +132,7 @@
    [oracle@node2 ~] ssh-copy-id node1
    [root@node1 ~] scp /u01/app/19.0.0/grid/cv/rpm/cvuqdisk-1.0.10-1.rpm node2:/storage/
    [root@node2 ~] yum localinstall /storage/cvuqdisk-1.0.10-1.rpm
+
    </pre>
 
 2. multipath
@@ -173,6 +178,7 @@
    [root@both ~] systemctl start multipathd.service
    [root@both ~] systemctl enable multipathd.service
    </pre>
+
 3. oracle asm
    <pre>
    [root@both ~] yum install oracleasm-support                    ### asmlib is not needed in oracle linux
@@ -188,11 +194,20 @@
      /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH2 -s /dev/mapper/TESTRAC_ARCH2 -a force=yes
      ......
    </pre>
+
 4. install grid
    <pre>
-   [root@both ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ### apply patch before installation (apply patch: Doc ID 1410202.1), otherwise 
+   [root@node1 ~] export DISPLAY=192.168.2.10:0.0                                       ### project to the remote source xwindows
+   [root@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                        ### may not be needed for patched grid
+   [root@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
                                                                                         ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
                                                                                         ### ii) clocksync requires to use ntpd instead of chronyd
    </pre>
 
-#### oracle setup
+5. install oracle
+   <pre>
+   [root@node1 ~] export DISPLAY=192.168.2.10:0.0                                       ### project to the remote source xwindows
+   [root@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                        ### may not be needed for patched oracle
+   [root@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ### patch seems not a must but still recommended
+                                                                                        ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
+   </pre>
