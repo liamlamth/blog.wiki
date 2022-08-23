@@ -199,7 +199,7 @@
    <pre>
    [root@node1 ~] export DISPLAY=192.168.2.10:0.0                                       ### project to the remote source xwindows
    [root@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                        ### may not be needed for patched grid
-   [root@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
+   [root@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>          ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
                                                                                         ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
                                                                                         ### ii) clocksync requires to use ntpd instead of chronyd
    </pre>
@@ -208,6 +208,7 @@
    <pre>
    [root@node1 ~] export DISPLAY=192.168.2.10:0.0                                       ### project to the remote source xwindows
    [root@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                        ### may not be needed for patched oracle
-   [root@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>           ### patch seems not a must but still recommended
-                                                                                        ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
+   [root@node1 ~] /u01/app/oracle/product/19.0.0/dbhome_1/runInstaller -applyRU <u>/storage/31305339</u>   ### patch seems not a must but still recommended
+                                                                                                    ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
+   /u01/app/oracle/product/19.0.0/dbhome_1/root.sh
    </pre>
