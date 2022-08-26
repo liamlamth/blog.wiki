@@ -8,7 +8,7 @@
 * [[ backup ]]
 * [[ upgrade/migration ]]
 * [[ database design ]]
-* [[ delete node / add node ]]
+* [[ delete node/add node ]]
 
 ### database feature
 * [[ data masking ]]
