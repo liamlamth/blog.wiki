@@ -1,4 +1,74 @@
 #### delete error
+oora.asmgroup still referencing the old node (Doc ID 2812093.1): it is normal when it has 2
+<pre>
+[root@<HOST_NAME>03 ~]# srvctl config asm
+ASM home: <CRS home>
+Password file: +DBFSX6_DG/orapwASM
+Backup of Password file: +DBFS_DG/orapwASM_backup
+ASM listener: LISTENER
+ASM instance count: ALL
+Cluster ASM listener: ASMNET1LSNR_ASM
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+[root@<HOST_NAME>03 ~]# srvctl config asm -a
+ASM home: <CRS home>
+Password file: +DBFSX6_DG/orapwASM
+Backup of Password file: +DBFS_DG/orapwASM_backup
+ASM listener: LISTENER
+ASM is enabled.
+ASM is individually enabled on nodes:
+ASM is individually disabled on nodes:
+ASM instance count: ALL
+Cluster ASM listener: ASMNET1LSNR_ASM
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+[root@<HOST_NAME>03 ~]# srvctl modify asm -count 2
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+[root@<HOST_NAME>03 ~]# srvctl config asm -a
+ASM home: <CRS home>
+Password file: +DBFSX6_DG/orapwASM
+Backup of Password file: +DBFS_DG/orapwASM_backup
+ASM listener: LISTENER
+ASM is enabled.
+ASM is individually enabled on nodes:
+ASM is individually disabled on nodes:
+ASM instance count: 2
+Cluster ASM listener: ASMNET1LSNR_ASM
+
+▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
+
+[root@<HOST_NAME>03 ~]# crsctl stat res -w 'RESOURCE_GROUP co asmgroup' -t
+--------------------------------------------------------------------------------
+Name Target State Server State details
+--------------------------------------------------------------------------------
+Cluster Resources
+--------------------------------------------------------------------------------
+ora.ASMNET1LSNR_ASM.lsnr(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 STABLE
+4 ONLINE ONLINE <HOST_NAME>04 STABLE
+ora.DATAX6_CA03.dg(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 STABLE
+4 ONLINE ONLINE <HOST_NAME>04 STABLE
+ora.DBFSX6_DG.dg(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 STABLE
+4 ONLINE ONLINE <HOST_NAME>04 STABLE
+ora.RECOX6_CA03.dg(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 STABLE
+4 ONLINE ONLINE <HOST_NAME>04 STABLE
+ora.asm(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 Started,STABLE
+4 ONLINE ONLINE <HOST_NAME>04 Started,STABLE
+ora.asmnet1.asmnetwork(ora.asmgroup)
+3 ONLINE ONLINE <HOST_NAME>03 STABLE
+4 ONLINE ONLINE <HOST_NAME>04 STABLE
+--------------------------------------------------------------------------------
+</pre>
+
+
 <details>
 <summary>CRS-4662</summary>
 
