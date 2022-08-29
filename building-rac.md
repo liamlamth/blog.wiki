@@ -120,17 +120,10 @@
    [root@node1 ~] chown -R oracle:oinstall /u01/app/oracle
    [root@node2 ~] mkdir -p /u01/app/oracle/
    [root@node2 ~] chown -R oracle:oinstall /u01/app/oracle
-   [grid@both ~] su -l grid
-   [grid@both ~] unzip grid19c.zip -d /u01/app/19.0.0/grid
-   [root@both ~] ssh-key-gen
-   [root@node1 ~] ssh-copy-id node2
-   [root@node2 ~] ssh-copy-id node1
-   [grid@both ~] ssh-key-gen
-   [grid@node1 ~] ssh-copy-id node2
-   [grid@node2 ~] ssh-copy-id node1
-   [oracle@both ~] ssh-key-gen
-   [oracle@node1 ~] ssh-copy-id node2
-   [oracle@node2 ~] ssh-copy-id node1
+   [grid@node1 ~] su -l grid
+   [grid@node1 ~] unzip grid19c.zip -d /u01/app/19.0.0/grid
+   [root/grid/oracle@both ~] ssh-key-gen
+   [root/grid/oracle@both ~] ssh-copy-id node1/node2
    [root@node1 ~] scp /u01/app/19.0.0/grid/cv/rpm/cvuqdisk-1.0.10-1.rpm node2:/storage/
    [root@node2 ~] yum localinstall /storage/cvuqdisk-1.0.10-1.rpm
 
