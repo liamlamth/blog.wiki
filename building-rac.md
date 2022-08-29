@@ -197,7 +197,7 @@
    <pre>
    [grid@node1 ~] export DISPLAY=192.168.2.10:0.0                                                    ### project to the remote source xwindows
    [grid@node1 ~] export CV_ASSUME_DISTID=OEL7.8                                                     ### may not be needed for patched grid
-   [grid@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>                       ###  applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
+   [grid@node1 ~] /u01/app/19.0.0/grid/gridSetup.sh -applyRU <u>/storage/31305339</u>                       ### applying patch before is a must installation (apply patch: Doc ID 1410202.1), otherwise 
                                                                                                      ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
                                                                                                      ### ii) clocksync requires to use ntpd instead of chronyd
    </pre>
