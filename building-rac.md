@@ -67,6 +67,7 @@
    [root@both ~] systemctl disable firewalld
    </pre>
 5. both nodes -- turn off selinux, require reboot
+   <pre>
    [root@both ~] vi /etc/selinux/config
      <i>SELINUX=disabled</i>
    </pre>
