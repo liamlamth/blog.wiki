@@ -182,11 +182,15 @@
      Start Oracle ASM library driver on boot (y/n) [y]:
      Scan for Oracle ASM disks on boot (y/n) [y]:</i>
    [root@both ~] oracleasm init                                                                      ### otherwise: oracleasm module not loaded or /dev/oracleasm not mounted.
-   [root@both ~] oracleasm createdisk TESTRAC_ARCH1 /dev/mapper/TESTRAC_ARCH1
-     use below if error: Unable to open device "/dev/mapper/TESTRAC_ARCH1": Device or resource busy
-     /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH1 -s /dev/mapper/TESTRAC_ARCH1 -a force=yes
-     /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH2 -s /dev/mapper/TESTRAC_ARCH2 -a force=yes
-     ......
+   [root@both ~] oracleasm scandisks
+     or manual creation
+     [root@both ~] oracleasm createdisk TESTRAC_ARCH1 /dev/mapper/TESTRAC_ARCH1
+        use below if error: Unable to open device "/dev/mapper/TESTRAC_ARCH1": Device or resource busy
+        /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH1 -s /dev/mapper/TESTRAC_ARCH1 -a force=yes
+        /usr/sbin/asmtool -C -l /dev/oracleasm -n TESTRAC_ARCH2 -s /dev/mapper/TESTRAC_ARCH2 -a force=yes
+        ......
+   [root@both ~] oracleasm listdisks
+   [root@both ~] ls -l /dev/oracleasm/disks
    </pre>
 
 4. install grid
