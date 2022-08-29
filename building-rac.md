@@ -176,7 +176,7 @@
 3. oracle asm
    <pre>
    [root@both ~] yum install oracleasm-support                                                       ### asmlib is not needed in oracle linux
-   [root@both ~] oracleasm config -i
+   [root@both ~] oracleasm configure -i
      <i>Default user to own the driver interface [grid]:
      Default group to own the driver interface [oinstall]:
      Start Oracle ASM library driver on boot (y/n) [y]:
