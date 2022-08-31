@@ -33,6 +33,7 @@
 * [[ building server ]]
 * [[ building database ]]
 * [[ building rac ]]
+  * [[ add node ]]
 * [[ data guard ]]
 
 
