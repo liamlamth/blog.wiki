@@ -253,6 +253,31 @@
    </pre>
 
 8. post installation
-   * both nodes -- ~/.bash_profiles environment
+   * environment variable: <code>vi ~/.bash_profiles</code>
+     * root
+       <pre>
+       export ORACLE_BASE=/u01/app/grid
+       export GRID_HOME=/u01/app/19.0.0/grid
+       export ORACLE_HOME=/u01/app/19.0.0/grid
+       export PATH=$ORACLE_HOME/bin:$GRID_HOME/OPatch:$BASE_PATH:$PATH
+       </pre>
+     * grid
+       <pre>
+       export ORACLE_BASE=/u01/app/grid
+       export GRID_HOME=/u01/app/19.0.0/grid
+       export ORACLE_HOME=/u01/app/19.0.0/grid
+       export ORACLE_SID=-MGMTDB
+       export PATH=$ORACLE_HOME/bin:$GRID_HOME/OPatch:$BASE_PATH:$PATH
+       </pre>
+     * oracle
+       <pre>
+       PS1='${ORACLE_SID}@${HOSTNAME%} ${PWD} $ '
+
+       export ORACLE_SID=TESTPD1
+       export ORAENV_ASK=NO
+       . oraenv
+       export PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch
+       export ORAENV_ASK=YES
+       </pre>
    * oratab -- do not have slash(/) in the path tail, otherwise error ORA-12547: TNS:lost contact
    * tnsname.ora
