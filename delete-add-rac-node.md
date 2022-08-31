@@ -38,7 +38,7 @@
   </details>
 
 #### delete 
-1. <pre>crsctl stop crs</pre>, otherwise will lead to unrecoverable harm to existing rac structure
+1. <code>crsctl stop crs</code>, otherwise will lead to unrecoverable harm to the existing rac structure
 * error
   <details>
   <summary>ora.asmgroup still referencing the old node (Doc ID 2812093.1)</summary>
