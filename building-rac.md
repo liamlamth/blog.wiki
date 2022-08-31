@@ -233,12 +233,16 @@
                                                                                                      ### clocksync requires to use ntpd instead of chronyd will still happen but it is safe to ignore
    [root@both ~] /u01/app/oracle/product/19.0.0/dbhome_1/root.sh
    </pre>
+   * Configuration Option: Set Up Software Only
+   * Database Installation Option: Oracle Real Application Clusters database installation
+   * Database Edition: Enterprise Edition
 
 6. create asm disgroup
    <pre>
    [grid@node1 ~] export DISPLAY=192.168.2.10:0.0
    [grid@node1 ~] export CV_ASSUME_DISTID=OEL7.8
    [grid@node1 ~] /u01/app/19.0.0/grid/bin/asmca
+     <i>create disk group</i>
    </pre>
 
 7. create database
