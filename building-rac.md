@@ -74,6 +74,7 @@
 6. both nodes -- clock sync
    <pre>
    [root@both ~] vi /etc/chrony.conf                                         ### clock sync
+   [root@both ~] systemctl enable chronyd
    </pre>
 
 
@@ -126,7 +127,6 @@
    [root/grid/oracle@both ~] ssh-copy-id node1/node2
    [root@node1 ~] scp /u01/app/19.0.0/grid/cv/rpm/cvuqdisk-1.0.10-1.rpm node2:/storage/
    [root@node2 ~] yum localinstall /storage/cvuqdisk-1.0.10-1.rpm
-
    </pre>
 
 2. multipath
@@ -203,6 +203,25 @@
                                                                                                      ### i)  [INS-06006] Passwordless SSH connectivity not set up (Doc ID 2555697.1)
                                                                                                      ### ii) clocksync requires to use ntpd instead of chronyd
    </pre>
+   * <details>
+     <summary><i>cluster name must ≤ 14 characters</i></summary>
+     otherwise, when installing 1-node grid, return errors below
+     <pre>
+        execute root script on hub nodes failed
+        CRS-2674: Start of 'ora.grid' on '<hostname>' failed
+        CLSRSC-119: Start of the exclusive mode cluster failed
+     </pre>
+     Solution of Doc ID 2568395.1: ≤ 15 characters does not work
+     </details>
+   * Network Interface Usage: bond1 --> ASM & Private
+   * Create Grid Infrastructure Management Repository: Yes
+   * Grid Infrastructure Management Repository Option: No
+   * Create ASM Disk Group
+     * Redundancy: external
+     * Allocation Unit: 8MB
+     * Disk Discovery Path: '/dev/oracleasm/disks'
+   * Failure Isolation: Do not use IPMI
+   * Installation Location: Oracle base --> /u01/app/grid
 
 5. install oracle
    <pre>
