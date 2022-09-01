@@ -1,8 +1,7 @@
 * reference:  
   i)  https://docs.oracle.com/en/database/oracle/oracle-database/19/cwadd/adding-and-deleting-cluster-nodes.html  
   ii) https://dbaclass.com/article/how-to-add-a-node-in-oracle-rac-19c/
-1. prepare os step and stop in (4) install grid  
-   [[ building rac ]]
+1. prepare os step and stop at (4) install grid: [[ building rac ]]
 2. verify the hardware and operating system installations
    <pre>
    [grid@node1 ~]# cluvfy comp peer -n node2
