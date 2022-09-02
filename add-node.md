@@ -19,7 +19,7 @@
    [oracle@node1 ~]# export DISPLAY=192.168.10.2:0.0
    [oracle@node1 ~]# export CV_ASSUME_DISTID=OEL7.8
    [oracle@node1 ~]# $ORACLE_HOME/addnode/addnode.sh "CLUSTER_NEW_NODES={node2}"
-     [root@node1 ~]# mv /usr/bin/scp.orig /usr/bin/scp
+     [root@node1 ~]# mv -f /usr/bin/scp.orig /usr/bin/scp
    </pre>
 4. add database instance
    <pre>
