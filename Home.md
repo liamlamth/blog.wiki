@@ -34,6 +34,7 @@
 * [[ building database ]]
 * [[ building rac ]]
   * [[ add node ]]
+  * [[ delete node ]]
 * [[ data guard ]]
 
 
