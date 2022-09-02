@@ -13,15 +13,13 @@
    </pre>
 3. extend oracle home
    <pre>
+   ## to bypass ssh bug INS-06006, temporarily changing scp
+     [root@node1 ~]# mv /usr/bin/scp /usr/bin/scp.orig
+     [root@node1 ~]# echo "/usr/bin/scp.orig -T \$*" > /usr/bin/scp && chmod 555 /usr/bin/scp
    [oracle@node1 ~]# export DISPLAY=192.168.10.2:0.0
    [oracle@node1 ~]# export CV_ASSUME_DISTID=OEL7.8
-   ## to bypass ssh bug INS-06006, temporarily changing scp
-     [oracle@node1 ~]# mv /usr/bin/scp /usr/bin/scp.orig
-     [oracle@node1 ~]# vi /usr/bin/scp
-       <i>/usr/bin/scp.orig -T $*</i>
-     [oracle@node1 ~]# chmod 555 /usr/bin/scp
    [oracle@node1 ~]# $ORACLE_HOME/addnode/addnode.sh "CLUSTER_NEW_NODES={node2}"
-     [oracle@node1 ~]# mv /usr/bin/scp.orig /usr/bin/scp
+     [root@node1 ~]# mv /usr/bin/scp.orig /usr/bin/scp
    </pre>
 4. add database instance
    <pre>
