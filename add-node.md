@@ -58,7 +58,10 @@
   <b>comment: </b>likely abnormal behavior, subsequence action/management may lead to dead end
   </details>
   <details>
-  <summary>CRS-1705: Found 0 configured voting files but 1 voting files are required, terminating to ensure data integrity</summary>
+  <summary>CRS-1705</summary>
   
+  <pre>
+  CRS-1705: Found 0 configured voting files but 1 voting files are required, terminating to ensure data integrity
+  </pre>
   <b>comment: </b> Doc ID 2789052.1 does not work, this is a dead end
   </details>
