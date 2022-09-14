@@ -26,13 +26,6 @@
 [root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port2 ifname eno2 master bond0
 [root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port3 ifname eno3 master bond0
 [root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port4 ifname eno4 master bond0
-
-[root@myserver ~] nmcli connection up bond0
-[root@myserver ~] nmcli con up bond0-port1
-[root@myserver ~] nmcli con up bond0-port2
-[root@myserver ~] nmcli con up bond0-port3
-[root@myserver ~] nmcli con up bond0-port4
-[root@myserver ~] nmcli connection
 </pre>
 </details>
 <details>
