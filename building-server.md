@@ -3,24 +3,15 @@
 * firmware
 * bios
 
-#### history
-<pre>
-[root@myserver ~] vi /etc/profile
-  <i>HISTSIZE=6000
-  HISTTIMEFORMAT="%F %T> "</i>
-[root@myserver ~] source /etc/profile
-</pre>
-
-#### bonding setup
-<details>
-<summary>balance-rr</summary>
-
+#### network setup
+* bonding
   <pre>
   [root@myserver ~] nmcli connection add type bond con-name bond0 ifname bond0 bond.option <u><i>"mode=xxx"</i></u>
+  -------------------------------------------------------------------------------------------------------------------------------------------------------
+  "mode=balance-rr,miimon=100"                                                                                    ### stackable switches       
+  "mode=active-backup,miimon=50,use_carrier=1,updelay=5000,downdelay=100,primary=eno1,primary_reselect=better"
+  "mode=802.3ad lacp_rate=1 miimon=100 xmit_hash_policy=layer3+4 use_carrier=1 updelay=100"                       ### stackable switches + configuration
   </pre>
-* stackable switches: <code>"mode=balance-rr,miimon=100"</code>
-* no requirment: <code>"mode=active-backup,miimon=50,use_carrier=1,updelay=5000,downdelay=100,primary=eno1,primary_reselect=better"</code>
-* stackable switches + switch setting: <code>"mode=802.3ad lacp_rate=1 miimon=100 xmit_hash_policy=layer3+4 use_carrier=1 updelay=100"</code>
   <pre>
   [root@myserver ~] nmcli connection modify bond0 ipv4.addresses '<u>192.168.1.100/24</u>'
   [root@myserver ~] nmcli connection modify bond0 ipv4.gateway '<u>192.168.1.254</u>'
@@ -34,15 +25,16 @@
   [root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port3 ifname eno3 master bond0
   [root@myserver ~] nmcli connection add type ethernet slave-type bond con-name bond0-port4 ifname eno4 master bond0
   </pre>
-</details>
+* hostname
+  <pre>
+  [root@myserver ~] vi /etc/hostname
+  </pre>
 
-<pre>
-[root@myserver ~] vi /etc/hostname
-</pre>
 #### repository setup
-* auto update from repo server
-<pre>
-[root@myserver ~] vi /etc/yum.repos.d/<u>mynew.repo</u>
+* internal repository
+  <pre>
+  [root@myserver ~] vi /etc/yum.repos.d/<u>mynew.repo</u>
+  <details>
     <i>[rhel-8-for-x86_64-baseos-rpms]
     name = Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
     baseurl = <u>http://192.168.1.50/rhel8/rhel-8-for-x86_64-baseos-rpms/</u>
@@ -51,7 +43,7 @@
     gpgkey = <u>file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release</u>
     metadata_expire = 86400
     enabled_metadata = 1
-
+    
     [rhel-8-for-x86_64-appstream-rpms]
     name = Red Hat Enterprise Linux 8 for x86_64 - BaseOS (RPMs)
     baseurl = <u>http://192.168.1.50/rhel8/rhel-8-for-x86_64-appstream-rpms/</u>
@@ -60,7 +52,7 @@
     gpgkey = <u>file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release</u>
     metadata_expire = 86400
     enabled_metadata = 1
-
+      
     [epel]
     name = Extra Packages for Enterprise Linux $releasever - $basearch
     baseurl = <u>http://192.168.1.50/epel8/epel/</u>
@@ -69,7 +61,7 @@
     gpgkey = <u>http://192.168.1.50/epel8/RPM-GPG-KEY-EPEL-8</u>
     metadata_expire = 86400
     enabled_metadata = 1
-
+      
     [zabbix52]
     name = Zabbix Packages for Enterprise Linux $releasever - $basearch
     baseurl = <u>http://192.168.1.50/zabbix52/zabbix52/</u>
@@ -78,51 +70,62 @@
     gpgkey = <u>http://192.168.1.50/zabbix52/zabbix-official-repo.key</u>
     metadata_expire = 86400
     enabled_metadata = 1</i>
-[root@myserver ~] yum update
-[root@myserver ~] dnf install dnf-automatic
-[root@myserver ~] vi /etc/dnf/automatic.conf
+  </details>
+  [root@myserver ~] yum update
+  </pre>
+
+* auto update
+  <pre>
+  [root@myserver ~] dnf install dnf-automatic
+  [root@myserver ~] vi /etc/dnf/automatic.conf
     <i>upgrade_type = security
     random_sleep = 30
     apply_updates = yes
     emit_via = motd</i>
-[root@myserver ~] systemctl start dnf-automatic
-[root@myserver ~] systemctl start dnf-automatic.timer
-[root@myserver ~] systemctl enable dnf-automatic.timer
-</pre>
-
-#### clock sync
-<pre>
-[root@myserver ~] vi /etc/chrony.conf
+  [root@myserver ~] systemctl start dnf-automatic
+  [root@myserver ~] systemctl start dnf-automatic.timer
+  [root@myserver ~] systemctl enable dnf-automatic.timer
+  </pre>
+  
+#### neccessary service
+* clock sync
+  <pre>
+  [root@myserver ~] vi /etc/chrony.conf
     <i>server <u>192.168.0.11</u> iburst
     server <u>192.168.0.12</u> iburst</i>
-[root@myserver ~] systemctl restart chronyd
-</pre>
-
-#### smtp server
-<pre>
-[root@myserver ~] yum install postfix
-[root@myserver ~] vi /etc/postfix/main.cf
-    <i>relayhost = <u>clocksync.myserver.local</u></i>
-[root@myserver ~] systemctl restart postfix
-[root@myserver ~] systemctl restart chronyd
-[root@myserver ~] systemctl enable postfix
-</pre>
-
-#### zabbix server
-<pre>
-[root@myserver ~] yum install zabbix-agent zabbix-get zabbix-sender
-[root@myserver ~] vi /etc/zabbix/zabbix_agentd.conf
-    <i>Server=192.168.1.51
-    ServerActive=192.168.1.51
-    Hostname=myserver.local</i>
-[root@myserver ~] systemctl start zabbix-agent
-[root@myserver ~] systemctl enable zabbix-agent
-</pre>
-
-#### misc.
+  [root@myserver ~] systemctl restart chronyd
+  </pre>
+* smtp server
+  <pre>
+  [root@myserver ~] yum install postfix
+  [root@myserver ~] vi /etc/postfix/main.cf
+     i>relayhost = <u>clocksync.myserver.local</u></i>
+  [root@myserver ~] systemctl restart postfix
+  [root@myserver ~] systemctl restart chronyd
+  [root@myserver ~] systemctl enable postfix
+  </pre>
 * <pre>
   [root@myserver ~] systemctl stop firewalld
   [root@myserver ~] systemctl disable firewalld
+  </pre>
+
+#### misc.
+* zabbix server
+  <pre>
+  [root@myserver ~] yum install zabbix-agent zabbix-get zabbix-sender
+  [root@myserver ~] vi /etc/zabbix/zabbix_agentd.conf
+    <i>Server=192.168.1.51
+    ServerActive=192.168.1.51
+    Hostname=myserver.local</i>
+  [root@myserver ~] systemctl start zabbix-agent
+  [root@myserver ~] systemctl enable zabbix-agent
+  </pre>
+* history
+  <pre>
+  [root@myserver ~] vi /etc/profile
+    <i>HISTSIZE=6000
+    HISTTIMEFORMAT="%F %T> "</i>
+  [root@myserver ~] source /etc/profile
   </pre>
 
 #### oracle
@@ -159,7 +162,7 @@
   </pre>
 * sqlplus
   <details>
-  <summary>do not customize prompt, when there is connection issue (e.g. listener not working), the display output will be abnormal and lead to misjudgment (e.g. sqlplus seems to be hanging)</summary>
+  <summary>do not customize prompt, the display output will be abnormal and lead to misjudgment when there is connection issue</summary>
   <pre>
   [oracle@myserver ~] vi $ORACLE_HOME/sqlplus/admin/glogin.sql
     <i>define _editor=vi
