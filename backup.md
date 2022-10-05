@@ -182,30 +182,26 @@ fi
 </details>
 
 <details>
-<summary>incrementally update </summary>
+<summary>incremental backup</summary>
+
 
 <pre>
-#!/bin/ksh
-
 export SID=$1
-export LOG=/<u>log</u>/$(basename $0 | sed s/.ksh//g)_${SID}_$(date '+%Y%m%d').log
+export LOG=/operation/log/$(basename $0 | sed s/.ksh//g)_${SID}_$(date '+%Y%m%d').log
 
 (
 if [ -z $SID ]; then
-        echo "Usage: dbbackupFULL.sh <ORACLE_SID>"
-        echo "Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
+        echo "Usage: dbbackupFULL.sh &#60;ORACLE_SID>"
         exit 1
 fi
 
 if [ $(ps -ef | grep pmon_${SID}$ | awk '{print $1}' | tail -1) != $(whoami) ]; then
         echo "Please use Oracle user to execute this script"
-        echo "Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
         exit 1
 fi
 
 if [ $(ps -ef | grep pmon_${SID}$ | wc -l) -eq 0 ]; then
         echo "[ $(date "+%F %H:%M:%S") ] Database is not running"
-        echo " Error" | /usr/bin/mutt -s "Error : running $(basename $0)" -- db_adm
         exit 1
 fi
 
@@ -215,40 +211,148 @@ export ORACLE_PDB_SID=$SID
 export ORAENV_ASK=NO
 . oraenv
 
+
 ENCRYPT_KEY=$(cat <u>/par/rman_encrypt.db</u>)
-BK_BASE_PATH=DB/full
-BK_FULL_PATH=backup/${BK_BASE_PATH}
-BK_DIR=/${BK_FULL_PATH}
-BK_PRE="${ORACLE_SID}_FULL_N"
+CURR_DATE=$(date "+%Y%m%d")
+
+BK_BASE_DIR=<u>backup</u>
+BK_EXTN_DIR=<u>db/${ORACLE_SID}/incremental</u>
+BK_PATH=/${BK_BASE_DIR}/${BK_EXTN_DIR}/${CURR_DATE}
+BK_PRE="${ORACLE_SID}_INCR"
 TAG_BK="${ORACLE_SID}_BACKUP_TAG"
 TAG_ARCH="${ORACLE_SID}_ARCH_TAG"
 
-NAS_LOGIN="<u>admin@192.168.1.100</u>"
-NAS_DIR=<u>/volume1/dbserver_backup</u>
-NAS_OFFSITE=<u>/volume1/offsite_backup</u>
-HOUSEKEEP_DAY=<u>14</u>
-CURR_DATE=$(date "+%Y%m%d")
+NAS_LOGIN="<u>admin@192.168.3.150</u>"
+NAS_LOCAL=<u>/volume1/DB_SERVER_BACKUP</u>/${BK_EXTN_DIR}
+NAS_OFFSITE=<u>/share/MyArchive1</u>/${BK_BASE_DIR}/${BK_EXTN_DIR}
 
-mkdir -p ${BK_DIR}/${ORACLE_SID}
+mkdir -p ${BK_PATH}
+
+## ! -name '*[!0-9]*' means file with numeric name
+## mmin +720 (12 hours) avoid deleting other fresh backup
+if [ $(date +%u) -eq 6 -a $(date +%H) -gt 18 ] || [ $(date +%u) -eq 7 -a $(date +%H) -lt 6 ]; then
+        ssh ${NAS_LOGIN} /bin/sh << EOF
+        echo "[ $(date "+%F %H:%M:%S") ] Cleanup Old Backup - ${ORACLE_SID}"
+        find ${NAS_LOCAL}/* -maxdepth 0 -type d ! -name '*[!0-9]*' -mmin +720 -exec rm -rf {} \;
+EOF
+fi
 
 echo "[ $(date "+%F %H:%M:%S") ] Start Database Hot Backup - ${ORACLE_SID}"
 
 rman target / << EOF
 configure backup optimization off;
 configure controlfile autobackup on;
-configure controlfile autobackup format for device type disk to '${BK_DIR}/${ORACLE_SID}/%d_autoctl_%F.bkp';
+configure controlfile autobackup format for device type disk to '${BK_PATH}/%d_autoctl_%F.bkp';
 configure device type disk parallelism 4 backup type to compressed backupset;
-configure channel 1 device type disk format '${BK_DIR}/${ORACLE_SID}/${BK_PRE}_DATA_%s.bkp';
-configure channel 2 device type disk format '${BK_DIR}/${ORACLE_SID}/${BK_PRE}_DATA_%s.bkp';
-configure channel 3 device type disk format '${BK_DIR}/${ORACLE_SID}/${BK_PRE}_DATA_%s.bkp';
-configure channel 4 device type disk format '${BK_DIR}/${ORACLE_SID}/${BK_PRE}_DATA_%s.bkp';
+configure channel 1 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%T_%t_%s.bkp';
+configure channel 2 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%T_%t_%s.bkp';
+configure channel 3 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%T_%t_%s.bkp';
+configure channel 4 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%T_%t_%s.bkp';
+configure compression algorithm 'MEDIUM';
+crosscheck backup;
+crosscheck archivelog all;
+delete noprompt expired backup;
+delete noprompt expired archivelog all;
+set encryption on identified by ${ENCRYPT_KEY} only;
+backup as compressed backupset incremental level 1 database tag=${TAG_BK} plus archivelog tag=${TAG_ARCH} format '${BK_PATH}/${BK_PRE}_ARCH_%T_%t_%s.bkp';
+delete noprompt archivelog all backed up 2 times to device type disk;
+EOF
+
+if [ $? -eq 0 ]; then
+        echo "[ $(date "+%F %H:%M:%S") ] End Database Hot Backup - ${ORACLE_SID}"
+else
+        echo "[ $(date "+%F %H:%M:%S") ] Failed Database Hot Backup - ${ORACLE_SID}"
+        exit
+fi
+
+echo "[ $(date "+%F %H:%M:%S") ] Start Offsite Transfer"
+ssh ${NAS_LOGIN} /bin/sh << EOF
+mkdir -p ${NAS_OFFSITE}
+rsync -av --delete  ${NAS_LOCAL}/ ${NAS_OFFSITE}
+EOF
+echo "[ $(date "+%F %H:%M:%S") ] End Offsite Transfer"
+) > $LOG
+
+if [ $(cat $LOG | grep -ic "ORA-\|Failed\|ERROR") -ne 0 ]; then
+        echo ""|/usr/bin/mutt -s "[DB Backup] $SID Backup Error - $(date +'%Y-%m-%d')" -i ${LOG} -- db_adm
+else
+        echo ""|/usr/bin/mutt -s "[DB Backup] $SID Backup Completed - $(date +'%Y-%m-%d')" -i ${LOG} -- db_adm
+fi
+</pre>
+</details>
+
+<details>
+<summary>incrementally update </summary>
+
+<pre>
+export SID=$1
+export LOG=/operation/log/$(basename $0 | sed s/.ksh//g)_${SID}_$(date '+%Y%m%d').log
+
+(
+if [ -z $SID ]; then
+        echo "Usage: dbbackupFULL.sh &#60;ORACLE_SID>"
+        exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${SID}$ | awk '{print $1}' | tail -1) != $(whoami) ]; then
+        echo "Please use Oracle user to execute this script"
+        exit 1
+fi
+
+if [ $(ps -ef | grep pmon_${SID}$ | wc -l) -eq 0 ]; then
+        echo "[ $(date "+%F %H:%M:%S") ] Database is not running"
+        exit 1
+fi
+
+export PATH=/usr/local/bin:$PATH;
+export ORACLE_SID=$SID
+export ORACLE_PDB_SID=$SID
+export ORAENV_ASK=NO
+. oraenv
+
+
+ENCRYPT_KEY=$(cat <u>/par/rman_encrypt.db</u>)
+CURR_DATE=$(date "+%Y%m%d")
+
+BK_BASE_DIR=<u>backup</u>
+BK_EXTN_DIR=<u>db/${ORACLE_SID}/full</u>
+BK_PATH=/${BK_BASE_DIR}/${BK_EXTN_DIR}
+BK_PRE="${ORACLE_SID}_FULL_N"
+TAG_BK="${ORACLE_SID}_BACKUP_TAG"
+TAG_ARCH="${ORACLE_SID}_ARCH_TAG"
+
+NAS_LOGIN="<u>admin@192.168.1.120</u>"
+NAS_LOCAL=<u>/volume1/DB_SERVER_BACKUP</u>/seed
+NAS_OFFSITE=<u>/volume1/DB_SERVER_BACKUP</u>
+HOUSEKEEP_DAY=<u>7</u>
+
+mkdir -p ${BK_PATH}
+
+## ! -name '*[!0-9]*' means file with numeric name
+## mmin +720 (12 hours) avoid deleting other fresh backup
+ssh ${NAS_LOGIN} /bin/sh << EOF
+        find ${NAS_OFFSITE}/* -maxdepth 0 -type d ! -name '*[!0-9]*' -mtime ${HOUSEKEEP_DAY} -exec rm -rf {} \;
+EOF
+fi
+
+echo "[ $(date "+%F %H:%M:%S") ] Start Database Hot Backup - ${ORACLE_SID}"
+
+rman target / << EOF
+configure backup optimization off;
+configure controlfile autobackup on;
+configure controlfile autobackup format for device type disk to '${BK_PATH}/%d_autoctl_%F.bkp';
+configure device type disk parallelism 4 backup type to compressed backupset;
+configure channel 1 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%s.bkp';
+configure channel 2 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%s.bkp';
+configure channel 3 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%s.bkp';
+configure channel 4 device type disk format '${BK_PATH}/${BK_PRE}_DATA_%s.bkp';
 configure compression algorithm 'MEDIUM';
 crosscheck archivelog all;
 delete noprompt expired archivelog all;
 delete noprompt obsolete device type disk;
 set encryption on identified by ${ENCRYPT_KEY} only;
 set decryption    identified by ${ENCRYPT_KEY};
-backup as compressed backupset incremental level 1 tag=${TAG_BK} for recover of copy database plus archivelog tag=${TAG_ARCH} format '${BK_DIR}/${ORACLE_SID}/${BK_PRE}_ARCH_%s.bkp';
+backup as compressed backupset incremental level 1 tag=${TAG_BK} for recover of copy database plus archivelog tag=${TBK_PRE}_ARCH_%s.bkp';
 host 'date "+[ %F %H:%M:%S ] Merging ..."';
 recover copy of database with tag ${TAG_BK};
 delete noprompt archivelog all backed up 2 times to device type disk;
@@ -262,18 +366,15 @@ else
         exit
 fi
 
-echo "[ $(date "+%F %H:%M:%S") ] Start NAS Transfer"
-### ! -name '*[!0-9]*' means numberic name
-ssh ${NAS_LOGIN} /bin/bash << EOF
-find     ${NAS_OFFSITE}/* -maxdepth 0 -type d ! -name '*[!0-9]*' -mtime +${HOUSEKEEP_DAY} -exec rm -rf {} \;
-rm -rf   ${NAS_OFFSITE}/${CURR_DATE}/${BK_FULL_PATH}/${ORACLE_SID}
-mkdir -p ${NAS_OFFSITE}/${CURR_DATE}/${BK_FULL_PATH}
-cp -r    ${NAS_DIR}/${BK_BASE_PATH}/${ORACLE_SID} ${NAS_OFFSITE}/${CURR_DATE}${BK_FULL_PATH}/
+echo "[ $(date "+%F %H:%M:%S") ] Start Offsite Transfer"
+ssh ${NAS_LOGIN} /bin/sh << EOF
+mkdir -p ${NAS_OFFSITE}
+rsync -av --delete  ${NAS_LOCAL}/ ${NAS_OFFSITE}/${CURR_DATE}/${BK_BASE_DIR}
 EOF
-echo "[ $(date "+%F %H:%M:%S") ] End NAS Transfer"
+echo "[ $(date "+%F %H:%M:%S") ] End Offsite Transfer"
 ) > $LOG
 
-if [ $(cat $LOG | grep "ORA-\|Failed" | wc -l) -ne 0 ]; then
+if [ $(cat $LOG | grep -ic "ORA-\|Failed\|ERROR") -ne 0 ]; then
         echo ""|/usr/bin/mutt -s "[DB Backup] $SID Backup Error - $(date +'%Y-%m-%d')" -i ${LOG} -- db_adm
 else
         echo ""|/usr/bin/mutt -s "[DB Backup] $SID Backup Completed - $(date +'%Y-%m-%d')" -i ${LOG} -- db_adm
