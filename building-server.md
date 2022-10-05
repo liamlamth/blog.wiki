@@ -151,13 +151,11 @@
   [oracle@myserver ~] vi ~/.bash_profile
     <i>export PATH=$PATH:$HOME/.local/bin:$HOME/bin:/usr/local/bin
     ORACLE_SID=<u>HKCDB</u>; export ORACLE_SID
-    ORACLE_PDB_SID=<u>HKPDB1</u>;
     ORAENV_ASK=NO; export ORAENV_ASK
-
     . oraenv
 
     PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch export PATH
-    PS1='${ORACLE_PDB_SID}@${HOSTNAME%} ${PWD} $ '</i>
+    PS1='${ORACLE_SID}\e[32m${ORACLE_PDB_SID:+(${ORACLE_PDB_SID})}\e[39m@${HOSTNAME%} ${PWD} $ '</i>
   </pre>
 * sqlplus
   <details>
