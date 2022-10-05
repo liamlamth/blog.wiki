@@ -211,7 +211,7 @@ fi
 
 export PATH=/usr/local/bin:$PATH;
 export ORACLE_SID=$SID
-export ORACLE_SID=$SID
+export ORACLE_PDB_SID=$SID
 export ORAENV_ASK=NO
 . oraenv
 
