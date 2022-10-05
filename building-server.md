@@ -101,7 +101,6 @@
   [root@myserver ~] vi /etc/postfix/main.cf
      <i>relayhost = <u>clocksync.myserver.local</u></i>
   [root@myserver ~] systemctl restart postfix
-  [root@myserver ~] systemctl restart chronyd
   [root@myserver ~] systemctl enable postfix
   </pre>
 * <pre>
