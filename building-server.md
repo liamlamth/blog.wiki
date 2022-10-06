@@ -150,9 +150,10 @@
   <pre>
   [oracle@myserver ~] vi ~/.bash_profile
     <i>export PATH=$PATH:$HOME/.local/bin:$HOME/bin:/usr/local/bin
-    ORACLE_SID=<u>HKCDB</u>; export ORACLE_SID
-    ORAENV_ASK=NO; export ORAENV_ASK
+    export ORACLE_SID=<u>HKCDB</u>
+    export ORAENV_ASK=NO
     . oraenv
+    export ORAENV_ASK=YES
 
     PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch export PATH
     PS1='${ORACLE_SID}${ORACLE_PDB_SID:+(${ORACLE_PDB_SID})}@${HOSTNAME%} ${PWD} $ '</i>
