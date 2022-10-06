@@ -155,7 +155,7 @@
     . oraenv
 
     PATH=$PATH:$ORACLE_HOME/bin:$ORACLE_HOME/OPatch export PATH
-    PS1='${ORACLE_SID}\e[32m${ORACLE_PDB_SID:+(${ORACLE_PDB_SID})}\e[39m@${HOSTNAME%} ${PWD} $ '</i>
+    PS1='${ORACLE_SID}${ORACLE_PDB_SID:+(${ORACLE_PDB_SID})}@${HOSTNAME%} ${PWD} $ '</i>
   </pre>
 * sqlplus
   <details>
