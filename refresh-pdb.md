@@ -85,11 +85,11 @@
       insert into refresh_log(log_type,description) values('details','shutting down the old target pdb...');
       execute immediate 'alter pluggable database '||in_loc_pdb||' close immediate';
   
-      <<drop_pdb>>
+      &lt;&lt;drop_pdb>>
       insert into refresh_log(log_type,description) values('details','droping the old target pdb...');
       execute immediate 'drop pluggable database '||in_loc_pdb||' including datafiles';
   
-      <<clone_pdb>>  
+      &lt;&lt;clone_pdb>>  
       insert into refresh_log(log_type,description) values('details','cloning the source pdb...');
       execute immediate 'create pluggable database '||in_loc_pdb||' from '||in_src_pdb||'@'||in_src_cdb||
                               ' file_name_convert = ('''||v_common_location||in_src_cdb||'/'||in_src_pdb||''','''||v_common_location||v_lcdb_name||'/'||in_loc_pdb||''')';
