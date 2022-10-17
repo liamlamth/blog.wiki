@@ -28,7 +28,7 @@
 ### scripting
 * [[ dba script ]]
 * [[ backup script - cdb/pdb ]]
-( [[ refresh pdb ]]
+* [[ refresh pdb ]]
 
 ### infrastructure
 * [[ building server ]]
