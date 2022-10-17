@@ -23,7 +23,7 @@
       DBMS_SCHEDULER.drop_job ('JOB_REFRESH_PDB');
       DBMS_SCHEDULER.drop_chain ('CHAIN_REFRESH_PDB', true);
       DBMS_SCHEDULER.drop_program ('PGM_CLONE_PDB');
-      DBMS_SCHEDULER.drop_program ('PGM_CLEANSE_PTWPP');
+      DBMS_SCHEDULER.drop_program ('PGM_CLEANSE_P_UAT');
       DBMS_SCHEDULER.drop_program ('PGM_SUMMARIZE_CLONE');
   end;
   /
