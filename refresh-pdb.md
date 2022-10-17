@@ -1,3 +1,6 @@
+### Function
+> repeatedly clone pdb and make customized modification, such as production environment mirror
+
 * dictionary/log
   <pre>
   select * from dba_scheduler_chains;
