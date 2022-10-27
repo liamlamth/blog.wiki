@@ -1,7 +1,13 @@
-### feature
-1. sending email to a server mailbox
-2. server grep a pattern in new mail and convert to a pending alarm
-3. server calls the telegram api to send out message
+#### feature
+1. sending email to a server mailbox.
+2. server grep a pattern in new mail and convert to a pending alarm.
+3. server calls the telegram api to send out message.
+
+#### notes
+1. mutt is good for parsing raw mail, e.g. base64. procmail and mailx have their drawback to do so.
+2. relaying reply in the mail cannot be isolate.
+3. mutt interactive scripting cannot be normally used in cronjob, it required stdin. To bypass this, use screen
+
 * mutt setting
   <pre>
   $ mkdir /root/Mail
@@ -47,9 +53,10 @@
       if [ ! -s $RAW_MAIL ]; then
               exit
       else
-              while [ -s $RAW_MAIL ]
+              while [[ -s $RAW_MAIL ]] && [[ $READ_COUNT < 10 ]]
               do
-                      mutt -e "push <Return><decode-save><Return><Return><quit><Return>"
+                      screen -d -m mutt -f $RAW_MAIL -e "push <Return><decode-save><Return><Return><quit><Return>"
+                      READ_COUNT=$(expr $READ + 1)
               done
       fi
       
