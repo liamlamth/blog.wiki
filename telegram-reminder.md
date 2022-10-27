@@ -10,6 +10,9 @@
       <i>save-hook . '=decode_mail'</i>
   </pre>
 * cron
+  <pre>
+  * * * * * /root/telegram_remind.sh
+  </pre>
 * script
   <pre>
   $ touch /root/telegram_remind_schedule.txt
