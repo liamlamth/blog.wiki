@@ -20,6 +20,7 @@
 ### os operation
 * [[ os error ]]
 * [[ disk space management ]]
+* [[ local repository server ]]
 * [[ auto issue command after startup ]] (remote directory mounting)
 * [[ network shared folder ]] (remote directory mounting)
 * [[ remote syslog server ]]
