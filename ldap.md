@@ -1,4 +1,8 @@
-* table
+* os
+  <pre>
+  ldapsearch -x -h msdc01.example.local -D "liam.lamth@example.local" -w 'abcd1234' -b "ou=X,dc=gpch,dc=local" displayName mail
+  </pre>
+* table 
   <pre>
   CREATE TABLE dc_email(
 	NAME  VARCHAR2(300 BYTE), 
