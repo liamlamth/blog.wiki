@@ -15,6 +15,7 @@
 * [[ output file ]]
 * [[ email ]]
 * [[ PL/SQL table variable ]]
+* [[ ldap ]]
 * [[ password policy ]]
 
 ### os operation
