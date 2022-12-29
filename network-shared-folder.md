@@ -33,6 +33,8 @@
 </pre>
 
 #### startup auto-mounting
+* bg: if first mount request failed, it will retry mounting in background, default retry interval is every 2 min and retry for a week.
+* _netdev: delay mounting until network service is active.
 <pre>
 [root@server_to_mount ~ ] vi /etc/fstab
   <i>...
