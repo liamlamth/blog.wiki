@@ -31,3 +31,12 @@
 (15) hide                    do not share subdirectories
 (16) no_hide                 share subdirectories
 </pre>
+
+#### startup auto-mounting
+<pre>
+[root@server_to_mount ~ ] vi /etc/fstab
+  <i>...
+  192.168.1.100:/volume1/DB_SERVER_BACKUP         /backup         nfs     defaults,bg,_netdev     0 0
+  ...
+  </i>
+</pre>
