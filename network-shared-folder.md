@@ -1,4 +1,4 @@
-#### procedure
+#### setup
 <pre>
 ## [root@server_being_mounted ~ ] yum install nfs-utils
 ## [root@server_being_mounted ~ ] systemctl status rpcbind                          ### if not started, then start and enable
@@ -10,10 +10,9 @@
 
 [root@server_to_mount ~ ] mount -t nfs 192.168.1.101:/destfoler /sourcefolder    ### 192.168.1.101 is the server_being_mounted
 </pre>
-  
-  
-#### /etc/exports parameter
+
 <pre>
+/etc/exports parameter
 (1)  ro                      read-only to the shared folder
 (2)  rw                      read-write to the shared folder
 (3)  root_squash             when using root     to access to the shared folder, root user will map to the anonymous user
