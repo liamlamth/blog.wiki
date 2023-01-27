@@ -8,7 +8,7 @@
 * [[ backup ]]
 * [[ upgrade/migration ]]
 * [[ database design ]]
-* [[ delete/add rac node ]]
+
 
 ### database feature
 * [[ data masking ]]
@@ -38,6 +38,7 @@
 * [[ building rac ]]
   * [[ add node ]]
   * [[ delete node ]]
+  * [[ delete/add rac node ]]
 * [[ data guard ]]
 
 
