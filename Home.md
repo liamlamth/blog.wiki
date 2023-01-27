@@ -9,7 +9,6 @@
 * [[ upgrade/migration ]]
 * [[ database design ]]
 
-
 ### database feature
 * [[ data masking ]]
 * [[ output file ]]
@@ -32,13 +31,12 @@
 * [[ backup script - cdb/pdb ]]
 * [[ refresh pdb ]]
 
-### infrastructure
+### build from zero
 * [[ building server ]]
 * [[ building database ]]
 * [[ building rac ]]
   * [[ add node ]]
   * [[ delete node ]]
-  * [[ delete/add rac node ]]
 * [[ data guard ]]
 
 
@@ -64,8 +62,10 @@
 * [[ mysql view ]]
 
 ### misc
+* [[ python ]]
 * [[ postfix ]]
 * [[ nginx config ]]
 * [[ ssl certificate ]]
-* [[ markdown syntax ]]
 * [[ telegram reminder ]]
+* [[ markdown syntax ]]
+
