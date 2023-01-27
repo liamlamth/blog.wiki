@@ -1,4 +1,4 @@
-### database operation
+### Database
 * [[ ora-error ]]
 * [[ reboot/startup/shutdown ]]
 * [[ patching ]]
