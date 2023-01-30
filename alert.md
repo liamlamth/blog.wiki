@@ -1,6 +1,6 @@
 <pre>
 if [ $# -ne 1 ];then
-	echo "Usage: $(basename $0) <SID>"
+	echo "Usage: $(basename $0) &lt;SID>"
 	exit
 fi
 
