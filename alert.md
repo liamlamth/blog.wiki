@@ -1,6 +1,6 @@
 <pre>
 if [ $# -ne 1 ];then
-	echo "Usage: $(basename $0) <SID>"
+	echo "Usage: $(basename $0) &lt;SID>"
 	exit
 fi
 
@@ -10,16 +10,12 @@ export oracle_sid=${1,,}
 (
 date "+%Y-%m-%d %H:%M:%S"
 
-
-
 #### check if Oracle is running
 if [ $(ps -fu oracle | grep -c "pmon_${ORACLE_SID}" | grep -vc grep) -gt 0 ] ; then
 	export ORAENV_ASK=NO;
 	echo "-->${ORACLE_SID} is running"
 
 	alertLog=/u01/app/oracle/diag/rdbms/${oracle_sid}/${ORACLE_SID}/trace/alert_${ORACLE_SID}.log;
-	
-	
 	
 	###check if the alert log contains ORA- errors
 	if [ $(grep -a ORA- ${alertLog} | grep -acv "ORA-0$\|ORA-30$\|ORA-31$\|ORA-235 \|ORA-609$\|ORA-01013\|ORA-3136") = 0 ] ; then
@@ -37,7 +33,7 @@ if [ $(ps -fu oracle | grep -c "pmon_${ORACLE_SID}" | grep -vc grep) -gt 0 ] ; t
 		echo "-->${ORACLE_SID} has alert log error"
 	fi
 
-	###check if the alert log contains Dead error
+	###check if the alert log contains deadlock error
 	if [ $(grep -aci deadlock ${alertLog}) = 0 ] ; then
 		echo "-->${ORACLE_SID} alert log ok"
 	else
