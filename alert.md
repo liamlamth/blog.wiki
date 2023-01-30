@@ -1,11 +1,10 @@
 <pre>
 if [ $# -ne 1 ];then
-	echo "Usage: $(basename $0) &lt;SID>"
+	echo "Usage: $(basename $0) <SID>"
 	exit
 fi
 
 export ORACLE_SID=${1};
-export oracle_sid=${1,,}
 
 (
 date "+%Y-%m-%d %H:%M:%S"
@@ -15,29 +14,33 @@ if [ $(ps -fu oracle | grep -c "pmon_${ORACLE_SID}" | grep -vc grep) -gt 0 ] ; t
 	export ORAENV_ASK=NO;
 	echo "-->${ORACLE_SID} is running"
 
-	alertLog=/u01/app/oracle/diag/rdbms/${oracle_sid}/${ORACLE_SID}/trace/alert_${ORACLE_SID}.log;
+	alertLog=/u01/app/oracle/diag/rdbms/${ORACLE_SID,,}/${ORACLE_SID}/trace/alert_${ORACLE_SID}.log;
+	alertLine=$(grep -ai "ORA-\|corrupt\|deadlock" ${alertLog})
 	
-	###check if the alert log contains ORA- errors
-	if [ $(grep -a ORA- ${alertLog} | grep -acv "ORA-0$\|ORA-30$\|ORA-31$\|ORA-235 \|ORA-609$\|ORA-01013\|ORA-3136") = 0 ] ; then
+	### check if the alert log contains ORA- errors
+	errCtORA=$(echo "${alertLine}" | grep ORA- | grep -v "ORA-0$\|ORA-30$\|ORA-31$\|ORA-235 \|ORA-609$\|ORA-01013\|ORA-3136")
+	if [ $(echo "${errCtORA}" | wc -l) = 0 ] ; then
 		echo "-->${ORACLE_SID} alert log ok"
 	else
-		grep -a ORA- ${alertLog} | grep -av "ORA-0$\|ORA-30$\|ORA-31$\|ORA-235 \|ORA-609$\|ORA-01013\|ORA-3136" | mutt -s "*** ERROR: ${ORACLE_SID} alerts on $(date +%Y-%m-%d) ***" db_adm
+		echo "${errCtORA}" | mutt -s "*** ERROR: ${ORACLE_SID} alerts on $(date +%Y-%m-%d) ***" db_adm
 		echo "-->${ORACLE_SID} has alert log error"
 	fi
 
-	###check if the alert log contains corruption error
-	if [ $(grep -ci corrupt ${alertLog}) = 0 ] ; then
+	### check if the alert log contains Corruption error
+	errCtBlock=$(echo "${alertLine}" | grep -i corrupt)
+	if [ $(echo "${errCtBlock}" | wc -l) = 0 ] ; then
 		echo "-->${ORACLE_SID} alert log ok"
 	else
-		grep -ai corrupt ${alertLog} | mutt -s "*** ERROR: ${ORACLE_SID} alerts (block corruption) on $(date +%Y-%m-%d) ***" db_adm
+		echo "${errCtBlock}" | mutt -s "*** ERROR: ${ORACLE_SID} alerts (block corruption) on $(date +%Y-%m-%d) ***" db_adm
 		echo "-->${ORACLE_SID} has alert log error"
 	fi
 
-	###check if the alert log contains deadlock error
-	if [ $(grep -aci deadlock ${alertLog}) = 0 ] ; then
+	### check if the alert log contains Deadlock error
+	errCtDL=$(echo "${alertLine}" | grep -i lock)
+	if [ $(echo "${errCtDL}" | grep -ci "deadlock") = 0 ] ; then
 		echo "-->${ORACLE_SID} alert log ok"
 	else
-		grep -ai 'lock' ${alertLog} | mutt -s "*** ERROR: ${ORACLE_SID} alerts (deadlck) on $(date +%Y-%m-%d) ***" db_adm
+		echo "${errCtDL}" | mutt -s "*** ERROR: ${ORACLE_SID} alerts (deadlck) on $(date +%Y-%m-%d) ***" db_adm
 		echo "-->${ORACLE_SID} has alert log error"
 	fi
 	
