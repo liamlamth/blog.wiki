@@ -68,7 +68,7 @@ except Exception as Argument:
 </details>
 
 <details>
-<summary>mailbox</summary>
+<summary>Mailbox</summary>
 
 <pre>
 import smtplib
@@ -105,12 +105,8 @@ N = 10
                 From, encoding = decode_header(msg.get("From"))[0]
                 if isinstance(From, bytes):
                     From = From.decode(encoding)
-                From = re.search('<(.*)>', From).group(1)
-                logging.info("From: " + From + ", Subject: " + subject)
 
                 if any(rcpt == From for rcpt in tgt_rcpts):
-                    # if the email message is multipart
-                    from_name = re.search('(.*)@.*', From).group(1).upper()
                     if msg.is_multipart():
                         for part in msg.walk():
                             content_disposition = str(part.get("Content-Disposition"))
@@ -118,24 +114,14 @@ N = 10
                                 filename = part.get_filename()
                                 if decode_header(filename)[0][1] is not None:
                                     filename = decode_header(filename)[0][0].decode(decode_header(filename)[0][1])
-                                if re.compile('\.csv$').search(filename):
-                                    attachment_content = part.get_payload(decode=True)
-                                    import_csv(attachment_content, from_name)
-                                elif re.compile('(?:\.xls|\.xlsx)$').search(filename):
-                                    attachment_content = part.get_payload(decode=True)
-                                    import_xls(attachment_content, from_name)
+                                attachment_content = part.get_payload(decode=True)
                     else:
                         content_disposition = str(msg.get("Content-Disposition"))
                         if "attachment" in content_disposition:
                             filename = msg.get_filename()
                             if decode_header(filename)[0][1] is not None:
                                 filename = decode_header(filename)[0][0].decode(decode_header(filename)[0][1])
-                            if re.compile('\.csv$').search(filename):
-                                attachment_content = msg.get_payload(decode=True)
-                                import_csv(attachment_content, from_name)
-                            elif re.compile('(?:\.xls|\.xlsx)').search(filename):
-                                attachment_content = msg.get_payload(decode=True)
-                                logging.info(filename)
+                            attachment_content = msg.get_payload(decode=True)
         imap.store(str(i).encode(), "+FLAGS", "\\Deleted")
 </pre>
 <pre>
@@ -151,4 +137,23 @@ please contact DBA for further diagnostic
 sendserver.sendmail("<u>liam@lamth.local</u>", "<u>&lt;sam@lamth.local></u>", send_msg)
 
 </pre>
-</details
+</details>
+
+<details>
+<summary>If Condition</summary>
+
+#### built-in
+* true if match any element of the list
+  <pre>
+  tgt_rcpts = ["liam@lamth.local","sam@lamth.local"]
+  if any(rcpt == From for rcpt in tgt_rcpts):
+  </pre>
+
+#### regular expression 
+<code>import re</code>
+* extract string if match pattern  
+  <code>senderName = re.search('(.*)@.*', From).group(1).upper()</code>
+* ture if match pattern  
+  <code>if re.compile('\.csv$').search("attach.csv"):</code>
+* true if match any of the patterns  
+  <code>if re.compile('(?:\.xls|\.xlsx)$').search("attach.xlsx"):</code>
