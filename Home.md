@@ -38,7 +38,7 @@
   * [[ add node ]]
   * [[ delete node ]]
 * [[ data guard ]]
-* [[ memory configuration
+* [[ memory configuration ]]
 
 
 ### apex
