@@ -1,33 +1,4 @@
 <details>
-  <summary>ORA-20001: Latest xml inventory is not loaded into table</summary>
-
-<pre>
-Unable to obtain current patch information due to error: 20001, ORA-20001: Latest xml inventory is not loaded into table
-ORA-06512: at "SYS.DBMS_QOPATCH", line 2327
-ORA-06512: at "SYS.DBMS_QOPATCH", line 854
-ORA-06512: at "SYS.DBMS_QOPATCH", line 937
-ORA-06510: PL/SQL: unhandled user-defined exception
-ORA-06512: at "SYS.DBMS_QOPATCH", line 932
-ORA-29913: error in executing ODCIEXTTABLEFETCH callout
-ORA-29400: data cartridge error
-KUP-04095: preprocessor command /u01/app/oracle/product/19.0.0/dbhome_1/QOpatch/qopiprep.bat encountered error "locale: Cannot set LC_CTYPE to default locale: No such file or directory
-locale: Cannot set LC_MESSAGES to default locale: No such file or directory
-locale: Can"
-ORA-06512: at "SYS.DBMS_QOPATCH", line 919
-ORA-06512: at "SYS.DBMS_QOPATCH", line 2286
-ORA-06512: at "SYS.DBMS_QOPATCH", line 817
-ORA-06512: at "SYS.DBMS_QOPATCH", line 2309
-</pre>
-solution:
-<pre>
-[oracle@myserver ~] locale                                     ### check LANG
-[root@myserver ~] yum list | grep langpacks                    ### install missing langpacks being used under oracle user
-[root@myserver ~] yum install langpacks-zh_TW.noarch
-</pre>
-</details>
-
-
-<details>
   <summary>ORA-00845: MEMORY_TARGET not supported on this system</summary>
 
 <pre>
@@ -55,6 +26,13 @@ SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 </details>
 
 <details>
+<summary>ORA-03137: malformed TTC packet from client rejected: [12333] [21] [53] [196] [] [] [] []</summary>
+
+* it could be random packet corruption issue. scan virus in client if possible
+
+</details>
+
+<details>
 <summary>ORA-12535: TNS:operation timed out</summary>
 
 <pre>
@@ -63,6 +41,33 @@ SQL> alter user <u>USERNAME</u> identified by <u>PASSWORD</u>;
 </pre>
 </details>
 
+<details>
+  <summary>ORA-20001: Latest xml inventory is not loaded into table</summary>
+
+<pre>
+Unable to obtain current patch information due to error: 20001, ORA-20001: Latest xml inventory is not loaded into table
+ORA-06512: at "SYS.DBMS_QOPATCH", line 2327
+ORA-06512: at "SYS.DBMS_QOPATCH", line 854
+ORA-06512: at "SYS.DBMS_QOPATCH", line 937
+ORA-06510: PL/SQL: unhandled user-defined exception
+ORA-06512: at "SYS.DBMS_QOPATCH", line 932
+ORA-29913: error in executing ODCIEXTTABLEFETCH callout
+ORA-29400: data cartridge error
+KUP-04095: preprocessor command /u01/app/oracle/product/19.0.0/dbhome_1/QOpatch/qopiprep.bat encountered error "locale: Cannot set LC_CTYPE to default locale: No such file or directory
+locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+locale: Can"
+ORA-06512: at "SYS.DBMS_QOPATCH", line 919
+ORA-06512: at "SYS.DBMS_QOPATCH", line 2286
+ORA-06512: at "SYS.DBMS_QOPATCH", line 817
+ORA-06512: at "SYS.DBMS_QOPATCH", line 2309
+</pre>
+solution:
+<pre>
+[oracle@myserver ~] locale                                     ### check LANG
+[root@myserver ~] yum list | grep langpacks                    ### install missing langpacks being used under oracle user
+[root@myserver ~] yum install langpacks-zh_TW.noarch
+</pre>
+</details>
 <details>
   <summary>ORA-27504: IPC error creating OSD context</summary>
 
