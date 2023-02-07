@@ -9,5 +9,6 @@
   /etc/my.cnf.d/mysql-server.cnf > [mysqld] > datadir
   /etc/my.cnf.d/mysql-server.cnf > [mysqld] > socket
   </pre>  
-  use <code>systemctl start/stop mysqld</code>, do not use <code>mysql shutdown</code>,  
-  otherwise misconfiguration may easily lead to process hang issue, such as <code>systemctl start/stop mysqld</code>, <code>yum remove mysql-server mysql</code>
+  * if move mysql to a individual lvm, consider to build lvm to original location: <code>/var/lib/mysql</lib>
+  * use <code>systemctl start/stop mysqld</code>, do not use <code>mysql shutdown</code>,  
+    otherwise misconfiguration may easily lead to process hang issue, such as <code>systemctl start/stop mysqld</code>, <code>yum remove mysql-server mysql</code>
