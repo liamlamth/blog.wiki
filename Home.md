@@ -59,6 +59,7 @@
 * [[ china - baseline for classified protection of cybersecurity ]]
 
 ### mysql
+* [[ mysql configuration file ]]
 * [[ mysql backup ]]
 * [[ mysql view ]]
 
