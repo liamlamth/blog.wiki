@@ -1,18 +1,9 @@
-* re-generate .db file: <code>postmap <u>./transport</u></code>
-
 <details>
 <summary>mail for <u>x.domain.com</u> loops back to myself</summary>
   
-* <b>solution</b>:
-<pre>
-$ vi /etc/postfix/transport
-  <i>...
-  <del>x.domain.com     smtp:x.domain.com:25</del>
-  y.domain.com     smtp:y.domain.com:25
-  z.domain.com     smtp:z.domain.com:25
-  ...</i>
-</pre>
+* <b>solution</b>: <code>myhostname</code> should not be the same as other parameter, such as <code>relay_domain</code>, <code>transport_map</code>
 </details>
+
 <details>
 <summary>Relay access denied</summary>
   
