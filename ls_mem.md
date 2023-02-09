@@ -1,3 +1,4 @@
+<pre>
 col component format a30
 set linesize 132
 
@@ -70,11 +71,5 @@ select pool, name, round(bytes/1024/1024,2)||' Mb'
 from v$sgastat where name='free memory' and pool='shared pool'
 /
 
-
---PROMPT 'Below is the result of exec dbms_result_cache.memory_report'
---prompt '--------------------------------------------------------------------------'
-
---set serveroutput on
---exec dbms_result_cache.memory_report;
-
 exit
+</pre>
