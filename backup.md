@@ -398,10 +398,15 @@ fi
 3. rman restore  
    <pre>
    [oracle@myserver ~]$ rman target /
+   RMAN> startup nomount force;
+   RMAN> set decryption identified by <u>decrypt_password</u>;
+   RMAN> restore spfile from '<u>/backup/control_DBNAME_20220101001001.ctl</u>';
+   RMAN> create pfile from spfile;                                   ### modify pfile if neccessary
+   RMAN> create spfile from pfile;
+   RMAN> shutdown immediate;
    RMAN> startup nomount;
    RMAN> restore controlfile from '<u>/backup/control_DBNAME_20220101001001.ctl</u>';
    RMAN> alter database mount;
-   RMAN> set decryption identified by <u>decrypt_password</u>;
    RMAN> restore database;
    RMAN> recover database until available redo;
    RMAN> alter database open resetlogs;
