@@ -1,3 +1,4 @@
+<pre>
 set pagesize 999
 set linesize 132
 SELECT * FROM (
@@ -33,3 +34,4 @@ GROUP BY TO_CHAR(FIRST_TIME, 'DD/MM')
 ) ORDER BY TO_DATE(extract(year FROM sysdate) || DAY, 'YYYY DD/MM') DESC
 ) WHERE ROWNUM < 30
 /
+</pre>
