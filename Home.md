@@ -64,6 +64,7 @@
 * [[ mysql view ]]
 
 ### misc
+* [[ putty ]]
 * [[ python ]]
 * [[ postfix ]]
 * [[ nginx config ]]
