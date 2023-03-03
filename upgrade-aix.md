@@ -89,9 +89,9 @@
    <pre>
    emgr -e IJ43869s5a.221212.epkg.Z -p     ### preview
    emgr -e IJ43876s5a.221212.epkg.Z -X     ### execute
-   emgr -l                                 ### confirm
-   reboot
-   emgr -l
+   emgr -l                                 ### confirm, state should be Q
+   shutdown -Fr
+   emgr -l                                 ### confirm, state should be S
    </pre>
 
    
