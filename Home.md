@@ -41,7 +41,7 @@
 * [[ memory configuration ]]
 
 ### aix operation
-* [[ upgrade os ]]
+* [[ upgrade aix ]]
 
 ### apex
 * [[ apex video ]]
