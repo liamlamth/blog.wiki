@@ -91,6 +91,7 @@
    emgr -e IJ43876s5a.221212.epkg.Z -X     ### execute
    emgr -l                                 ### confirm
    reboot
+   emgr -l
    </pre>
 
    
