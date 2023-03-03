@@ -93,6 +93,6 @@
    shutdown -Fr
    emgr -l                                 ### confirm, state should be S
    </pre>
-
+9. unload cd-rom
    
    
