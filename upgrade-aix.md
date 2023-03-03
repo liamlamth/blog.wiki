@@ -73,7 +73,7 @@
       </pre>  
       * <code>tab</code> to change; <code>F3</code> = <code>esc</code>+<code>3</code>
       * about 30-50 mins to complete
-6. pro-check: 
+6. pro-check:  
    <code>oslevel -s</code>: os version is updated but may not be the expected version  
    <code>bootlist -m normal -o</code>: bootlist is assigned to rootvg</code>
 7. apply other patches file
