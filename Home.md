@@ -17,7 +17,7 @@
 * [[ ldap ]]
 * [[ password policy ]]
 
-### os operation
+### linux operation
 * [[ os error ]]
 * [[ disk space management ]]
 * [[ local repository server ]]
@@ -40,6 +40,8 @@
 * [[ data guard ]]
 * [[ memory configuration ]]
 
+### aix operation
+* [[ upgrade os ]]
 
 ### apex
 * [[ apex video ]]
