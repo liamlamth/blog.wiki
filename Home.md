@@ -65,6 +65,9 @@
 * [[ mysql backup ]]
 * [[ mysql view ]]
 
+### sybase
+* [[ sybase startup/shutdown]]
+
 ### misc
 * [[ putty ]]
 * [[ python ]]
