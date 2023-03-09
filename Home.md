@@ -1,4 +1,4 @@
-### Database
+## oracle
 * [[ ora-error ]]
 * [[ reboot/startup/shutdown ]]
 * [[ patching ]]
@@ -9,7 +9,7 @@
 * [[ upgrade/migration ]]
 * [[ database design ]]
 
-### database feature
+## oracle feature
 * [[ data masking ]]
 * [[ output file ]]
 * [[ email ]]
@@ -17,7 +17,7 @@
 * [[ ldap ]]
 * [[ password policy ]]
 
-### linux operation
+## linux
 * [[ os error ]]
 * [[ disk space management ]]
 * [[ local repository server ]]
@@ -26,12 +26,12 @@
 * [[ remote syslog server ]]
 * [[ usb plug/unplug ]]
 
-### scripting
+## scripting
 * [[ dba script ]]
 * [[ backup script - cdb/pdb ]]
 * [[ refresh pdb ]]
 
-### build from zero
+## build from zero
 * [[ building server ]]
 * [[ building database ]]
 * [[ building rac ]]
@@ -40,10 +40,10 @@
 * [[ data guard ]]
 * [[ memory configuration ]]
 
-### aix operation
+## aix operation
 * [[ upgrade aix ]]
 
-### apex
+## apex
 * [[ apex video ]]
 * [[ general variable ]]
 * [[ attachment upload/download ]]
@@ -57,16 +57,17 @@
 * [[ how to add navigation bar logo ]]
 * [[ apex error ]]
 
-### audit
+## audit
 * [[ china - baseline for classified protection of cybersecurity ]]
 
-### mysql
+## mysql
 * [[ mysql configuration ]]
 * [[ mysql backup ]]
 * [[ mysql view ]]
 
-### sybase
+## sybase
 * [[ sybase administration]]
+* [[ sybase clone ]]
 
 ### misc
 * [[ putty ]]
