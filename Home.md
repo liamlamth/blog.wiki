@@ -66,7 +66,7 @@
 * [[ mysql view ]]
 
 ### sybase
-* [[ sybase startup/shutdown]]
+* [[ sybase administration]]
 
 ### misc
 * [[ putty ]]
