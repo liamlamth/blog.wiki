@@ -23,4 +23,6 @@
     group by d.dbid
     order by db_name(d.dbid)
     </pre>
-  
+
+###
+* extend transaction log size: <code>alter database <u>user_db</u> log on gl_dblog1 = "<u>1000M</u>"</code>  (it is add a 1000MB instead of add to 1000MB)
