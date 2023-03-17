@@ -41,6 +41,7 @@
 * [[ memory configuration ]]
 
 ## aix operation
+* [[ aix administration ]]
 * [[ upgrade aix ]]
 
 ## apex
