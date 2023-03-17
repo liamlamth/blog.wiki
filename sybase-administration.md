@@ -4,4 +4,4 @@
   </pre>
 * shutdown: <code>shutdown <u>sid</u> with nowait</code>
 * check session: <code>sp_who</code>
-* kill session: <code>kill <u>spid#</u></code>
+* kill session (check with <code>sp_who</code>): <code>kill <u>spid#</u></code>
