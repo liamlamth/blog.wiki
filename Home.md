@@ -68,6 +68,7 @@
 
 ## sybase
 * [[ sybase administration]]
+* [[ sybase error ]]
 * [[ sybase clone ]]
 
 ### misc
