@@ -6,6 +6,7 @@
 * shutdown: <code>shutdown <u>sid</u> with nowait</code>
 * check session: <code>sp_who</code>
 * kill session (check with <code>sp_who</code>): <code>kill <u>spid#</u></code>
+* clear transaction log (kill all running sql): <code>dump tran <u>database_name</u> with truncate_only</code>
 
 ### system report
 * check memory: <code>sp_configure memory</code>
