@@ -1,5 +1,35 @@
 <details>
-  <summary>ORA-00845: MEMORY_TARGET not supported on this system</summary>
+<summary>Automatic Statistics Gathering not working</summary>
+
+* autotask issue:
+  <pre>
+  -- checking
+  select WINDOW_GROUP_NAME, ENABLED, NEXT_START_DATE from dba_scheduler_window_groups;
+  select client_name, status from dba_autotask_client;
+
+  -- this drops the maintenance window, it will give some errors that can be ignored.
+  @?/rdbms/admin/catnomwn.sql
+  -- Drop the windows manually:
+  execute dbms_scheduler.drop_window('MONDAY_WINDOW');
+  execute dbms_scheduler.drop_window('TUESDAY_WINDOW');
+  execute dbms_scheduler.drop_window('WEDNESDAY_WINDOW');
+  execute dbms_scheduler.drop_window('THURSDAY_WINDOW');
+  execute dbms_scheduler.drop_window('FRIDAY_WINDOW');
+  execute dbms_scheduler.drop_window('SATURDAY_WINDOW');
+  execute dbms_scheduler.drop_window('SUNDAY_WINDOW');
+  
+  EXEC DBMS_AUTO_TASK_ADMIN.ENABLE(client_name=>'sql tuning advisor', operation=>NULL, window_name=>NULL);
+  EXEC DBMS_AUTO_TASK_ADMIN.ENABLE(client_name=>'auto space advisor', operation=>NULL, window_name=>NULL);
+  EXEC DBMS_AUTO_TASK_ADMIN.ENABLE(client_name=>'auto optimizer stats collection', operation=>NULL, window_name=>NULL);
+  -- this recreates them
+  @?/rdbms/admin/catmwin.sql
+  </pre>
+* scheduler issue: <code>show parameter job_queue_processes</code>, should not be 0
+</details>
+
+
+<details>
+<summary>ORA-00845: MEMORY_TARGET not supported on this system</summary>
 
 <pre>
 [root@myserver ~]# df -h /dev/shm
