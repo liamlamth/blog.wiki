@@ -27,6 +27,18 @@
 * scheduler issue: <code>show parameter job_queue_processes</code>, should not be 0
 </details>
 
+<details>
+<summary><code>dba_auto_stat_executions.failed</code> has value</summary>
+
+- few failed objects are normal, may be due to some disabled feature such as dataguard, in-memory, status "new" pdb,  
+  check <code>dba_optstat_operation_tasks</code> for details  
+  <pre>
+  select target, start_time, end_time, notes,status 
+  from DBA_OPTSTAT_OPERATION_TASKS 
+  where status <> 'COMPLETED' 
+  order by target, start_time;
+  </pre>
+</details>
 
 <details>
 <summary>ORA-00845: MEMORY_TARGET not supported on this system</summary>
