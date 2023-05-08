@@ -71,6 +71,10 @@
 * [[ sybase error ]]
 * [[ sybase clone ]]
 
+## db2
+* [[ db2 administration ]]
+* [[ db2 restore ]]
+
 ### misc
 * [[ putty ]]
 * [[ python ]]
