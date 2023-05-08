@@ -1,0 +1,19 @@
+* osuser: <code>db2inst1</code>
+<pre>
+db2 deactivate <u>DB_Name</u>
+
+# after killed session, need to issue restore immediately 
+db2 force application all
+
+# timestamp can be found on the backup filename
+db2 restore database <u>DB_NAME</u> from <u>/your/path/</u> taken at <u>20230101120000</u> logtarget <u>/your/path</u>
+
+# after restored, copy logtarget file to the archive log directory
+# archive log directory: <code>/db2data/<u>db_name</u>/db2inst1/<u>DB_NAME</u>/NODE0000/LOGSTREAM0000/<u>CHG12345</u></code>
+db2 rollforward db <u>DB_NAME</u> to end of logs and stop
+# db2 utilities show detail
+
+# after roll forward, the database will automatically activate
+db2 list active databases
+</pre>
+
