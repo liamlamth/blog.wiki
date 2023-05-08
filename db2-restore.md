@@ -2,7 +2,7 @@
 <pre>
 db2 deactivate <u>DB_Name</u>
 
-# after killed session, need to issue restore immediately 
+# to kill all session in all database. after killed, need to issue restore immediately 
 db2 force application all
 
 # timestamp can be found on the backup filename
