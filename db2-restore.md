@@ -13,7 +13,7 @@ db2 restore database <u>DB_NAME</u> from <u>/your/path/</u> taken at <u>20230101
 db2 rollforward db <u>DB_NAME</u> to end of logs and stop
 # db2 utilities show detail
 
-# after roll forward, the database will automatically activate
-db2 list active databases
+# after roll forward, the database will automatically activate (may be after a short time)
+# db2 list active databases
 </pre>
 
