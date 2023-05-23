@@ -43,6 +43,7 @@
 ## aix operation
 * [[ aix administration ]]
 * [[ upgrade aix ]]
+* [[ aix cow ]]
 
 ## apex
 * [[ apex video ]]
