@@ -3,6 +3,9 @@
 sql> @$ORACLE_HOME/rdbms/admin/awrrpt
 </pre>
 
+### statpack
+* [[ statpack installation ]]
+
 ### dba_hist_snapshot
 <pre>
 select sql_id, module, executions_total, executions_delta, elapsed_time_total, elapsed_time_delta, elapsed_time_total/executions_total elapsed_time_per_exec 
