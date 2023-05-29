@@ -19,6 +19,7 @@
 
 ## linux
 * [[ os error ]]
+* [[ xming ]]
 * [[ disk space management ]]
 * [[ local repository server ]]
 * [[ auto issue command after startup ]] (remote directory mounting)
