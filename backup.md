@@ -561,3 +561,43 @@ fi
   }
   </pre>
 </details>
+
+<details>
+<summary>restore RAC database from tape device (veritas)</summary>
+
+1. shutdown node 2
+2. <code>alter database set cluster_database=false scope=spfile;</code>
+3. (optional) restore controlfile
+   1. check filename in tape device  
+      <code>bplist -S prddb-bk -C uatdb-BK -s 06/30/2023 00:00:00 -t 4 -l -R / | grep "c-"</code>
+   2. <code>startup mount</code>  
+      <pre>
+      run {
+      ALLOCATE CHANNEL ch01 TYPE 'SBT_TAPE';
+      SEND 'NB_ORA_CLIENT=uatdb-BK,NB_ORA_SID=uatdb1,NB_ORA_POLICY=UAT_PHY_UATDB_D,NB_ORA_SERV=prddb-bk,NB_ORA_SCHED=Default-Application-Backup';
+      RESTORE controlfile to '/tmp/c-999341999-20230701-01' from 'c-999341999-20230701-01' ;
+      RELEASE CHANNEL ch01;
+      }
+      </pre>
+   3. <code>startup nomount</code>  
+      <pre>
+      run {
+      replicate controlfile from '/tmp/c-999341999-20230701-01';
+      }
+      </pre>
+4. restore database  
+   <pre>
+   run {
+   ALLOCATE CHANNEL ch01 TYPE 'SBT_TAPE';
+   SEND 'NB_ORA_CLIENT=uatdb-BK,NB_ORA_SID=uatdb1,NB_ORA_POLICY=UAT_PHY_UATDB_D,NB_ORA_SERV=prddb-bk,NB_ORA_SCHED=Default-Application-Backup';
+   set until time "to_date('2023-06-01:00:00:00','yyyy-mm-dd:hh24:mi:ss')";
+   RESTORE database;
+   RECOVER database;
+   RELEASE CHANNEL ch01;
+   }
+   </pre>
+   <code>alter database open resetlogs</code>
+5. <code>alter database set cluster_database=true scope=spfile;</code>
+6. restart both nodes
+   *if node2 cannot start database (only asm is up), try: <code>srvctl start db -d racdb</code>
+</details>
