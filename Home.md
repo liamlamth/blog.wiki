@@ -72,6 +72,7 @@
 * [[ sybase administration]]
 * [[ sybase error ]]
 * [[ sybase clone ]]
+* [[ sybase migration/upgrade ]]
 
 ## db2
 * [[ db2 administration ]]
