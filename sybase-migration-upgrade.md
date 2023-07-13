@@ -1,3 +1,37 @@
+### server setup configuration
+* <code>sp_configure "max memory",0,"9G"</code> (server memory 75%); or  
+  <code>sp_configure "max memory","4718592"</code> (2k unit, 9 × 1024 × 1024 ÷ 2)
+* <code>sp_cacheconfig "default data cache","4G","cache_partition=4"</code> (max memory × 0.5, cpu × 2)  
+  <code>sp_cacheconfig "tempdb_cache","1G","mixed","cache_partition=4"</code>  
+  *may need to restart DB if not allowed
+  > Adding/Deleting cache partitions to an existing cache is not dynamic. To change the number of cache partitions in the same instance, delete and recreate the cache with the required configuration.
+* other for reference:
+  <pre>
+  Parameter Name                Config Value
+  ----------------------------- ------------
+  additional network memory           155648
+  allocate max shared memory               1
+  deadlock checking period               800
+  disk i/o structures                   1024
+  heap memory per user                  6144
+  number of devices                      100
+  number of large i/o buffers             50
+  number of locks                      20000
+  number of open databases               120
+  number of open indexes                1000
+  number of open objects                5000
+  number of open partitions             600
+  number of user connections             100
+  number of worker processes              50
+  procedure cache size                156672
+  recovery interval in minutes         32767
+  statement cache size                 39168
+  size of process object heap           4000
+  size of shared class heap             8000
+  enable literal autoparam                 1
+  max network packet size               4096
+  </pre>
+
 ### old server (ASE 15.7)
 
 <details>
