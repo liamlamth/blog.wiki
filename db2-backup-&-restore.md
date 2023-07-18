@@ -6,21 +6,13 @@
   db2 update db cfg using TRACKMOD YES immediate
   db2 get db cfg show detail| grep TRACKMOD
   </pre>
-  *if any session, may need to re-activate the db or kill session to effect
-  <pre>
-  db2 disconnect all
-  db2 deactivate db LIAMDB1
-  db2 activate db LIAMDB1
-  </pre>
-  <pre>
-  db2 list applications | grep LIAMDB1 | awk '{print $3}'
-  db2 "force application ( 34315,34499 )"
-  <pre>
-* <code>db2 backup database LIAMDB1 incremental to . compress</code>
+  -- if any session, may need to restart the db to effect
+* backup
+  <pre>db2 backup database LIAMDB1 incremental to . compress</pre>
 
 ## restore
 
-* osuser: <code>db2inst1</code>
+* 
 <pre>
 db2 deactivate <u>DB_Name</u>
 
