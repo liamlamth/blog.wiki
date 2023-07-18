@@ -26,7 +26,7 @@
    db2 -tvf <u><i>LIAMDB1_gs.clp</i></u>
    </pre>
 2. copy logtarget file to the archive log directory
-   * archive log directory: <code>/db2data/<u>db_name</u>/db2inst1/<u>LIAMDB1</u>/NODE0000/LOGSTREAM0000/<u>CHG12345</u></code>
+   * archive log directory: <code>/db2data/<u>LIAMDB1</u>/db2inst1/<u>LIAMDB1</u>/NODE0000/LOGSTREAM0000/<u>CHG12345</u></code>
 3. db2 rollforward db <u>LIAMDB2</u> to end of logs and stop
    * after roll forward, the database will automatically activate (may be after a short time)
 </pre>
