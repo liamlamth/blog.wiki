@@ -17,7 +17,7 @@
 * the database should not have existing sessions
 * if application is killed, it may reconnect very quickly. issue restore command asap
 * timestamp can be found in the backup filename
-* for incremental backup, check the required full and incremental backup in the backup file directory/
+* for incremental backup, check the required full and incremental backup by:
   <pre>db2ckrst -d <u>LIAMDB1</u> -t <u>20230701010000</u></pre>
 1. <pre>db2 restore database <u>LIAMDB1</u> from <u>/your/path/</u> <u><i>into LIAMDB2</i></u> taken at <u>20230701010000</u> logtarget <u>/your/path</u></pre>
    <pre>
