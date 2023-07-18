@@ -195,26 +195,26 @@ go
 <details>
 <summary>4. verification</summary>
 
-* ck_rowcount.sql
-<pre>
-select substring(ob.name,1,50) table_name,st.rowcnt from sysobjects ob, systabstats st
-where ob.type="U"
-and st.id=ob.id order by ob.name
-go
-</pre>
-<pre>
-$ export tmpv1=LiamUD01; isql -SLIAMINST -D${tmpv1} -Usa -Pabcd12345 -w999 -i ck_rowcount.sql -o af_rowcount_${tmpv1}.txt
-$ export tmpv1=LiamUD02; isql -SLIAMINST -D${tmpv1} -Usa -Pabcd12345 -w999 -i ck_rowcount.sql -o af_rowcount_${tmpv1}.txt
-$ diff *rowcount_LiamUD01.txt
-$ diff *rowcount_LiamUD02.txt
-</pre>
-* check stored procedure
-<pre>
-1> use LiamUD01
-1> select count(*) from sysobjects where type = 'P'
-1> use LiamUD02
-1> select count(*) from sysobjects where type = 'P'
-</pre>
-* compare permission
-[excel vba](https://github.com/liamlamth/blog/blob/6dfaefab4acc683c49bf614a9fcd58c8531a0235/sybase%20permission%20compare.xlsm)
+* ck_rowcount.sql  
+  <pre>
+  select substring(ob.name,1,50) table_name,st.rowcnt from sysobjects ob, systabstats st
+  where ob.type="U"
+  and st.id=ob.id order by ob.name
+  go
+  </pre>
+  <pre>
+  $ export tmpv1=LiamUD01; isql -SLIAMINST -D${tmpv1} -Usa -Pabcd12345 -w999 -i ck_rowcount.sql -o af_rowcount_${tmpv1}.txt
+  $ export tmpv1=LiamUD02; isql -SLIAMINST -D${tmpv1} -Usa -Pabcd12345 -w999 -i ck_rowcount.sql -o af_rowcount_${tmpv1}.txt
+  $ diff *rowcount_LiamUD01.txt
+  $ diff *rowcount_LiamUD02.txt
+  </pre>
+* check stored procedure  
+  <pre>
+  1> use LiamUD01
+  1> select count(*) from sysobjects where type = 'P'
+  1> use LiamUD02
+  1> select count(*) from sysobjects where type = 'P'
+  </pre>
+* compare permission  
+  [excel vba](https://github.com/liamlamth/blog/blob/6dfaefab4acc683c49bf614a9fcd58c8531a0235/sybase%20permission%20compare.xlsm)
 </details>
