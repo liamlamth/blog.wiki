@@ -1,3 +1,14 @@
+## backup
+##### incremental
+* configuration
+  <pre>
+  db2 connect to LIAMDB1
+  db2 get db cfg show detail| grep TRACKMOD
+  db2 update db cfg using TRACKMOD YES immediate
+  </pre>
+
+## restore
+
 * osuser: <code>db2inst1</code>
 <pre>
 db2 deactivate <u>DB_Name</u>
