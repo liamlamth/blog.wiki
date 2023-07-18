@@ -1,6 +1,25 @@
 ### sql
+<pre>
+set pages 999
+-- 1920
+set lin 237
+</pre>
 ##### top run time session/sql
 <pre>
+col INST_ID format a7
+col INST_ID format 99999
+col SID format a5
+col SID format 99999
+col PROGRAM format a30
+col OSUSER format a10
+col USERNAME format a10
+col WAIT_CLASS format a10
+col STATE format a25
+col EVENT format a25
+col RUNT format a10
+col SQL_ID format a15
+col SQL_TEXT format a65
+
 select distinct ss.inst_id, ss.sid, ss.serial#, ss.program
 --             ,ss.process, ss.machine
                ,ss.osuser, ss.username, ss.wait_class, ss.state, ss.event
