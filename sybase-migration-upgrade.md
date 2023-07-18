@@ -215,4 +215,6 @@ $ diff *rowcount_LiamUD02.txt
 1> use LiamUD02
 1> select count(*) from sysobjects where type = 'P'
 </pre>
+* compare permission
+[excel vba](https://github.com/liamlamth/blog/blob/6dfaefab4acc683c49bf614a9fcd58c8531a0235/sybase%20permission%20compare.xlsm)
 </details>
