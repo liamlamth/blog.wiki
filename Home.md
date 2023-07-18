@@ -76,7 +76,7 @@
 
 ## db2
 * [[ db2 administration ]]
-* [[ db2 restore ]]
+* [[ db2 backup & restore ]]
 
 ### misc
 * [[ putty ]]
