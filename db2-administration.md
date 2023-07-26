@@ -1,3 +1,20 @@
+* stop instance
+  <pre>
+  db2 force application all
+  db2stop
+  </pre>
+* start instance
+  <pre>
+  ## ipclean
+  ## ipclean -c
+  db2start
+  </pre>
+* check instance/db status
+  <pre>
+  db2pd -
+  db2 list active databases
+  db2 list db directory
+  </pre>
 * restart db
   <pre>
   db2 disconnect all
