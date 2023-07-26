@@ -10,7 +10,13 @@
   db2 get db cfg show detail| grep TRACKMOD
   </pre>
 * backup
-  <pre>db2 backup database <u>LIAMDB1</u> <u><i>incremental</i></u> to <u>/your/path/</u> compress</pre>
+  <pre>
+  db2 list application | grep <u>LIAMDB1</u>
+  db2 force application (<u>63222</u>)
+  db2 terminate
+  db2 deactivate database <u>LIAMDB1</u>
+  db2 backup database <u>LIAMDB1</u> <u><i>incremental</i></u> to <u>/your/path/</u> compress
+  </pre>
 
 ## restore
 
@@ -31,3 +37,16 @@
    * after roll forward, the database will automatically activate (may be after a short time)
 </pre>
 
+* if database was not dropped/re-created properly (e.g. directly rebuilt lv), may lead to below error  
+  <code>db2 restore ...</code>  
+  > SQL1005N The database alias "<u>LIAMDB1</u>" already exists in either the local database directory or system database directory. SQLSTATE=00000   
+
+  <code>db2 drop database ...</code>  
+  > SQL1031N The database directory cannot be found on the indicated file system. SQLSTATE=58031  
+
+  <b>solution</u>: 
+  <pre>
+  db2 uncatalog database<u>LIAMDB1</u>
+  # the database should be re-created otherwise the db directory will have issue
+  db2 drop database<u>LIAMDB1</u>
+  </pre>
