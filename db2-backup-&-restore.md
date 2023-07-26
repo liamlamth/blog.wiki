@@ -46,7 +46,7 @@
 
   <b>solution</u>: 
   <pre>
-  db2 uncatalog database<u>LIAMDB1</u>
+  db2 uncatalog database <u>LIAMDB1</u>
   # the database should be re-created otherwise the db directory will have issue
   db2 drop database<u>LIAMDB1</u>
   </pre>
