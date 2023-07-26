@@ -13,15 +13,15 @@
 * check all size
   <pre>
   select convert(char(20),db_name(u.dbid)) "Database", u.segmap,
-  	   case when u.segmap&4=0 then "Data_Only" when u.segmap=4 then "Log_Only" else "Data_And_Log" end "Contents",
-  	   convert(numeric(9,2),sum(u.size)/1024.0/1024.0*@@pagesize) "Frag_MB",
-  	   convert(numeric(9,2),(sum(curunreservedpgs(u.dbid, u.lstart,u.unreservedpgs))/1024.0/1024.0)*(@@pagesize)) "Free_MB",
-  	   convert(numeric(5,2),sum(curunreservedpgs(u.dbid, u.lstart,u.unreservedpgs))/1.0/sum(u.size)*100.0) "Free_Pct"
+  	 case when u.segmap&4=0 then "Data_Only" when u.segmap=4 then "Log_Only" else "Data_And_Log" end "Contents",
+  	 convert(numeric(9,2),sum(u.size)/1024.0/1024.0*@@pagesize) "Frag_MB",
+  	 convert(numeric(9,2),(sum(curunreservedpgs(u.dbid, u.lstart,u.unreservedpgs))/1024.0/1024.0)*(@@pagesize)) "Free_MB",
+  	 convert(numeric(5,2),sum(curunreservedpgs(u.dbid, u.lstart,u.unreservedpgs))/1.0/sum(u.size)*100.0) "Free_Pct"
   from   master.dbo.sysdevices d 
   left outer join master.dbo.sysusages u on d.low <= (u.size+u.vstart) and d.high >= (u.size+u.vstart-1)
-  where  d.status&2=2
+  where    d.status&2=2
   group by convert(char(20),db_name(u.dbid)), u.segmap, 
-  		 case when u.segmap&4=0 then "Data_Only" when u.segmap=4 then "Log_Only" else "Data_And_Log" end
+           case when u.segmap&4=0 then "Data_Only" when u.segmap=4 then "Log_Only" else "Data_And_Log" end
   order by 1,2,3
   </pre>
 * check transaction log size  
