@@ -47,8 +47,8 @@ select        	a.tablespace_name,
                 round(SUM(decode(b.maxextend, null, A.BYTES/(1024*1024*1024), b.maxextend*8192/(1024*1024*1024)))) MAX_GB,
                 (SUM(a.bytes)/(1024*1024*1024) - round(c.Free/1024/1024/1024)) USED_GB,
                 round((SUM(decode(b.maxextend, null, A.BYTES/(1024*1024*1024), b.maxextend*8192/(1024*1024*1024))) 
-					   - (SUM(a.bytes)/(1024*1024*1024) 
-					   - round(c.Free/1024/1024/1024)))
+		      - (SUM(a.bytes)/(1024*1024*1024) 
+		      - round(c.Free/1024/1024/1024)))
                       ,2) FREE_GB,
                 round(100*(SUM(a.bytes)/(1024*1024*1024) 
 		      - round(c.Free/1024/1024/1024))/(SUM(decode(b.maxextend, null, A.BYTES/(1024*1024*1024), b.maxextend*8192/(1024*1024*1024))))) USED_PCT
