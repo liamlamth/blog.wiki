@@ -47,4 +47,4 @@
   <pre>
   db2 connect to <u>dbname</u>
   db2 quiesce db immediate
-  <pre>
+  </pre>
