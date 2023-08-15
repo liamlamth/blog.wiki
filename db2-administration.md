@@ -44,3 +44,7 @@
   db2set db2comm=tcpip
   </pre>
   * restart instance to kill existing application
+  <pre>
+  db2 connect to <u>dbname</u>
+  db2 quiesce db immediate
+  <pre>
