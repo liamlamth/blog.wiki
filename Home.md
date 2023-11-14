@@ -79,7 +79,6 @@
 * [[ db2 upgrade ]]
 
 ### misc
-* [[ putty ]]
 * [[ python ]]
 * [[ postfix ]]
 * [[ tivoli ]]
