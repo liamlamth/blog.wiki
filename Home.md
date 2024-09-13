@@ -1,8 +1,5 @@
 ## oracle
 * [[ ora-error ]]
-* #[[ reboot/startup/shutdown ]]
-* [[ patching ]]
-* #[[ dba view ]]
 * [[ sql trace ]]
 * [[ sql tuning ]]
 * [[ backup ]]
