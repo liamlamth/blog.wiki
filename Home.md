@@ -1,8 +1,5 @@
 ## oracle
 * [[ ora-error ]]
-* [[ sql trace ]]
-* [[ sql tuning ]]
-* [[ backup ]]
 * [[ upgrade/migration ]]
 * [[ database design ]]
 
