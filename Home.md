@@ -1,8 +1,3 @@
-## oracle
-* [[ ora-error ]]
-* [[ upgrade/migration ]]
-* [[ database design ]]
-
 ## oracle feature
 * [[ data masking ]]
 * [[ output file ]]
